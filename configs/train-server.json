@@ -1,0 +1,7 @@
+{
+  "task": "Go2-Chase-Flat",
+  "num_envs": 4096,
+  "iterations": 40000,
+  "compile": true,
+  "run_name": "server"
+}

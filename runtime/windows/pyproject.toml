@@ -1,0 +1,27 @@
+[project]
+name = "supermimic-go2-windows"
+version = "0.1.0"
+description = "Native Windows small-scale training for the Go2 SuperMimic baseline"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "go2-supermimic",
+    "mjlab==1.6.0",
+    "torch==2.14.1",
+    "pytest>=8,<10",
+]
+
+[tool.uv]
+package = false
+# OS-PORTABILITY: Windows wheels; the Linux/server lock remains in runtime/.
+environments = ["sys_platform == 'win32'"]
+
+[tool.uv.sources]
+go2-supermimic = { path = "../../go2-lab", editable = true }
+# OS-PORTABILITY: CUDA wheels include the runtime; no CUDA Toolkit is required.
+# Change the index and torch pin together if a server driver requires another CUDA version.
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

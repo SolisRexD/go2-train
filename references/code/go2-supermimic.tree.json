@@ -1,0 +1,517 @@
+{
+  "sha": "d9eee9b3f248e5300e636c433255db2c1c3e086a",
+  "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/d9eee9b3f248e5300e636c433255db2c1c3e086a",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1edfdfac1ef00d5832e02020ac11406456cebda",
+      "size": 138,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/a1edfdfac1ef00d5832e02020ac11406456cebda"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5b64d35f785a9ee5c8f05d1d44d218764f15fd3",
+      "size": 1068,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/b5b64d35f785a9ee5c8f05d1d44d218764f15fd3"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53b8cbd0fa045bbf6ddef3fec326f03dea01a4f5",
+      "size": 12145,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/53b8cbd0fa045bbf6ddef3fec326f03dea01a4f5"
+    },
+    {
+      "path": "go2_supermimic",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "058406ca50d915f2184ae0156fada1c5cd625fe2",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/058406ca50d915f2184ae0156fada1c5cd625fe2"
+    },
+    {
+      "path": "go2_supermimic/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f58d35085704258ec25c76f301a5cca135a5e009",
+      "size": 71,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/f58d35085704258ec25c76f301a5cca135a5e009"
+    },
+    {
+      "path": "go2_supermimic/env",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4b786955fdb69deacb0d61e251c81f9a3817fc34",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/4b786955fdb69deacb0d61e251c81f9a3817fc34"
+    },
+    {
+      "path": "go2_supermimic/env/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e93c31e1f5f9b0ded15cc9f15ea255139081a79",
+      "size": 605,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/6e93c31e1f5f9b0ded15cc9f15ea255139081a79"
+    },
+    {
+      "path": "go2_supermimic/env/command.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2ffdf56e0d684d693dfe1bba6dc805981256a27",
+      "size": 13428,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/b2ffdf56e0d684d693dfe1bba6dc805981256a27"
+    },
+    {
+      "path": "go2_supermimic/env/env_cfg.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5f29b6037f186944332836e102c8d515926ea9e",
+      "size": 10643,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/b5f29b6037f186944332836e102c8d515926ea9e"
+    },
+    {
+      "path": "go2_supermimic/env/mdp.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66644e0040fc85890743559890f18c1cbc0a067b",
+      "size": 7431,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/66644e0040fc85890743559890f18c1cbc0a067b"
+    },
+    {
+      "path": "go2_supermimic/env/terrains.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c45e5ced9008ef0c231cae1e675d53d2877ba22",
+      "size": 3584,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/4c45e5ced9008ef0c231cae1e675d53d2877ba22"
+    },
+    {
+      "path": "go2_supermimic/robot",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d3e4347978d506e49cdea21921e42c154117f9d5",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/d3e4347978d506e49cdea21921e42c154117f9d5"
+    },
+    {
+      "path": "go2_supermimic/robot/LICENSE_menagerie_go2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b646a94d1e171bc58d5761c1bcaadaa579a4d757",
+      "size": 1537,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/b646a94d1e171bc58d5761c1bcaadaa579a4d757"
+    },
+    {
+      "path": "go2_supermimic/robot/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d07c9e4e6962619c214f0d7741719cc82c95036",
+      "size": 25,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/5d07c9e4e6962619c214f0d7741719cc82c95036"
+    },
+    {
+      "path": "go2_supermimic/robot/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "83a0740a1f1549cc3b4294379ad81b2caeb732b8",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/83a0740a1f1549cc3b4294379ad81b2caeb732b8"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/base_0.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2e688236f56bd2738468a213ea61fd2f69baf0b",
+      "size": 1330465,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/f2e688236f56bd2738468a213ea61fd2f69baf0b"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/base_1.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9a44eb668902b7f934f8328e4d33c6e38df8db9",
+      "size": 811791,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/e9a44eb668902b7f934f8328e4d33c6e38df8db9"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/base_2.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc661591f01c760072cb9f3fb6d80b2545bb1d53",
+      "size": 294090,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/bc661591f01c760072cb9f3fb6d80b2545bb1d53"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/base_3.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c98393efeb90c26bef36279e000d738dff8ff9d",
+      "size": 379093,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/5c98393efeb90c26bef36279e000d738dff8ff9d"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/base_4.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f45bc4fa84604cd8e69124084805104b96be188",
+      "size": 7776234,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/1f45bc4fa84604cd8e69124084805104b96be188"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/calf_0.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d9be4c392ba62a96a07043096d96d0a981fb9e9",
+      "size": 877174,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/1d9be4c392ba62a96a07043096d96d0a981fb9e9"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/calf_1.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01197551ce8ad7d7118590f949897c72a57b0e11",
+      "size": 326865,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/01197551ce8ad7d7118590f949897c72a57b0e11"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/calf_mirror_0.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "710bbe9ee5190e182e31730acb0e9ec6ed4c87db",
+      "size": 876538,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/710bbe9ee5190e182e31730acb0e9ec6ed4c87db"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/calf_mirror_1.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b27378a4e44d27bf974ec7ba311f5725c4dc2da",
+      "size": 327261,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/6b27378a4e44d27bf974ec7ba311f5725c4dc2da"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/foot.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edc559eeb5b385e3df55573074e35ce1ef227a46",
+      "size": 1144729,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/edc559eeb5b385e3df55573074e35ce1ef227a46"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/hip_0.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "551f12437a92cf72206aa56dca412c88220b6c4a",
+      "size": 2863864,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/551f12437a92cf72206aa56dca412c88220b6c4a"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/hip_1.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed2bebfc4c2febfef45a1c67c40397964a6df6e4",
+      "size": 2767918,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/ed2bebfc4c2febfef45a1c67c40397964a6df6e4"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/thigh_0.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b99756ffd7d3391abeff66fc510a1ae7c5a4c8b",
+      "size": 2841868,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/0b99756ffd7d3391abeff66fc510a1ae7c5a4c8b"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/thigh_1.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5005be1de988534d0f4b94ec51eaf1ff41ba7970",
+      "size": 1491320,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/5005be1de988534d0f4b94ec51eaf1ff41ba7970"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/thigh_mirror_0.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c2fd2ce44ed9e4f1d550ca1847c7c9e58f91be1",
+      "size": 2817674,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/7c2fd2ce44ed9e4f1d550ca1847c7c9e58f91be1"
+    },
+    {
+      "path": "go2_supermimic/robot/assets/thigh_mirror_1.obj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb7e0b4963b9889fe6b1127bbca03844163b1bc7",
+      "size": 1482261,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/fb7e0b4963b9889fe6b1127bbca03844163b1bc7"
+    },
+    {
+      "path": "go2_supermimic/robot/go2.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "70cc827a692044ab5eb8fdf16d30eaa5287290d2",
+      "size": 4087,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/70cc827a692044ab5eb8fdf16d30eaa5287290d2"
+    },
+    {
+      "path": "go2_supermimic/robot/go2.xml",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "dcfb5eee20bdd31a85c9ff2ff40dfe1f9daa7ef1",
+      "size": 12332,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/dcfb5eee20bdd31a85c9ff2ff40dfe1f9daa7ef1"
+    },
+    {
+      "path": "go2_supermimic/supermimic",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d6a28f0ed50fb02312af70ae912b542c3f31a6d8",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/d6a28f0ed50fb02312af70ae912b542c3f31a6d8"
+    },
+    {
+      "path": "go2_supermimic/supermimic/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ae145e9b3026938915c54c2c5a8f915684656d3",
+      "size": 74,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/4ae145e9b3026938915c54c2c5a8f915684656d3"
+    },
+    {
+      "path": "go2_supermimic/supermimic/buffer.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a7ce3ed32486616c40747a610aa30c3e80d2c7c4",
+      "size": 4613,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/a7ce3ed32486616c40747a610aa30c3e80d2c7c4"
+    },
+    {
+      "path": "go2_supermimic/supermimic/driver.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d1f11cc8063a70e11f3f69c09b279d25e0893dc",
+      "size": 5907,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/7d1f11cc8063a70e11f3f69c09b279d25e0893dc"
+    },
+    {
+      "path": "go2_supermimic/supermimic/imagine.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a12768dbed4b16874a2bde4dcb1f6e5ff9705eca",
+      "size": 12619,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/a12768dbed4b16874a2bde4dcb1f6e5ff9705eca"
+    },
+    {
+      "path": "go2_supermimic/supermimic/state.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c98b0cca8625221f3205f778e8175c41dc0b0d",
+      "size": 9535,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/68c98b0cca8625221f3205f778e8175c41dc0b0d"
+    },
+    {
+      "path": "go2_supermimic/supermimic/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3efb7756126c44f1e293c2c676096429baae888",
+      "size": 29174,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/a3efb7756126c44f1e293c2c676096429baae888"
+    },
+    {
+      "path": "go2_supermimic/supermimic/world_model.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a94cbed58867a5d810df6379bbfeb0cae06baf97",
+      "size": 3922,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/a94cbed58867a5d810df6379bbfeb0cae06baf97"
+    },
+    {
+      "path": "go2_supermimic/target",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7e32353773f1d535f419098938036c0bf9c0de6c",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/7e32353773f1d535f419098938036c0bf9c0de6c"
+    },
+    {
+      "path": "go2_supermimic/target/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b092195eff7ea13375e1c1006245dec08e2476a4",
+      "size": 89,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/b092195eff7ea13375e1c1006245dec08e2476a4"
+    },
+    {
+      "path": "go2_supermimic/target/collision.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcdd5324b6ebf89bd00db0e0ac92d0fb751dc368",
+      "size": 9063,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/fcdd5324b6ebf89bd00db0e0ac92d0fb751dc368"
+    },
+    {
+      "path": "go2_supermimic/target/generator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51149fd1192170565e2dfa3a52b72d3236342ba4",
+      "size": 28446,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/51149fd1192170565e2dfa3a52b72d3236342ba4"
+    },
+    {
+      "path": "go2_supermimic/target/interface.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7863b51c47f9bb0b7df7f40996997d308543d42",
+      "size": 3527,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/c7863b51c47f9bb0b7df7f40996997d308543d42"
+    },
+    {
+      "path": "go2_supermimic/target/obstacles.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcc7687d2cd227a18a594210c6a6ada0b2ce48d4",
+      "size": 6903,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/bcc7687d2cd227a18a594210c6a6ada0b2ce48d4"
+    },
+    {
+      "path": "go2_supermimic/target/terrain.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "743df321778fbf52b24cd263043995d72d411f67",
+      "size": 6574,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/743df321778fbf52b24cd263043995d72d411f67"
+    },
+    {
+      "path": "go2_supermimic/viz.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f37e6ff2365ff96e25551829ebdf60039cc0f023",
+      "size": 12206,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/f37e6ff2365ff96e25551829ebdf60039cc0f023"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b9c846cf14b65932c6977c603feee4561ce89ec",
+      "size": 704,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/4b9c846cf14b65932c6977c603feee4561ce89ec"
+    },
+    {
+      "path": "resources",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6b0e0f79c6ea7684267b27a2b7cce60aa7715467",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/6b0e0f79c6ea7684267b27a2b7cce60aa7715467"
+    },
+    {
+      "path": "resources/flat.gif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3839a953e49c5ab660ce903717c1fcccd4c5498",
+      "size": 2390271,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/f3839a953e49c5ab660ce903717c1fcccd4c5498"
+    },
+    {
+      "path": "resources/obstacles.gif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9916818b56467fc6c4219fa6fea7fdbb881bb45b",
+      "size": 2530675,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/9916818b56467fc6c4219fa6fea7fdbb881bb45b"
+    },
+    {
+      "path": "resources/terrain.gif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "226ad7a5e3e058df80ffa39ecddb204b87e344c5",
+      "size": 3465656,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/226ad7a5e3e058df80ffa39ecddb204b87e344c5"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "040382f284489c4e3b39b5604e6b14e9361083fe",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/040382f284489c4e3b39b5604e6b14e9361083fe"
+    },
+    {
+      "path": "scripts/eval.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e36055f354843eb160c7d14b223068d6136a60c",
+      "size": 7599,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/5e36055f354843eb160c7d14b223068d6136a60c"
+    },
+    {
+      "path": "scripts/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06721211629458faf2bd67658a5dd506485f17ce",
+      "size": 601,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/06721211629458faf2bd67658a5dd506485f17ce"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e21720d27c053b57d997941e030d5d5aeed4cd3b",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/e21720d27c053b57d997941e030d5d5aeed4cd3b"
+    },
+    {
+      "path": "tests/test_obstacles.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e57b233bc4cd053167ba16b3fbe65b4592e2046",
+      "size": 6073,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/9e57b233bc4cd053167ba16b3fbe65b4592e2046"
+    },
+    {
+      "path": "tests/test_target.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cf18e8f07851901724c062a6e71734e665c6299",
+      "size": 13694,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/0cf18e8f07851901724c062a6e71734e665c6299"
+    },
+    {
+      "path": "tests/test_terrain.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a53bdfc641d62d9aaa5e9003a5418da04ee9a162",
+      "size": 4762,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/a53bdfc641d62d9aaa5e9003a5418da04ee9a162"
+    },
+    {
+      "path": "weights",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f1b904328700fe9d8e7355660718c070b51ec26f",
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/trees/f1b904328700fe9d8e7355660718c070b51ec26f"
+    },
+    {
+      "path": "weights/flat.pt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d68cf19cc054becc035ed671bbb7b0776bb11734",
+      "size": 1388559,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/d68cf19cc054becc035ed671bbb7b0776bb11734"
+    },
+    {
+      "path": "weights/obstacles.pt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbc9908e553eabe3ecb5ad626239714bd76d22f9",
+      "size": 1553572,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/fbc9908e553eabe3ecb5ad626239714bd76d22f9"
+    },
+    {
+      "path": "weights/terrain.pt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45f1b808e3a76c2e77612d2f034a77895f5e1c76",
+      "size": 2180887,
+      "url": "https://api.github.com/repos/Zhengtianjin/go2-supermimic/git/blobs/45f1b808e3a76c2e77612d2f034a77895f5e1c76"
+    }
+  ],
+  "truncated": false
+}

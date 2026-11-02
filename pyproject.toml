@@ -1,0 +1,13 @@
+[project]
+name = "supermimic-local-lab"
+version = "0.1.0"
+description = "Local MuJoCo and Gazebo checks for a future SuperMimic reproduction"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mujoco>=3.3,<4",
+    "numpy>=2,<3",
+    "pillow>=11,<13",
+]
+
+[tool.uv]
+package = false

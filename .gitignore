@@ -1,0 +1,37 @@
+# Per-device environments, caches and generated files.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+runtime/wheelhouse/
+*.whl
+build/
+dist/
+
+# Training/evaluation artifacts; keep the small upstream baseline weights.
+outputs/
+logs/
+videos/
+checkpoints/
+wandb/
+*.log
+*.mp4
+*.onnx
+*.pt
+!go2-lab/weights/*.pt
+
+# Machine settings and credentials.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

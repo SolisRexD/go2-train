@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/Zhengtianjin/go2-supermimic",
+  "commit": "d9eee9b3f248e5300e636c433255db2c1c3e086a",
+  "files": 52,
+  "excluded": "upstream demonstration GIFs only",
+  "verified": "all files matched the archived upstream Git blob hashes at initial restoration",
+  "local_changes": "local-changes.md"
+}

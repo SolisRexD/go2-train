@@ -1,0 +1,25 @@
+[project]
+name = "supermimic-go2-runtime"
+version = "0.1.0"
+description = "Pinned Linux/server runtime for the Go2 SuperMimic simulation baseline"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "go2-supermimic",
+    "mjlab==1.6.0",
+    "torch==2.14.1",
+    "pytest>=8,<10",
+]
+
+[tool.uv]
+package = false
+# OS-PORTABILITY: Linux/server wheels; Windows lock is in runtime/windows/.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+go2-supermimic = { path = "../go2-lab", editable = true }
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

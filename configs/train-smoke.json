@@ -1,0 +1,18 @@
+{
+  "task": "Go2-Chase-Flat",
+  "num_envs": 16,
+  "iterations": 4,
+  "buffer_len": 64,
+  "archive_size": 128,
+  "warmup_iterations": 1,
+  "collect_steps": 8,
+  "wm_batch": 32,
+  "wm_updates": 1,
+  "imag_batch": 32,
+  "critic_epochs": 1,
+  "critic_minibatches": 1,
+  "compile": false,
+  "log_interval": 1,
+  "save_interval": 4,
+  "run_name": "native-smoke"
+}

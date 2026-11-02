@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+# Preserve exact upstream asset/weight/PDF bytes for provenance checks.
+*.obj binary
+*.pt binary
+*.pdf binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.mp4 binary
