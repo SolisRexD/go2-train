@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--num-envs", type=int)
     parser.add_argument("--iterations", type=int)
-    parser.add_argument("--task", choices=("Go2-Chase-Flat", "Go2-Chase-Terrain", "Go2-Chase-Obstacles"))
+    parser.add_argument("--task", choices=("Go2-Chase-Flat", "Go2-Chase-Terrain", "Go2-Chase-Obstacles", "Go2-Traverse-Threshold-Pilot", "Go2-Traverse-Sandbox"))
     parser.add_argument("--resume", type=Path, help="Full training checkpoint, including world model and critic")
     parser.add_argument("--actor-checkpoint", type=Path, help="Initialize only the actor, e.g. weights/flat.pt")
     parser.add_argument("--set", action="append", default=[], metavar="FIELD=JSON",
@@ -33,7 +33,8 @@ def main():
 
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("high")
-    path = args.config or ROOT / f"configs/train-{args.profile}.json"
+    default_config = "train-sandbox-local.json" if args.profile == "local" else f"train-{args.profile}.json"
+    path = args.config or ROOT / "configs" / default_config
     settings = json.loads(path.read_text(encoding="utf-8"))
     settings["device"] = args.device
     # OS-PORTABILITY: outputs remain relative to this checkout; do not put a
@@ -76,9 +77,15 @@ def main():
             print(f"Actor initialized from {args.actor_checkpoint}; world model/critic start fresh.", flush=True)
         metadata = {"platform": sys.platform, "python": platform.python_version(),
                     "torch": torch.__version__, "device": cfg.device,
-                    "config": asdict(cfg), "profile": args.profile}
+                    "config": asdict(cfg), "profile": args.profile,
+                    "actor_checkpoint": str(args.actor_checkpoint.resolve()) if args.actor_checkpoint else None}
         (trainer.log_dir / "launch.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
         trainer.run()
+        if cfg.task == "Go2-Traverse-Sandbox":
+            from go2_supermimic.env.sandbox import coverage_report
+            coverage = coverage_report(trainer.env)
+            (trainer.log_dir / "terrain-coverage.json").write_text(json.dumps(coverage, indent=2), encoding="utf-8")
+            print("Sandbox coverage: " + json.dumps(coverage), flush=True)
         if args.profile == "smoke" and trainer.last_ckpt:
             validate_training(trainer.last_ckpt)
     finally:

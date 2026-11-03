@@ -92,7 +92,7 @@ def build_height_field(model, data, geom_ids: list[int], bounds: tuple[float, fl
 
 
 def env_height_field(env, exclude_geoms: set[int], half: float, res: float,
-                     cache_dir: str) -> HeightField:
+                     cache_dir: str, relative_bounds=None) -> HeightField:
   """Height field of an env's terrain (every geom not in exclude_geoms) over all
   sub-terrain origins +- half (so envs can move between tiles), ray-cast once and
   cached under cache_dir by content hash."""
@@ -101,11 +101,18 @@ def env_height_field(env, exclude_geoms: set[int], half: float, res: float,
   origins = origins.cpu().numpy()
   bounds = (origins[:, 0].min() - half, origins[:, 1].min() - half,
             origins[:, 0].max() + half, origins[:, 1].max() + half)
+  if relative_bounds is not None:
+    x0, y0, x1, y1 = relative_bounds
+    bounds = (origins[:, 0].min()+x0, origins[:, 1].min()+y0,
+              origins[:, 0].max()+x1, origins[:, 1].max()+y1)
   model = env.sim.mj_model
   geoms = [g for g in range(model.ngeom) if g not in exclude_geoms]
   key = hashlib.sha1(
     np.concatenate([model.geom_pos[geoms].ravel(), model.geom_size[geoms].ravel(),
                     np.array(bounds), [res]]).tobytes()
+    + model.geom_quat[geoms].tobytes() + model.geom_type[geoms].tobytes()
+    + model.geom_dataid[geoms].tobytes()
+    + model.mesh_vert.tobytes() + model.mesh_face.tobytes()
     + (model.hfield_data.tobytes() if model.nhfield else b"")
   ).hexdigest()[:12]
   path = Path(cache_dir) / f"heightfield_{key}.pt"

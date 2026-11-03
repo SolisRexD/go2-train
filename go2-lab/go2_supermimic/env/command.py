@@ -81,11 +81,14 @@ class TargetCommand(CommandTerm):
     return self.gen.has_dodge
 
   def _height_field(self, env) -> tr.HeightField:
+    if self.cfg.target.sandbox_seed is not None:
+      from go2_supermimic.env.sandbox import ProceduralField
+      return ProceduralField(self.cfg.target.sandbox_seed)
     exclude = {int(g) for g in self.robot.indexing.geom_ids}
     for entity in self._obstacles:
       exclude.update(int(g) for g in entity.indexing.geom_ids)
     return tr.env_height_field(env, exclude, self.cfg.target.arena_radius + 1.5,
-                               self.cfg.field_res, self.cfg.cache_dir)
+                               self.cfg.field_res, self.cfg.cache_dir, self.cfg.field_bounds)
 
   def ground_under_base(self) -> torch.Tensor:
     """Terrain height under the base (N,); 0 on flat ground."""
@@ -291,6 +294,8 @@ class TargetCommandCfg(CommandTermCfg):
   terrain: bool = False
   """Generated terrain: build the height field (ball heights follow the ground)."""
   field_res: float = 0.02
+  field_bounds: tuple[float, float, float, float] | None = None
+  """Optional rectangular XY bounds relative to terrain origin for long courses."""
   """Height-field grid [m]: bilinear sampling blurs a step over one cell."""
   cache_dir: str = "logs/heightfields"
   target: BallTargetCfg = field(default_factory=BallTargetCfg)

@@ -2,15 +2,35 @@
 
 在克隆后的项目根目录执行以下命令；原开发机目录为 `E:\supermimic`，其他设备可使用任意目录。Windows 用于小规模训练、调试和实时观察，配置确认后再到服务器扩大训练。下面的默认命令全部使用原生 Windows Python，不启动 WSL。平台相关改动见 [PORTABILITY.md](PORTABILITY.md)，统一搜索标记为 `OS-PORTABILITY`。新设备先按 [README.md](README.md) 安装依赖。
 
-当前已使用社区 Go2 版 SuperMimic：训练中由 MuJoCo 采集状态转移，拟合可微世界模型，通过模型内推演与 BPTT 更新 actor，并训练 critic。Windows 的 4 次迭代验证了这些更新实际发生；尚未完成论文全量复现或本项目专用通行任务训练。默认窗口加载社区预训练 actor，并非这 4 次迭代学出的策略。执行策略时只需要 actor，世界模型用于训练阶段的优化。
+当前已使用社区 Go2 版 SuperMimic：训练中由 MuJoCo 采集状态转移，拟合可微世界模型，通过模型内推演与 BPTT 更新 actor，并训练 critic。Windows 已完成原始基线检查、单门槛试跑以及二维沙盒的 48 迭代短训练；尚未完成论文全量复现或完整通行训练。默认窗口优先加载最新沙盒检查点。执行策略时只需要 actor，世界模型用于训练阶段的优化。
+
+## 当前主任务：二维沙盒
+
+同一个策略在开放场景内联合学习。当前地图为 `noise-prefabs-v2`：连续噪声地形先生成，再按规则选址和放置院落、楼梯平台、门廊。建筑间距缩短到 7.2 m，增加练习点密度；单机器人附近最多加载 16 栋建筑。CPU 查看和 GPU 批训练均使用固定容量地形/建筑池，随着机器人移动补充区域，详见 [SANDBOX.md](docs/SANDBOX.md)。旧版 48 迭代拼块地图检查点仅作 actor 预览，不能说明新地图通行能力；更换世界版本后应使用 `-ActorCheckpoint`，重新训练世界模型与 critic。
+
+```powershell
+.\run-go2.ps1 -Mode train -Config configs/train-sandbox-local.json -ActorCheckpoint go2-lab/weights/terrain.pt
+.\run-go2.ps1 -Checkpoint outputs/training/<本次目录>/model_128.pt
+```
+
+沙盒中 `F` 切换全景/跟随镜头，`WASD` 改变行走目标；`N` 为人工跳到相邻地块，仅用于检查地图。
+
+## 早先的单门槛回归检查
+
+本次 4 cm 门槛任务使用 16 环境，世界模型更新 128 次、actor 更新 64 次、critic 更新 256 次。检查点和日志保存在本机 `outputs/`，不随 Git 同步。任务范围及重跑命令见 [THRESHOLD_PILOT.md](docs/THRESHOLD_PILOT.md)。
+
+```powershell
+.\run-go2.ps1 -Checkpoint outputs/training/2026-11-03_19-41-13_threshold-pilot/model_128.pt
+```
 
 ## 直接打开交互窗口
 
 ```powershell
 .\run-go2.ps1
+.\run-go2.ps1 -Seed 43              # 用不同种子观察噪声地形和建筑布局
 ```
 
-默认加载上游 `terrain.pt`，显示台阶上的 Go2 与绿色追逐目标。可直接操作：
+默认显示二维沙盒并加载本机最新的沙盒检查点；没有检查点时会提示使用社区 actor 预览地图。显式加 `-Terrain stairs` 可查看原台阶追逐基线。可直接操作：
 
 - 空格：暂停/继续。
 - Enter：重置机器人和目标。
@@ -41,14 +61,14 @@
 .\run-go2.ps1 -Mode smoke-train
 ```
 
-正常本地训练使用 `configs/train-local.json`：默认 16 个环境、2000 次迭代，训练同一个上游 SuperMimic Trainer，关闭可选的 `torch.compile`。
+正常本地训练默认使用 `configs/train-sandbox-local.json`：12 个环境、128 次迭代，复用 SuperMimic Trainer，关闭可选的 `torch.compile`。旧 `configs/train-local.json` 保留为追逐基线配置，需显式选择。
 
 ```powershell
 .\run-go2.ps1 -Mode train
 .\run-go2.ps1 -Mode train -NumEnvs 16 -Iterations 1000
 ```
 
-本地配置前 300 次迭代用于世界模型预热，之后才开始策略更新。不要把只有几次迭代的 smoke 检查点当作可用的行走策略。规模小也需要足够训练时间，现成策略效果不代表从零训练已复现。
+默认沙盒配置前 64 次迭代用于世界模型预热，之后才开始策略更新。短运行不能当作可用的行走策略。规模小也需要足够训练时间，现成策略效果不代表从零训练已复现。
 
 初始化已有 actor，让世界模型与 critic 从头训练：
 

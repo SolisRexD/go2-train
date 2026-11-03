@@ -11,8 +11,9 @@ from go2_platform import ROOT, configure_environment, install_compatibility, sel
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--terrain", choices=("flat", "stairs", "stairs_inv"), default="stairs")
+    parser.add_argument("--terrain", choices=("flat", "stairs", "stairs_inv", "threshold", "sandbox"), default="sandbox")
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--sandbox-seed", type=int, help="Override the sandbox world seed for observation")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--physics", choices=("native", "warp"), default="native",
                         help="native: fast CPU desktop preview; warp: exact batch environment")
@@ -30,7 +31,16 @@ def main():
     from go2_supermimic.supermimic.train import Actor
 
     torch.set_num_threads(4)
-    checkpoint = args.checkpoint or ROOT / "go2-lab/weights/terrain.pt"
+    checkpoint = args.checkpoint
+    preview_baseline = False
+    if checkpoint is None and args.terrain == "sandbox":
+        candidates = list((ROOT / "outputs/training").glob("*_sandbox/model_*.pt"))
+        if candidates:
+            checkpoint = max(candidates, key=lambda p: p.stat().st_mtime)
+        else:
+            preview_baseline = True
+            print("Sandbox map preview uses the community terrain actor; no sandbox training checkpoint found.", flush=True)
+    checkpoint = checkpoint or ROOT / "go2-lab/weights/terrain.pt"
     inference_device = "cpu" if args.physics == "native" else args.device
     state = torch.load(checkpoint, map_location=inference_device, weights_only=True)
     obs_dim = state["actor"]["norm.mean"].numel()
@@ -39,7 +49,24 @@ def main():
         raise ValueError(f"Unsupported observation size {obs_dim}; use flat or terrain weights")
     if obs_dim == 350 and args.terrain != "flat":
         raise ValueError("Flat policy has no terrain scan; select --terrain flat")
-    cfg = load_env_cfg(tasks[obs_dim], play=True)
+    task = state.get("cfg", {}).get("task", tasks[obs_dim])
+    if preview_baseline:
+        task = "Go2-Traverse-Sandbox"
+    if task == "Go2-Traverse-Sandbox":
+        args.terrain = "sandbox"
+    elif task == "Go2-Traverse-Threshold-Pilot":
+        args.terrain = "threshold"
+    elif args.terrain in ("threshold", "sandbox"):
+        raise ValueError("Traverse preview requires a matching task checkpoint")
+    args.task, args.checkpoint = task, checkpoint.resolve()
+    cfg = load_env_cfg(task, play=True)
+    if task == "Go2-Traverse-Sandbox":
+        from go2_supermimic.env.sandbox import WORLD_VERSION
+        seed = state["cfg"].get("sandbox_seed", 42) if args.sandbox_seed is None else args.sandbox_seed
+        cfg.commands["target"].target.sandbox_seed = seed
+        print(f"Sandbox world: {WORLD_VERSION}, seed={seed}; noise terrain + rule-placed buildings.", flush=True)
+        if state["cfg"].get("sandbox_world_version") != WORLD_VERSION or seed != state["cfg"].get("sandbox_seed", 42):
+            print("Actor preview on a different world; this checkpoint has not been trained/validated on this map.", flush=True)
     cfg.scene.num_envs = 1
     cfg.commands["target"].mode_probs = (1.0, 0.0, 0.0)
     select_preview_terrain(cfg, args.terrain)

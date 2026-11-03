@@ -61,6 +61,10 @@ KIND_NAMES = ("ball", "low bar", "high bar")
 
 @dataclass(kw_only=True)
 class BallTargetCfg:
+  sandbox_seed: int | None = None
+  """Seed for a streamed 2D sandbox; None preserves the original tasks."""
+  traverse_pilot: bool = False
+  """T01 pilot: reuse legacy target slots for a fixed goal; no chase/dodge motion."""
   arena_radius: float = 5.0
   """The chase ball is kept inside this radius around the arena center [m]."""
   curriculum_steps: int = 2000 * 24
@@ -345,6 +349,25 @@ class BallTarget:
     self.respawn_dodge(env_ids, robot_xy, robot_yaw)
     self.resample(env_ids)
 
+    if cfg.sandbox_seed is not None:
+      from go2_supermimic.env.sandbox import initial_goal, advance_navigation
+      goal, direction = initial_goal(robot_xy, robot_yaw, self.field)
+      self.holder_pos[env_ids], self.holder_vel[env_ids] = goal, direction
+      self.has_chase[env_ids], self.has_dodge[env_ids] = True, False
+      self.chase_vel[env_ids] = 0.
+      state = {k: v[env_ids] for k,v in self.state().items()}
+      new = advance_navigation(state, torch.ones(n, device=self.device), robot_xy, self.field)
+      self.chase_pos[env_ids] = new["chase_pos"]
+    elif cfg.traverse_pilot:
+      from go2_supermimic.env.traverse_pilot import GOAL_OFFSET
+      goal = center_xy + center_xy.new_tensor([GOAL_OFFSET, 0.0])
+      self.holder_pos[env_ids] = goal
+      self.chase_pos[env_ids, :2] = goal
+      self.chase_pos[env_ids, 2] = 0.15
+      self.chase_vel[env_ids] = 0.0
+      self.has_chase[env_ids] = True
+      self.has_dodge[env_ids] = False
+
   def respawn_dodge(self, env_ids: torch.Tensor, robot_xy: torch.Tensor, robot_yaw: torch.Tensor):
     """Hand the next obstacle to the thrower; it is thrown after a random gap."""
     if len(env_ids) == 0:
@@ -418,6 +441,11 @@ def advance(
   robot_xy, robot_vel (N, 2) and robot_yaw (N,) are treated as data; field is
   the terrain (only used when bars follow the ground).
   """
+  if cfg.sandbox_seed is not None:
+    from go2_supermimic.env.sandbox import advance_navigation
+    return advance_navigation(st, dt, robot_xy, field)
+  if cfg.traverse_pilot:
+    return dict(st)  # Fixed goal in both actual and imagined trajectories.
   dt1 = dt.unsqueeze(-1)
   sdt = dt.sqrt()
   active = dt > 0

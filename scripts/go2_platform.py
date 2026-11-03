@@ -36,6 +36,8 @@ def install_compatibility():
 
 
 def select_preview_terrain(cfg, terrain):
+    if cfg.scene.terrain is None:
+        return
     generator = cfg.scene.terrain.terrain_generator
     if generator is None:
         return

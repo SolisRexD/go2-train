@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "status": "design_only_not_registered_as_a_training_task",
+  "proposed_task": "Go2-Traverse-v1",
+  "active_layout": "Go2-Traverse-Sandbox: one seeded, streaming 2D scene; one shared policy for all families",
+  "units": "SI; angles explicitly suffixed _deg use degrees",
+  "robot": "Unitree Go2 EDU, stock hardware",
+  "control_dt_s": 0.02,
+  "physics_dt_s": 0.005,
+  "map": {
+    "frame": "x along route, y left, z up; ground heights >= 0",
+    "lane_width_m": [1.2, 2.0],
+    "default_lane_width_m": 1.5,
+    "approach_length_m": 1.5,
+    "exit_length_m": 1.5,
+    "landing_length_m": [1.2, 1.8],
+    "boundary_grace_m": 0.15,
+    "boundary_grace_s": 0.2,
+    "friction_nominal": 0.8,
+    "friction_train": [0.45, 1.1],
+    "restitution": 0.0,
+    "geometry": "explicit solids, with exact collision surfaces and face semantics",
+    "surface_labels": ["floor", "tread", "riser", "threshold_top", "threshold_side", "bevel", "ramp", "rough_top"],
+    "families": {
+      "flat": {"route_length_m": [4.0, 8.0]},
+      "threshold": {
+        "height_m": [0.02, 0.08], "depth_m": [0.03, 0.20],
+        "shapes": ["rectangular", "beveled"], "bevel_run_m": [0.005, 0.03],
+        "count": [1, 3], "clear_spacing_m": [0.8, 1.5],
+        "feature_yaw_deg": [-20.0, 20.0], "span": "full lane plus shoulder"
+      },
+      "single_step": {
+        "height_m": [0.05, 0.18], "directions": ["up", "down"],
+        "platform_length_min_m": 1.5, "feature_yaw_deg": [-15.0, 15.0]
+      },
+      "stairs": {
+        "riser_height_m": [0.10, 0.18], "tread_depth_m": [0.26, 0.32],
+        "riser_count": [3, 8], "directions": ["up", "down"],
+        "initial_uniform_flight": true, "late_height_jitter_m": 0.01,
+        "late_depth_jitter_m": 0.02, "jitter_must_stay_in_family_range": true,
+        "nosing_overhang_m": 0.0, "open_risers": false,
+        "feature_yaw_deg": [-15.0, 15.0]
+      },
+      "ramp": {"angle_deg": [3.0, 15.0], "run_m": [1.0, 2.0], "directions": ["up", "down"]},
+      "rough": {"cell_width_m": [0.15, 0.35], "height_range_m": [0.0, 0.04], "hole_free": true},
+      "mixed": {
+        "route_length_max_m": 14.0,
+        "components": ["threshold", "single_step", "stairs", "ramp", "rough"],
+        "component_count": [2, 4], "separation_landing_min_m": 1.2,
+        "straight_route_first": true
+      }
+    }
+  },
+  "commands": {
+    "forward_speed_mps": [0.1, 0.4],
+    "flat_or_landing_lateral_speed_mps": [-0.1, 0.1],
+    "flat_or_landing_yaw_rate_radps": [-0.3, 0.3],
+    "stop_probability": 0.15,
+    "stop_duration_s": [1.0, 3.0],
+    "stop_locations": "flat and landings initially",
+    "command_ramp_s": 0.5,
+    "moving_threshold_mps": 0.03,
+    "speed_source": "externally scheduled command; policy cannot lower its own target"
+  },
+  "curriculum": [
+    {"stage": "C0", "mixture": {"flat": 1.0}, "speed_mps": [0.1, 0.2]},
+    {"stage": "C1", "mixture": {"flat": 0.25, "threshold": 0.5, "single_step": 0.25},
+      "threshold_height_m": [0.02, 0.04], "single_step_height_m": [0.05, 0.08], "speed_mps": [0.1, 0.2]},
+    {"stage": "C2", "mixture": {"flat": 0.15, "threshold": 0.25, "single_step": 0.25, "stairs": 0.25, "ramp": 0.1},
+      "threshold_height_m": [0.02, 0.06], "single_step_height_m": [0.05, 0.12],
+      "stairs_height_m": [0.06, 0.10], "stairs_depth_m": [0.32, 0.40], "stairs_count": [2, 4],
+      "ramp_angle_deg": [3.0, 8.0], "speed_mps": [0.1, 0.3]},
+    {"stage": "C3", "mixture": {"flat": 0.1, "threshold": 0.2, "single_step": 0.2, "stairs": 0.35, "ramp": 0.1, "rough": 0.05},
+      "stairs_height_m": [0.10, 0.16], "stairs_depth_m": [0.28, 0.32], "stairs_count": [3, 6], "speed_mps": [0.1, 0.3]},
+    {"stage": "C4", "mixture": {"flat": 0.1, "threshold": 0.15, "single_step": 0.15, "stairs": 0.3, "ramp": 0.1, "rough": 0.1, "mixed": 0.1},
+      "use_full_family_ranges": true, "speed_mps": [0.1, 0.4]}
+  ],
+  "contact": {
+    "foot_radius_m": 0.022,
+    "support_normal_max_tilt_deg": 35.0,
+    "support_force_on_bodyweight_fraction": 0.02,
+    "support_force_off_bodyweight_fraction": 0.01,
+    "support_hysteresis_s": 0.02,
+    "event_separation_s": 0.10,
+    "significant_impulse_bodyweight_seconds": 0.001,
+    "dynamic_contact_closing_speed_mps": 0.05,
+    "all_contacts_logged_before_filtering": true,
+    "thresholds_require_stationary_and_scripted_contact_calibration": true
+  },
+  "reward": {
+    "status": "initial_weights_to_calibrate_not_a_verified_recipe",
+    "aggregation": "dt * sum(rate_weight * rate_term) + sum(event_weight * event_term)",
+    "velocity_sigma_mps": 0.15,
+    "yaw_sigma_radps": 0.3,
+    "swing_clearance_m": [0.025, 0.06],
+    "footprint_edge_margin_m": 0.015,
+    "body_clearance_margin_m": 0.03,
+    "slip_speed_scale_mps": 0.10,
+    "landing_normal_speed_free_mps": 0.15,
+    "landing_normal_speed_scale_mps": 0.5,
+    "angular_rate_scale_radps": 1.5,
+    "roll_free_deg": 10.0,
+    "pitch_envelope_margin_deg": 10.0,
+    "pitch_envelope_limit_deg": 40.0,
+    "attitude_excess_scale_deg": 20.0,
+    "action_delta_scale": 0.25,
+    "joint_limit_excess_scale_rad": 0.10,
+    "distance_softness_m": 0.01,
+    "event_gate_softness_m": 0.02,
+    "rates": {
+      "velocity_tracking": 2.0,
+      "yaw_tracking": 0.4,
+      "foot_side_risk": -3.0,
+      "leg_body_clearance": -5.0,
+      "support_slip": -1.0,
+      "landing_speed": -0.5,
+      "swing_clearance": -0.6,
+      "foothold_edge": -0.3,
+      "attitude_envelope": -0.3,
+      "roll_pitch_rate": -0.1,
+      "action_change": -0.05,
+      "torque_usage": -0.05,
+      "joint_limit": -1.0,
+      "moving_time": -0.05
+    },
+    "events": {
+      "new_route_progress_per_m": 2.0,
+      "success_once": 10.0,
+      "foot_side_contact": -2.0,
+      "leg_contact": -5.0,
+      "body_contact": -10.0,
+      "failure_once": -30.0,
+      "timeout_once": -10.0
+    },
+    "rate_cost_normalization": "mean over relevant 4 feet / 12 joints, bounded [0,1]; retain unclipped diagnostics",
+    "event_counting": "per contacting body or foot, once per episode of contact, not once per physics tick"
+  },
+  "termination": {
+    "tilt_deg": 60.0, "tilt_hold_s": 0.15,
+    "body_contact_hold_s": 0.05,
+    "severe_body_impulse_bodyweight_seconds": 0.02,
+    "stuck_window_s": 8.0, "stuck_progress_m": 0.10,
+    "goal_stop_speed_mps": 0.08, "goal_hold_s": 0.5,
+    "timeout_formula": "15 + 1.8 * route_length_m / max(nominal_speed_mps,0.1) + scheduled_stop_seconds",
+    "failure_reasons": ["fall", "sustained_or_severe_body_contact", "left_route", "stuck"],
+    "numerical_failure": "record infrastructure/model failure separately; never count as success"
+  },
+  "evaluation": {
+    "seed_ranges": {"train": [0, 99999], "validation": [100000, 109999], "test": [200000, 209999], "stress": [300000, 309999]},
+    "fixed_suite_is_immutable_after_first_training": true,
+    "geometry_and_schedule_hash_must_not_overlap_splits": true,
+    "promotion_episodes_per_family_direction": 200,
+    "promotion_consecutive_evaluations": 3,
+    "promotion_success_min": 0.95, "promotion_fall_rate_max": 0.01,
+    "promotion_clean_pass_min": 0.90, "promotion_body_contact_max_count": 0,
+    "final_episodes_per_family_direction": 300,
+    "final_success_min": 0.95, "final_clean_pass_min": 0.95,
+    "final_fall_rate_max": 0.01, "final_body_contact_max_count": 0,
+    "final_velocity_rmse_max_mps": 0.08,
+    "report_binomial_95_percent_intervals": true,
+    "stress_only": {"step_height_m": [0.18, 0.22], "tread_depth_m": [0.22, 0.26], "friction": [0.25, 0.45]},
+    "stress_failure_does_not_expand_claimed_operating_range": true
+  },
+  "showcase_profiles": [
+    {"id": "T01", "label": "门槛", "length_m": 4.5, "initial_height_m": 0.0,
+      "features": [{"kind": "threshold", "x_m": 1.8, "height_m": 0.04, "depth_m": 0.08, "shape": "rectangular"}]},
+    {"id": "T02", "label": "单级上台阶", "length_m": 4.8, "initial_height_m": 0.0,
+      "features": [{"kind": "step", "x_m": 1.8, "height_m": 0.12}]},
+    {"id": "T03", "label": "单级下台阶", "length_m": 4.8, "initial_height_m": 0.12,
+      "features": [{"kind": "step", "x_m": 1.8, "height_m": -0.12}]},
+    {"id": "T04", "label": "连续上楼", "length_m": 6.0, "initial_height_m": 0.0,
+      "features": [{"kind": "stairs", "x_m": 1.8, "height_m": 0.15, "tread_m": 0.30, "count": 6}]},
+    {"id": "T05", "label": "连续下楼", "length_m": 6.0, "initial_height_m": 0.9,
+      "features": [{"kind": "stairs", "x_m": 1.8, "height_m": -0.15, "tread_m": 0.30, "count": 6}]},
+    {"id": "T06", "label": "门槛＋上楼＋平台＋下楼", "length_m": 10.5, "initial_height_m": 0.0,
+      "features": [
+        {"kind": "threshold", "x_m": 1.6, "height_m": 0.05, "depth_m": 0.10, "shape": "beveled", "bevel_run_m": 0.02},
+        {"kind": "stairs", "x_m": 3.0, "height_m": 0.12, "tread_m": 0.30, "count": 4},
+        {"kind": "stairs", "x_m": 5.7, "height_m": -0.12, "tread_m": 0.30, "count": 4}
+      ]}
+  ]
+}

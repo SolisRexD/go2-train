@@ -116,6 +116,14 @@ class Imagination:
   def _rewards(self, s0, s1, pose1, gst, a, a_prev, k):
     """k: per-rollout constants (default_q, scale, limits, hint_weight tensor)."""
     cfg, w, c = self.cfg, self.cfg.weights, self.c
+    if self.target_cfg.sandbox_seed is not None:
+      from go2_supermimic.env.sandbox import reward_density
+      reward, terms = reward_density(s1, pose1, gst, a, a_prev, self.field)
+      return reward * cfg.dt, terms
+    if self.target_cfg.traverse_pilot:
+      from go2_supermimic.env.traverse_pilot import reward_density
+      reward, terms = reward_density(s1, pose1, gst["center"], a, a_prev, self.field)
+      return reward * cfg.dt, terms
     chase = gst["has_chase"].float()
     dodge = gst["has_dodge"].float()
     yaw = pose1[:, 2]

@@ -1,0 +1,22 @@
+{
+  "task": "Go2-Traverse-Sandbox",
+  "num_envs": 12,
+  "iterations": 128,
+  "buffer_len": 256,
+  "archive_size": 2048,
+  "warmup_iterations": 64,
+  "collect_steps": 8,
+  "wm_batch": 128,
+  "wm_updates": 1,
+  "imag_batch": 32,
+  "horizon": 16,
+  "critic_epochs": 2,
+  "critic_minibatches": 2,
+  "actor_lr_scale": 0.1,
+  "actor_ramp_iterations": 20,
+  "dodge_shaping": 0.0,
+  "compile": false,
+  "log_interval": 8,
+  "save_interval": 64,
+  "run_name": "sandbox"
+}

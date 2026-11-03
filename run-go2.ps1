@@ -1,8 +1,8 @@
 param(
     [ValidateSet('play', 'demo', 'doctor', 'train', 'smoke-train', 'record', 'benchmark')]
     [string]$Mode = 'play',
-    [ValidateSet('flat', 'stairs', 'stairs_inv')]
-    [string]$Terrain = 'stairs',
+    [ValidateSet('flat', 'stairs', 'stairs_inv', 'threshold', 'sandbox')]
+    [string]$Terrain = 'sandbox',
     [double]$Seconds = 0,
     [int]$NumEnvs = 0,
     [int]$Iterations = 0,
@@ -11,8 +11,10 @@ param(
     [ValidateSet('native', 'warp')]
     [string]$Physics = 'native',
     [string]$Checkpoint = '',
+    [Nullable[int]]$Seed = $null,
     [string]$Resume = '',
     [string]$ActorCheckpoint = '',
+    [string]$Config = '',
     [string[]]$Set = @()
 )
 
@@ -29,10 +31,12 @@ if ($Mode -in @('play', 'demo')) {
     $entry = Join-Path $PSScriptRoot 'scripts/play_go2.py'
     $entryArgs = @('--terrain', $Terrain, '--device', $Device, '--physics', $Physics, '--seconds', $Seconds)
     if ($Checkpoint) { $entryArgs += @('--checkpoint', (Resolve-Path -LiteralPath $Checkpoint).Path) }
+    if ($null -ne $Seed) { $entryArgs += @('--sandbox-seed', $Seed) }
 } elseif ($Mode -in @('train', 'smoke-train')) {
     $entry = Join-Path $PSScriptRoot 'scripts/train_go2.py'
     $profile = if ($Mode -eq 'smoke-train') { 'smoke' } else { 'local' }
     $entryArgs = @('--profile', $profile, '--device', $Device)
+    if ($Config) { $entryArgs += @('--config', (Resolve-Path -LiteralPath $Config).Path) }
     if ($NumEnvs) { $entryArgs += @('--num-envs', $NumEnvs) }
     if ($Iterations) { $entryArgs += @('--iterations', $Iterations) }
     if ($Task) { $entryArgs += @('--task', $Task) }
@@ -43,7 +47,8 @@ if ($Mode -in @('play', 'demo')) {
     $entry = Join-Path $PSScriptRoot 'scripts/run_go2.py'
     $legacyMode = if ($Mode -eq 'record') { 'demo' } else { $Mode }
     $duration = if ($Seconds -gt 0) { $Seconds } else { 10 }
-    $entryArgs = @($legacyMode, '--terrain', $Terrain, '--seconds', $duration)
+    $legacyTerrain = if ($Terrain -eq 'sandbox') { 'stairs' } else { $Terrain }
+    $entryArgs = @($legacyMode, '--terrain', $legacyTerrain, '--seconds', $duration)
 }
 # OS-PORTABILITY: Windows PowerShell 5 converts redirected native stderr warnings
 # into ErrorRecords. Judge Python by its exit code, not by a harmless warning.

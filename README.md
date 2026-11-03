@@ -4,7 +4,7 @@
 
 **Windows 做小规模训练和实时观察，Linux 服务器做大规模训练；两端复用同一训练代码。** 本仓库包含运行所需的 Go2 网格和三套社区基线 actor 权重，克隆后按对应平台安装依赖即可，不需要复制虚拟环境。
 
-目前已跑通社区 Go2 版 SuperMimic 的仿真采样、世界模型拟合、BPTT 策略更新和 critic 训练，以及原生 Windows 交互查看器。专用门槛/楼梯任务、原装传感器接入和真机部署尚未完成；现有追逐基线的表现不代表目标任务已实现。
+当前主任务是 [二维程序化沙盒](docs/SANDBOX.md)：先用多尺度噪声生成连续起伏地形，再按坡度、高差和间距规则生成院落、楼梯平台和门廊，同一策略学习自然地面及建筑中的门槛、台阶和楼梯。随着机器人移动生成并回收附近地形与建筑。已接入社区 Go2 版 SuperMimic 的真实采样、世界模型拟合、BPTT 策略更新和 critic 训练。原来的 [4 cm 门槛试跑](docs/THRESHOLD_PILOT.md) 保留作回归检查。短训练不代表稳定通行能力；原装传感器和真机部署尚未接入。
 
 ## 获取代码
 
@@ -21,15 +21,21 @@ cd supermimic-go2
 
 ```powershell
 uv sync --project runtime/windows --frozen --python 3.12.14
-.\run-go2.ps1                         # 实时查看现成台阶策略
+.\run-go2.ps1                         # 实时查看沙盒，优先加载本机最新沙盒检查点
 .\run-go2.ps1 -Mode doctor            # 检查 CUDA 与依赖
 .\run-go2.ps1 -Mode smoke-train       # 最小完整训练循环
-.\run-go2.ps1 -Mode train -NumEnvs 16 # 本地小规模训练
+.\run-go2.ps1 -Mode train            # 本地沙盒训练，默认 12 环境
 ```
 
 窗口中空格暂停/继续、Enter 重置、右方向键单步、鼠标控制视角。默认查看器使用 CPU MuJoCo 实时步进，训练使用 GPU 批量环境；需要观察完整批量环境时使用 `-Physics warp`。
 
-本地训练预设是 2000 次迭代，前 300 次为世界模型预热；smoke 仅运行 4 次迭代用于检查更新与保存，不能据此得到可用行走策略。详细命令见 [RUNNING.md](RUNNING.md)。
+默认本地沙盒预设为 128 次迭代，前 64 次拟合世界模型；短训练不能据此得到可用行走策略。未训练的新设备会明确提示使用社区基线预览沙盒地图。原 `smoke` 仍为 4 次迭代的旧基线检查。详细命令见 [RUNNING.md](RUNNING.md)。
+
+当前沙盒任务使用专用配置：
+
+```powershell
+.\run-go2.ps1 -Mode train -Config configs/train-sandbox-local.json -ActorCheckpoint go2-lab/weights/terrain.pt
+```
 
 ## Linux 服务器
 
@@ -57,6 +63,8 @@ runtime/.venv/bin/python scripts/train_go2.py --profile server --device cuda:0
 
 - [多设备开发](docs/DEVELOPMENT.md)：分支、同步、安装与检查点管理。
 - [任务目标](GO2_TASK.md)：场景范围、观测和验收指标。
+- [当前策略与通行设计](docs/TERRAIN_DESIGN.md)：社区策略来源、控制与训练、现有奖励和新任务方案。
+- [地图与奖励 v1](docs/MAPS_AND_REWARDS.md)：地形尺寸、训练课程、绊碰判定、奖励系数与验收设计。
 - [复现计划](REPRODUCTION_PLAN.md)：方法范围、完成情况和后续工作。
 - [真机部署路线](docs/DEPLOYMENT.md)：原装感知、机上推理和 SDK 适配。
 - [验证记录](docs/VALIDATION.md)：已完成的检查及其范围。

@@ -34,6 +34,10 @@ class TrainCfg:
   # Local launch presets disable torch.compile; server presets may enable it.
   device: str = "cuda:0"
   task: str = "Go2-Chase-Terrain"
+  sandbox_seed: int = 42
+  """Reproducible coordinate-based terrain seed for Go2-Traverse-Sandbox."""
+  sandbox_world_version: str = "noise-prefabs-v2"
+  """Generation rules are part of the training task, not just the display."""
   num_envs: int = 4096
   buffer_len: int = 1000
   iterations: int = 40_000
@@ -236,6 +240,12 @@ class Trainer:
     torch.manual_seed(cfg.seed)
     env_cfg = load_env_cfg(cfg.task)
     env_cfg.scene.num_envs = cfg.num_envs
+    if env_cfg.commands["target"].target.sandbox_seed is not None:
+      from go2_supermimic.env.sandbox import configure_pool, WORLD_VERSION
+      if cfg.sandbox_world_version != WORLD_VERSION:
+        raise ValueError(f"Unsupported sandbox version: {cfg.sandbox_world_version}; current: {WORLD_VERSION}")
+      env_cfg.commands["target"].target.sandbox_seed = cfg.sandbox_seed
+      configure_pool(env_cfg, cfg.num_envs)
     env_cfg.seed = cfg.seed
     env_cfg.commands["target"].target.curriculum_steps = cfg.target_curriculum_iterations
     if "terrain_levels" in env_cfg.curriculum:
@@ -307,6 +317,12 @@ class Trainer:
 
   def load(self, path: str) -> None:
     ckpt = torch.load(path, map_location=self.dev, weights_only=False)
+    if self.cfg.task == "Go2-Traverse-Sandbox":
+      old = ckpt.get("cfg", {})
+      if (old.get("sandbox_world_version") != self.cfg.sandbox_world_version
+          or old.get("sandbox_seed", 42) != self.cfg.sandbox_seed):
+        raise ValueError("Sandbox generation rules/seed changed. Use --actor-checkpoint to transfer "
+                         "the actor and train a fresh world model/critic instead of --resume.")
     wm_sd = self.wm.state_dict()
     same_wm = all(
       k in ckpt["world_model"] and ckpt["world_model"][k].shape == v.shape for k, v in wm_sd.items()
@@ -366,6 +382,9 @@ class Trainer:
   def collect(self) -> None:
     env, cfg = self.env, self.cfg
     for _ in range(cfg.collect_steps):
+      if self.term.cfg.target.sandbox_seed is not None:
+        from go2_supermimic.env.sandbox import sync_training_tiles
+        sync_training_tiles(env)
       s = st.robot_state(env, field=self.field)
       pose = st.planar_pose(env)
       gen = pack_generator(self.term.gen)
