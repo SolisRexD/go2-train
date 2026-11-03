@@ -2,6 +2,8 @@
 
 Windows 用于小规模训练、调试和交互观察；确认任务与配置后，将同一套 Python 代码放到 Linux 服务器扩大训练。操作系统不是算法分支。
 
+新设备所需工具、依赖下载来源和未纳入 Git 的资源说明见 [下载与资源清单](docs/DOWNLOADS.md)。
+
 统一搜索标记为 `OS-PORTABILITY`：
 
 ```powershell
