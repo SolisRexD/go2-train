@@ -34,6 +34,13 @@ class TrainCfg:
   # Local launch presets disable torch.compile; server presets may enable it.
   device: str = "cuda:0"
   task: str = "Go2-Chase-Terrain"
+  velocity_terrain_seed: int = 42
+  velocity_difficulty: float = .25
+  velocity_task_version: str = "velocity-atlas-v1"
+  velocity_vx_min: float = -.6
+  velocity_vx_max: float = 1.2
+  velocity_vy: float = .4
+  velocity_wz: float = 1.
   sandbox_seed: int = 42
   """Reproducible coordinate-based terrain seed for Go2-Traverse-Sandbox."""
   sandbox_world_version: str = "noise-prefabs-v2"
@@ -240,20 +247,38 @@ class Trainer:
     torch.manual_seed(cfg.seed)
     env_cfg = load_env_cfg(cfg.task)
     env_cfg.scene.num_envs = cfg.num_envs
-    if env_cfg.commands["target"].target.sandbox_seed is not None:
+    self.velocity_task = "velocity" in env_cfg.commands
+    if self.velocity_task:
+      from go2_supermimic.env.velocity_terrain import VERSION
+      if cfg.velocity_task_version != VERSION or not 0 < cfg.velocity_difficulty <= 1:
+        raise ValueError("Unsupported velocity task version or difficulty outside (0,1]")
+      cmd = env_cfg.commands["velocity"]
+      cmd.terrain_seed, cmd.difficulty = cfg.velocity_terrain_seed, cfg.velocity_difficulty
+      if cfg.velocity_vx_min > cfg.velocity_vx_max or min(cfg.velocity_vy,cfg.velocity_wz) < 0:
+        raise ValueError("Invalid velocity command bounds")
+      cmd.vx = (cfg.velocity_vx_min,cfg.velocity_vx_max)
+      cmd.vy,cmd.wz = cfg.velocity_vy,cfg.velocity_wz
+      gen_cfg = env_cfg.scene.terrain.terrain_generator
+      gen_cfg.seed, gen_cfg.difficulty_range = cfg.velocity_terrain_seed, (0.,cfg.velocity_difficulty)
+      for sub in gen_cfg.sub_terrains.values():
+        sub.seed = cfg.velocity_terrain_seed
+      if cfg.expert_policy:
+        raise ValueError("Chase expert observations are incompatible with the velocity task")
+    elif env_cfg.commands["target"].target.sandbox_seed is not None:
       from go2_supermimic.env.sandbox import configure_pool, WORLD_VERSION
       if cfg.sandbox_world_version != WORLD_VERSION:
         raise ValueError(f"Unsupported sandbox version: {cfg.sandbox_world_version}; current: {WORLD_VERSION}")
       env_cfg.commands["target"].target.sandbox_seed = cfg.sandbox_seed
       configure_pool(env_cfg, cfg.num_envs)
     env_cfg.seed = cfg.seed
-    env_cfg.commands["target"].target.curriculum_steps = cfg.target_curriculum_iterations
+    if not self.velocity_task:
+      env_cfg.commands["target"].target.curriculum_steps = cfg.target_curriculum_iterations
     if "terrain_levels" in env_cfg.curriculum:
       env_cfg.curriculum["terrain_levels"].params["steps"] = cfg.terrain_curriculum_iterations
     self.env_cfg = env_cfg
     self.env = ManagerBasedRlEnv(cfg=env_cfg, device=cfg.device)
     self.dev = self.env.device
-    self.term = self.env.command_manager.get_term("target")
+    self.term = self.env.command_manager.get_term("velocity" if self.velocity_task else "target")
     self.history = env_cfg.observations["actor"].history_length
 
     obs, _ = self.env.reset()
@@ -264,13 +289,23 @@ class Trainer:
     self.xi = self.ctx.read()
     self.enc_bias = self.env.scene["robot"].data.encoder_bias.clone()
 
-    self.wm = WorldModel(cfg.wm_hidden).to(self.dev)
-    self.actor = Actor(obs_dim, cfg.actor_hidden, st.NUM_JOINTS).to(self.dev)
+    self.field = self.term.height_field
+    scan_points = getattr(self.field,"scan_points",tr.SCAN_POINTS)
+    self.wm = WorldModel(cfg.wm_hidden, scan_points=scan_points).to(self.dev)
+    if self.velocity_task:
+      from go2_supermimic.supermimic.velocity import VelocityActor
+      self.actor = VelocityActor(self.history,cfg.actor_hidden).to(self.dev)
+    else:
+      self.actor = Actor(obs_dim, cfg.actor_hidden, st.NUM_JOINTS).to(self.dev)
     self.opt_wm = torch.optim.Adam(self.wm.parameters(), lr=cfg.lr)
     self.opt_actor = torch.optim.Adam(self.actor.parameters(), lr=cfg.lr, betas=(0.9, 0.95))
 
-    self.buf = ReplayBuffer(cfg.num_envs, cfg.buffer_len, obs_dim, self.dev)
-    self.archive = WindowArchive(cfg.archive_size, cfg.wm_window, st.CONTEXT_DIM, self.dev)
+    buffer_kw = {}
+    if self.velocity_task:
+      from go2_supermimic.env.velocity import GEN_DIM
+      buffer_kw["gen_dim"] = GEN_DIM
+    self.buf = ReplayBuffer(cfg.num_envs, cfg.buffer_len, obs_dim, self.dev,scan_points=scan_points,**buffer_kw)
+    self.archive = WindowArchive(cfg.archive_size, cfg.wm_window, st.CONTEXT_DIM, self.dev,scan_points=scan_points)
     self.explore = torch.arange(cfg.num_envs, device=self.dev) < int(cfg.explore_frac * cfg.num_envs)
     self.ou = torch.zeros(cfg.num_envs, st.NUM_JOINTS, device=self.dev)
     # Imagination uses the env's reward weights, so the two cannot drift apart.
@@ -280,8 +315,12 @@ class Trainer:
                           weights=weights)
     self.field = self.term.height_field  # None on flat ground
     self.terms = st.obs_terms(env_cfg)
-    self.imag = Imagination(imag_cfg, self.consts, self.term.cfg.target, self.history, self.dev,
-                            self.terms, self.field)
+    if self.velocity_task:
+      from go2_supermimic.supermimic.velocity import VelocityImagination
+      self.imag = VelocityImagination(imag_cfg,self.consts,self.term.cfg,self.history,self.dev,self.terms,self.field)
+    else:
+      self.imag = Imagination(imag_cfg, self.consts, self.term.cfg.target, self.history, self.dev,
+                              self.terms, self.field)
     self.critic = Critic(self.imag.critic_dim, cfg.critic_hidden).to(self.dev)
     self.opt_critic = torch.optim.Adam(self.critic.parameters(), lr=cfg.lr)
     self.driver = self.expert = None
@@ -289,8 +328,9 @@ class Trainer:
       from go2_supermimic.supermimic.driver import ChaseSteer, MoeCtsDriver
 
       self.driver = MoeCtsDriver(self.env, cfg.driver_policy)
-      self.steer = ChaseSteer(cfg.num_envs, self.dev, (cfg.driver_vmin, cfg.driver_vmax),
-                              0.8 * self.term.cfg.target.arena_radius)
+      if not self.velocity_task:
+        self.steer = ChaseSteer(cfg.num_envs, self.dev, (cfg.driver_vmin, cfg.driver_vmax),
+                                0.8 * self.term.cfg.target.arena_radius)
     if cfg.expert_policy:
       from go2_supermimic.supermimic.driver import ActorDriver
 
@@ -317,6 +357,10 @@ class Trainer:
 
   def load(self, path: str) -> None:
     ckpt = torch.load(path, map_location=self.dev, weights_only=False)
+    if self.velocity_task:
+      from go2_supermimic.supermimic.velocity import ARCHITECTURE
+      if ckpt.get("architecture") != ARCHITECTURE or ckpt.get("terrain_identity") != self.field.identity:
+        raise ValueError("Velocity task/terrain identity changed; full resume is incompatible")
     if self.cfg.task == "Go2-Traverse-Sandbox":
       old = ckpt.get("cfg", {})
       if (old.get("sandbox_world_version") != self.cfg.sandbox_world_version
@@ -382,12 +426,12 @@ class Trainer:
   def collect(self) -> None:
     env, cfg = self.env, self.cfg
     for _ in range(cfg.collect_steps):
-      if self.term.cfg.target.sandbox_seed is not None:
+      if not self.velocity_task and self.term.cfg.target.sandbox_seed is not None:
         from go2_supermimic.env.sandbox import sync_training_tiles
         sync_training_tiles(env)
       s = st.robot_state(env, field=self.field)
       pose = st.planar_pose(env)
-      gen = pack_generator(self.term.gen)
+      gen = self.term.pack() if self.velocity_task else pack_generator(self.term.gen)
       relief = self._relief(pose)
       a = self.actor(self.obs)
       dt = env.step_dt
@@ -398,8 +442,8 @@ class Trainer:
       moe = self.env_index >= cfg.num_envs - n_moe
       exp = (self.env_index >= cfg.num_envs - n_moe - n_exp) & ~moe
       if self.driver is not None:
-        cmd = self.steer(dt, pose[:, :2], pose[:, 2], self.term.gen.center,
-                         self.term.gen.chase_pos[:, :2], self.term.has_chase)
+        cmd = self.term.command if self.velocity_task else self.steer(
+          dt, pose[:, :2], pose[:, 2], self.term.gen.center,self.term.gen.chase_pos[:, :2], self.term.has_chase)
         a = torch.where(moe.unsqueeze(-1), self.driver.act(cmd), a)
       if n_exp:
         a = torch.where(exp.unsqueeze(-1), self.expert.act(self.obs), a)
@@ -413,7 +457,8 @@ class Trainer:
       done = term | trunc
       if self.driver is not None:
         self.driver.reset(done)
-        self.steer.resample(done, self.term.gen.center)
+        if not self.velocity_task:
+          self.steer.resample(done, self.term.gen.center)
       self.ou = torch.where(done.unsqueeze(-1), torch.zeros_like(self.ou), self.ou)
       self.buf.add(s, pose, a, self.a_prev, self.obs, gen, done, relief)
       keep = ~done
@@ -431,7 +476,7 @@ class Trainer:
       self.obs = obs["actor"]
       self.env_steps += env.num_envs
       for k, v in extras.get("log", {}).items():
-        if k.startswith(("Episode_Reward", "Metrics/target", "Episode_Termination")):  # env logs
+        if k.startswith(("Episode_Reward", "Metrics/target", "Metrics/velocity", "Episode_Termination")):  # env logs
           self.ep_stats[k].append(float(v))
 
   def driver_scale(self) -> float:
@@ -454,23 +499,29 @@ class Trainer:
       "relief": b.relief[e, idx[:, :k]],
     }
 
-  @staticmethod
-  def _rarity(w: dict[str, torch.Tensor]) -> torch.Tensor:
+  def _foot_height(self,w):
+    s = w["s"]
+    feet_z = st.feet_world_z(s.reshape(-1,st.STATE_DIM))
+    if self.velocity_task:
+      pose = w["pose"].reshape(-1,3)
+      feet = st.limb_points_world(s.reshape(-1,st.STATE_DIM),pose)["feet"]
+      feet_z = feet_z-self.field.sample(feet[...,:2])
+    return feet_z.reshape(s.shape[0],-1,4)
+
+  def _rarity(self,w: dict[str, torch.Tensor]) -> torch.Tensor:
     """Contact changes + flight steps + an early episode end (a fall) per window."""
     s = w["s"]
-    contact = st.feet_world_z(s.reshape(-1, st.STATE_DIM)) < 0.035
-    contact = contact.reshape(s.shape[0], -1, 4).float()
+    contact = (self._foot_height(w) < .035).float()
     changes = (contact[:, 1:] - contact[:, :-1]).abs().sum((1, 2))
     airborne = (contact.sum(-1) == 0).float().sum(-1)
     ended = (w["valid"][:, -1] < 0.5).float() * 4.0
     return changes + airborne + ended
 
-  @staticmethod
-  def _archive_worthy(w: dict[str, torch.Tensor]) -> torch.Tensor:
+  def _archive_worthy(self,w: dict[str, torch.Tensor]) -> torch.Tensor:
     """Genuinely rare windows: a flight phase (all feet off for >= 2 steps), a
     hard vertical base motion (take-off / landing impact) or a fall."""
     s = w["s"]
-    feet_z = st.feet_world_z(s.reshape(-1, st.STATE_DIM)).reshape(s.shape[0], -1, 4)
+    feet_z = self._foot_height(w)
     flight = ((feet_z >= 0.035).all(-1).float().sum(-1)) >= 2
     hard_vz = s[:, :, st.V_YAW][..., 2].abs().amax(-1) > 0.6
     fell = w["valid"][:, -1] < 0.5
@@ -583,6 +634,8 @@ class Trainer:
         "opt_actor": self.opt_actor.state_dict(),
         "opt_critic": self.opt_critic.state_dict(),
         "obs_dim": self.obs.shape[-1],
+        "architecture": "velocity-terrain-encoder-v1" if self.velocity_task else "chase-mlp",
+        "terrain_identity": self.field.identity if self.velocity_task else None,
       },
       path,
     )
@@ -617,10 +670,11 @@ class Trainer:
         line.append(f"archive {self.archive.size}")
         if self.nonfinite_steps:
           line.append(f"nonfinite_skipped {self.nonfinite_steps}")
-        rates = self.term.kind_hit_rate.tolist()
-        for name, r in zip(("ball", "low_bar", "high_bar"), rates):
-          self.writer.add_scalar(f"Metrics/hit_rate/{name}", r, it)
-        line.append("hit_rate " + "/".join(f"{r:.2f}" for r in rates))
+        if not self.velocity_task:
+          rates = self.term.kind_hit_rate.tolist()
+          for name, r in zip(("ball", "low_bar", "high_bar"), rates):
+            self.writer.add_scalar(f"Metrics/hit_rate/{name}", r, it)
+          line.append("hit_rate " + "/".join(f"{r:.2f}" for r in rates))
         falls = self.ep_stats.get("Episode_Termination/fell_over", [])
         falls_mean = sum(falls) / len(falls) if falls else 0.0
         for k, vals in self.ep_stats.items():

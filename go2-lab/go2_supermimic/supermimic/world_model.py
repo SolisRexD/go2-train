@@ -55,9 +55,9 @@ class WorldModel(nn.Module):
   of the local ground grid (terrain and obstacles, see target/terrain.py), so
   stepping onto a stair or pushing into a wall is predictable."""
 
-  def __init__(self, hidden: tuple[int, ...] = (1024, 1024, 1024)):
+  def __init__(self, hidden: tuple[int, ...] = (1024, 1024, 1024), scan_points: int = SCAN_POINTS):
     super().__init__()
-    in_dim = st.STATE_DIM + 2 * st.NUM_JOINTS + st.CONTEXT_DIM + SCAN_POINTS
+    in_dim = st.STATE_DIM + 2 * st.NUM_JOINTS + st.CONTEXT_DIM + scan_points
     out_dim = st.STATE_DIM + st.POSE_DELTA_DIM
     self.net = mlp(in_dim, hidden, out_dim)
     self.in_norm = RunningNorm(in_dim)

@@ -90,6 +90,10 @@ OBS_NOISE = {
 def obs_terms(env_cfg) -> tuple[tuple[str, int], ...]:
   """Actor terms (name, per-frame dim) of an env config, in order."""
   names = list(env_cfg.observations["actor"].terms)
+  if "velocity" in env_cfg.commands:
+    from go2_supermimic.env.velocity_terrain import SCAN_POINTS as velocity_scan
+    known = dict(OBS_TERMS) | {"velocity": 3, "height_scan": velocity_scan}
+    return tuple((n, known[n]) for n in names)
   rays = env_cfg.commands["target"].target.obstacles.lidar_rays
   known = dict(OBS_TERMS) | {"lidar": rays, "height_scan": SCAN_POINTS}
   terms = tuple((n, known[n]) for n in names)
@@ -168,7 +172,8 @@ def robot_state(env, field=None) -> torch.Tensor:
   for name in ("hips", "knees", "feet"):
     r = limbs[name] - d.root_link_pos_w.unsqueeze(1)
     rel.append(torch.stack([yaw_rotate_inverse(r[:, i], heading) for i in range(4)], 1))
-  base_h = d.root_link_pos_w[:, 2:3] - ground(d.root_link_pos_w[:, :2], field).unsqueeze(-1)
+  reference = field.reference(d.root_link_pos_w[:, :2]) if hasattr(field, "reference") else ground(d.root_link_pos_w[:, :2], field)
+  base_h = d.root_link_pos_w[:, 2:3] - reference.unsqueeze(-1)
   return torch.cat(
     [
       base_h,

@@ -32,3 +32,10 @@ register_mjlab_task(
   task_id=SANDBOX_TASK, env_cfg=sandbox_cfg(), play_env_cfg=sandbox_cfg(play=True),
   rl_cfg=RslRlOnPolicyRunnerCfg(),
 )
+
+from go2_supermimic.env.velocity import TASK as VELOCITY_TASK, velocity_env_cfg
+
+register_mjlab_task(
+  task_id=VELOCITY_TASK, env_cfg=velocity_env_cfg(), play_env_cfg=velocity_env_cfg(play=True),
+  rl_cfg=RslRlOnPolicyRunnerCfg(),
+)

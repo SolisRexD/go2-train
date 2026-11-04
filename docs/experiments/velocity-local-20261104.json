@@ -1,0 +1,624 @@
+{
+    "purpose":  "short local diagnostic, not a trained controller",
+    "networks":  {
+                     "actor":  534348,
+                     "world_model":  2920521,
+                     "critic":  526849
+                 },
+    "before":  {
+                   "seed":  2026,
+                   "duration_s":  6.0,
+                   "oracle_sensing":  true,
+                   "training_atlas":  true,
+                   "observation_parity_max_abs":  5.5879354476928711E-08,
+                   "falls":  0,
+                   "reward_parity_max_abs":  0.0,
+                   "command_parity_max_abs":  0.0,
+                   "xy_rmse_m_s":  0.4041787385940552,
+                   "roll_pitch_rate_rms":  0.09290530532598495,
+                   "trials":  [
+                                  {
+                                      "env":  0,
+                                      "kind":  "flat",
+                                      "level":  1,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.48541444540023804,
+                                      "yaw_rmse_rad_s":  0.010919424705207348,
+                                      "roll_pitch_rate_rms":  0.09869580715894699,
+                                      "dx_m":  -0.09412360191345215,
+                                      "dy_m":  0.003314971923828125,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  1,
+                                      "kind":  "flat",
+                                      "level":  0,
+                                      "request":  [
+                                                      -0.30000001192092896,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.28407183289527893,
+                                      "yaw_rmse_rad_s":  0.04154878482222557,
+                                      "roll_pitch_rate_rms":  0.1242295503616333,
+                                      "dx_m":  -0.12078094482421875,
+                                      "dy_m":  -0.024786949157714844,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  2,
+                                      "kind":  "slope",
+                                      "level":  1,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.4862919747829437,
+                                      "yaw_rmse_rad_s":  0.009648295119404793,
+                                      "roll_pitch_rate_rms":  0.08274276554584503,
+                                      "dx_m":  -0.0989222526550293,
+                                      "dy_m":  -0.004233360290527344,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  3,
+                                      "kind":  "slope",
+                                      "level":  1,
+                                      "request":  [
+                                                      0.0,
+                                                      0.0,
+                                                      0.5
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.05796360224485397,
+                                      "yaw_rmse_rad_s":  0.49024954438209534,
+                                      "roll_pitch_rate_rms":  0.08574657887220383,
+                                      "dx_m":  -0.11229705810546875,
+                                      "dy_m":  -0.00426483154296875,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  4,
+                                      "kind":  "stairs",
+                                      "level":  2,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.48621895909309387,
+                                      "yaw_rmse_rad_s":  0.008322978392243385,
+                                      "roll_pitch_rate_rms":  0.09506979584693909,
+                                      "dx_m":  -0.0989832878112793,
+                                      "dy_m":  0.003531932830810547,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  5,
+                                      "kind":  "stairs",
+                                      "level":  0,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.4861960709095001,
+                                      "yaw_rmse_rad_s":  0.005083311349153519,
+                                      "roll_pitch_rate_rms":  0.08464966714382172,
+                                      "dx_m":  -0.09902191162109375,
+                                      "dy_m":  -0.0026345252990722656,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  6,
+                                      "kind":  "ledge",
+                                      "level":  2,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.49104127287864685,
+                                      "yaw_rmse_rad_s":  0.00821459200233221,
+                                      "roll_pitch_rate_rms":  0.08509249240159988,
+                                      "dx_m":  -0.1277146339416504,
+                                      "dy_m":  0.0012153387069702148,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  7,
+                                      "kind":  "ledge",
+                                      "level":  2,
+                                      "request":  [
+                                                      0.0,
+                                                      0.25,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.24956610798835754,
+                                      "yaw_rmse_rad_s":  0.005837865639477968,
+                                      "roll_pitch_rate_rms":  0.09576883912086487,
+                                      "dx_m":  -0.12191247940063477,
+                                      "dy_m":  0.0033756494522094727,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  8,
+                                      "kind":  "threshold",
+                                      "level":  2,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.48843905329704285,
+                                      "yaw_rmse_rad_s":  0.005409378558397293,
+                                      "roll_pitch_rate_rms":  0.08043191581964493,
+                                      "dx_m":  -0.11386251449584961,
+                                      "dy_m":  -0.0016813278198242188,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  9,
+                                      "kind":  "threshold",
+                                      "level":  0,
+                                      "request":  [
+                                                      0.0,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.05453512445092201,
+                                      "yaw_rmse_rad_s":  0.0017675695708021522,
+                                      "roll_pitch_rate_rms":  0.07628500461578369,
+                                      "dx_m":  -0.09920406341552734,
+                                      "dy_m":  -0.00016510486602783203,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  10,
+                                      "kind":  "gap",
+                                      "level":  2,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.48901090025901794,
+                                      "yaw_rmse_rad_s":  0.008914599195122719,
+                                      "roll_pitch_rate_rms":  0.09892041981220245,
+                                      "dx_m":  -0.11803913116455078,
+                                      "dy_m":  -0.0023055076599121094,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  11,
+                                      "kind":  "gap",
+                                      "level":  1,
+                                      "request":  [
+                                                      -0.30000001192092896,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.2836263179779053,
+                                      "yaw_rmse_rad_s":  0.03288331627845764,
+                                      "roll_pitch_rate_rms":  0.12127871811389923,
+                                      "dx_m":  -0.1172478199005127,
+                                      "dy_m":  -0.02135753631591797,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  12,
+                                      "kind":  "depression",
+                                      "level":  1,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.48914337158203125,
+                                      "yaw_rmse_rad_s":  0.005377674009650946,
+                                      "roll_pitch_rate_rms":  0.08693996071815491,
+                                      "dx_m":  -0.11760187149047852,
+                                      "dy_m":  -0.0036487579345703125,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  13,
+                                      "kind":  "depression",
+                                      "level":  2,
+                                      "request":  [
+                                                      0.0,
+                                                      0.0,
+                                                      0.5
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.0632157102227211,
+                                      "yaw_rmse_rad_s":  0.4908817410469055,
+                                      "roll_pitch_rate_rms":  0.08539660274982452,
+                                      "dx_m":  -0.11549758911132812,
+                                      "dy_m":  -0.0009050369262695312,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  14,
+                                      "kind":  "mixed",
+                                      "level":  2,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.487091600894928,
+                                      "yaw_rmse_rad_s":  0.008691353723406792,
+                                      "roll_pitch_rate_rms":  0.07694734632968903,
+                                      "dx_m":  -0.10500764846801758,
+                                      "dy_m":  -0.0003871917724609375,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  },
+                                  {
+                                      "env":  15,
+                                      "kind":  "mixed",
+                                      "level":  0,
+                                      "request":  [
+                                                      0.5,
+                                                      0.0,
+                                                      0.0
+                                                  ],
+                                      "seconds":  6.0,
+                                      "xy_rmse_m_s":  0.4896582067012787,
+                                      "yaw_rmse_rad_s":  0.0038719219155609608,
+                                      "roll_pitch_rate_rms":  0.0925145074725151,
+                                      "dx_m":  -0.12169551849365234,
+                                      "dy_m":  0.0005664825439453125,
+                                      "fell":  false,
+                                      "truncated":  false
+                                  }
+                              ]
+               },
+    "training_seconds":  100.52270739999949,
+    "transitions":  13056,
+    "peak_torch_cuda_bytes":  639803904,
+    "nonfinite_steps":  0,
+    "after":  {
+                  "seed":  2026,
+                  "duration_s":  6.0,
+                  "oracle_sensing":  true,
+                  "training_atlas":  true,
+                  "observation_parity_max_abs":  5.5879354476928711E-08,
+                  "falls":  0,
+                  "reward_parity_max_abs":  0.0,
+                  "command_parity_max_abs":  0.0,
+                  "xy_rmse_m_s":  0.4043360650539398,
+                  "roll_pitch_rate_rms":  0.0927746444940567,
+                  "trials":  [
+                                 {
+                                     "env":  0,
+                                     "kind":  "flat",
+                                     "level":  1,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4856383800506592,
+                                     "yaw_rmse_rad_s":  0.011563763953745365,
+                                     "roll_pitch_rate_rms":  0.0985284075140953,
+                                     "dx_m":  -0.09558629989624023,
+                                     "dy_m":  0.003086090087890625,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  1,
+                                     "kind":  "flat",
+                                     "level":  0,
+                                     "request":  [
+                                                     -0.30000001192092896,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.28408393263816833,
+                                     "yaw_rmse_rad_s":  0.0403047651052475,
+                                     "roll_pitch_rate_rms":  0.12339604645967484,
+                                     "dx_m":  -0.12104606628417969,
+                                     "dy_m":  -0.023386001586914062,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  2,
+                                     "kind":  "slope",
+                                     "level":  1,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4865576922893524,
+                                     "yaw_rmse_rad_s":  0.009223957546055317,
+                                     "roll_pitch_rate_rms":  0.08297169208526611,
+                                     "dx_m":  -0.10060620307922363,
+                                     "dy_m":  -0.0044460296630859375,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  3,
+                                     "kind":  "slope",
+                                     "level":  1,
+                                     "request":  [
+                                                     0.0,
+                                                     0.0,
+                                                     0.5
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.05836442857980728,
+                                     "yaw_rmse_rad_s":  0.4901995360851288,
+                                     "roll_pitch_rate_rms":  0.08601289987564087,
+                                     "dx_m":  -0.11456775665283203,
+                                     "dy_m":  -0.004550933837890625,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  4,
+                                     "kind":  "stairs",
+                                     "level":  2,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4864395558834076,
+                                     "yaw_rmse_rad_s":  0.009020907804369926,
+                                     "roll_pitch_rate_rms":  0.09547211974859238,
+                                     "dx_m":  -0.10051870346069336,
+                                     "dy_m":  0.003307819366455078,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  5,
+                                     "kind":  "stairs",
+                                     "level":  0,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4864718019962311,
+                                     "yaw_rmse_rad_s":  0.004584357142448425,
+                                     "roll_pitch_rate_rms":  0.08361949026584625,
+                                     "dx_m":  -0.10075092315673828,
+                                     "dy_m":  -0.0027551651000976562,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  6,
+                                     "kind":  "ledge",
+                                     "level":  2,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4911123514175415,
+                                     "yaw_rmse_rad_s":  0.007218447979539633,
+                                     "roll_pitch_rate_rms":  0.08473794907331467,
+                                     "dx_m":  -0.12827587127685547,
+                                     "dy_m":  0.000948786735534668,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  7,
+                                     "kind":  "ledge",
+                                     "level":  2,
+                                     "request":  [
+                                                     0.0,
+                                                     0.25,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.2497110217809677,
+                                     "yaw_rmse_rad_s":  0.00607052817940712,
+                                     "roll_pitch_rate_rms":  0.09593237191438675,
+                                     "dx_m":  -0.12251472473144531,
+                                     "dy_m":  0.0030254125595092773,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  8,
+                                     "kind":  "threshold",
+                                     "level":  2,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4887540936470032,
+                                     "yaw_rmse_rad_s":  0.005073492880910635,
+                                     "roll_pitch_rate_rms":  0.08074439316987991,
+                                     "dx_m":  -0.11581802368164062,
+                                     "dy_m":  -0.0019190311431884766,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  9,
+                                     "kind":  "threshold",
+                                     "level":  0,
+                                     "request":  [
+                                                     0.0,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.05486997589468956,
+                                     "yaw_rmse_rad_s":  0.0013909843983128667,
+                                     "roll_pitch_rate_rms":  0.07665391266345978,
+                                     "dx_m":  -0.10062217712402344,
+                                     "dy_m":  -0.0002516508102416992,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  10,
+                                     "kind":  "gap",
+                                     "level":  2,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.48906025290489197,
+                                     "yaw_rmse_rad_s":  0.00842535961419344,
+                                     "roll_pitch_rate_rms":  0.0999511331319809,
+                                     "dx_m":  -0.11850118637084961,
+                                     "dy_m":  -0.0024776458740234375,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  11,
+                                     "kind":  "gap",
+                                     "level":  1,
+                                     "request":  [
+                                                     -0.30000001192092896,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.2836158573627472,
+                                     "yaw_rmse_rad_s":  0.032357316464185715,
+                                     "roll_pitch_rate_rms":  0.11988759785890579,
+                                     "dx_m":  -0.11792206764221191,
+                                     "dy_m":  -0.020878314971923828,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  12,
+                                     "kind":  "depression",
+                                     "level":  1,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4891965091228485,
+                                     "yaw_rmse_rad_s":  0.005913646891713142,
+                                     "roll_pitch_rate_rms":  0.08682001382112503,
+                                     "dx_m":  -0.11806869506835938,
+                                     "dy_m":  -0.0038471221923828125,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  13,
+                                     "kind":  "depression",
+                                     "level":  2,
+                                     "request":  [
+                                                     0.0,
+                                                     0.0,
+                                                     0.5
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.06354179233312607,
+                                     "yaw_rmse_rad_s":  0.4907856285572052,
+                                     "roll_pitch_rate_rms":  0.08553992211818695,
+                                     "dx_m":  -0.1172795295715332,
+                                     "dy_m":  -0.0011539459228515625,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  14,
+                                     "kind":  "mixed",
+                                     "level":  2,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.4874352514743805,
+                                     "yaw_rmse_rad_s":  0.007059457246214151,
+                                     "roll_pitch_rate_rms":  0.07628940790891647,
+                                     "dx_m":  -0.10715723037719727,
+                                     "dy_m":  -0.0006017684936523438,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 },
+                                 {
+                                     "env":  15,
+                                     "kind":  "mixed",
+                                     "level":  0,
+                                     "request":  [
+                                                     0.5,
+                                                     0.0,
+                                                     0.0
+                                                 ],
+                                     "seconds":  6.0,
+                                     "xy_rmse_m_s":  0.48972538113594055,
+                                     "yaw_rmse_rad_s":  0.004419323056936264,
+                                     "roll_pitch_rate_rms":  0.09259004890918732,
+                                     "dx_m":  -0.12230491638183594,
+                                     "dy_m":  0.00023651123046875,
+                                     "fell":  false,
+                                     "truncated":  false
+                                 }
+                             ]
+              },
+    "checkpoint":  "outputs/training/2026-11-04_02-21-28_velocity-v1-local/model_100.pt (local artifact, not committed)",
+    "reload_error":  4.0698796510696411E-07,
+    "export_error":  0.0,
+    "optimizer_steps":  {
+                            "opt_actor":  70.0,
+                            "opt_critic":  280.0,
+                            "opt_wm":  200.0
+                        }
+}

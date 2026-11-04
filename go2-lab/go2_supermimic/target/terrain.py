@@ -158,6 +158,8 @@ def relief(base_xy: torch.Tensor, yaw: torch.Tensor, field: HeightField | None,
            obst_flat: torch.Tensor | None = None, grad: bool = False) -> torch.Tensor:
   """Ground under the base minus the surface at each scan point (N, P).
   Not differentiated unless grad=True."""
+  if hasattr(field, "relief"):
+    return field.relief(base_xy, yaw, grad=grad)
   if not grad:
     with torch.no_grad():
       return relief(base_xy, yaw, field, obst_flat, grad=True)

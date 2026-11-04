@@ -29,7 +29,8 @@ def install_compatibility():
             cfg.events.pop("quiet_solver_warnings", None)
             # OS-PORTABILITY: resolve cache against the project, not the working
             # directory; pathlib produces valid native Windows and Linux paths.
-            cfg.commands["target"].cache_dir = str(ROOT / "go2-lab/.cache")
+            if "target" in cfg.commands:
+                cfg.commands["target"].cache_dir = str(ROOT / "go2-lab/.cache")
             return cfg
 
         registry.load_env_cfg = load_compatible
