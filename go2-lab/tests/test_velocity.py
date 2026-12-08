@@ -140,3 +140,34 @@ def test_imagined_reward_backpropagates_through_dynamics_and_stops_at_boundary()
     assert torch.isfinite(a.grad).all() and a.grad[0,0] > 0
     assert not outside_tile(pose[:,:2],packed[:,8:10]).any()
     assert outside_tile(pose[:,:2]+torch.tensor([[0.,2.]]),packed[:,8:10]).all()
+
+
+def test_gru_actor_memory_gradients_and_export():
+    from go2_supermimic.supermimic.velocity import (
+        VelocityActorGRU, build_velocity_actor, architecture)
+    torch.manual_seed(3)
+    terms = st.OBS_TERMS[:-1] + (("velocity", 3), ("height_scan", SCAN_POINTS))
+    history = 6
+    actor = VelocityActorGRU(history, terms, gru_hidden=32)
+    x = torch.randn(2, (45 + SCAN_POINTS) * history, requires_grad=True)
+    a = actor(x)
+    assert a.shape == (2, 12) and (a.abs() <= 1).all()
+    a.square().sum().backward()
+    frame = 45 + SCAN_POINTS
+    # The newest frame (proprio block and terrain block) drives the output.
+    assert x.grad[:, -frame:].abs().sum() > 0
+    assert x.grad[:, :3].abs().sum() > 0
+    # An older frame changes the output: the window really is memory, not padding.
+    # The near-zero head init attenuates single-dim changes, so perturb a whole frame.
+    y = x.clone()
+    y[:, :frame] += 0.5
+    assert (actor(y) - a).abs().max() > 1e-4
+    restored = VelocityActorGRU(history, terms, gru_hidden=32)
+    restored.load_state_dict(actor.state_dict())
+    assert torch.equal(a, restored(x))
+    scripted = torch.jit.trace(actor, x[:1])
+    assert torch.allclose(scripted(x[:1]), a[:1], atol=1e-5)
+    assert isinstance(build_velocity_actor(history, (64,), 32, terms), VelocityActorGRU)
+    assert isinstance(build_velocity_actor(history, (64,), 0, terms), VelocityActor)
+    assert architecture(32) == "velocity-terrain-gru-v2"
+    assert architecture(0) == "velocity-terrain-encoder-v1"

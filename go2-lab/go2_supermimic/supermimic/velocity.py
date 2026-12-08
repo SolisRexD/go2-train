@@ -69,3 +69,68 @@ class VelocityImagination(Imagination):
         frame["velocity"] = frame.pop("target")
         hist = st.push_history(hist,frame,self.h,self.terms)
         return s_next,pose_next,a,hist,gst,r,d,crit_in
+
+
+ARCHITECTURE_GRU = "velocity-terrain-gru-v2"
+
+
+class VelocityActorGRU(nn.Module):
+    """Per-frame encoder + GRU: ~1 s of proprioceptive and action memory.
+
+    Crossing a threshold or a stair is a continuous process (lift, weight
+    shift, brief tilt, touchdown, recovery) far longer than the 5-frame /
+    100 ms flat history. Each frame (45 proprio + terrain scan) is encoded by
+    shared weights, then a GRU carries the temporal context. The flat
+    term-major history is reshaped to a frame sequence inside the actor, so
+    env collection, imagination and deployment share one observation
+    contract. The GRU is re-run over the whole window on every call: BPTT
+    through imagination then flows into the recent history for free.
+    """
+
+    def __init__(self, history: int, terms, hidden=(128,), gru_hidden: int = 128,
+                 frame_dim: int = 128):
+        super().__init__()
+        self.history = history
+        self.terms = tuple(terms)
+        self.proprio_terms = tuple((n, d) for n, d in self.terms if n != "height_scan")
+        assert self.terms[-1][0] == "height_scan", "GRU frames need height_scan last"
+        self.scan_dim = dict(self.terms)["height_scan"]
+        self.proprio_dim = sum(d for _, d in self.proprio_terms)
+        self.norm = RunningNorm((self.proprio_dim + self.scan_dim) * history)
+        self.terrain_encoder = mlp(self.scan_dim, (128,), 64, act=nn.ELU)
+        self.proprio_encoder = nn.Linear(self.proprio_dim, 64)
+        self.frame = mlp(128, (frame_dim,), frame_dim, act=nn.ELU)
+        self.gru = nn.GRU(frame_dim, gru_hidden, batch_first=True)
+        self.head = mlp(gru_hidden, hidden, 12, act=nn.ELU)
+        # Near-neutral initial stance rather than a large random joint target.
+        nn.init.normal_(self.head[-1].weight, std=.001)
+        nn.init.zeros_(self.head[-1].bias)
+
+    def _frames(self, x: torch.Tensor) -> torch.Tensor:
+        """Term-major flat history -> (B, H, per-frame dim), in term order."""
+        parts, off = [], 0
+        for _, dim in self.terms:
+            block = x[..., off:off + dim * self.history]
+            parts.append(block.reshape(*x.shape[:-1], self.history, dim))
+            off += dim * self.history
+        return torch.cat(parts, dim=-1)
+
+    def forward(self, obs: torch.Tensor) -> torch.Tensor:
+        x = self.norm(obs)
+        frames = self._frames(x)
+        proprio, terrain = frames[..., : self.proprio_dim], frames[..., self.proprio_dim :]
+        emb = self.frame(torch.cat([self.proprio_encoder(proprio),
+                                    self.terrain_encoder(terrain)], dim=-1))
+        _, hidden = self.gru(emb)
+        return torch.tanh(self.head(hidden[-1]))
+
+
+def build_velocity_actor(history: int, hidden, gru_hidden: int = 0, terms=None):
+    """The velocity actor selected by config: gru_hidden > 0 selects the GRU."""
+    if gru_hidden:
+        return VelocityActorGRU(history, terms, tuple(hidden), gru_hidden)
+    return VelocityActor(history, tuple(hidden))
+
+
+def architecture(gru_hidden: int = 0) -> str:
+    return ARCHITECTURE_GRU if gru_hidden else ARCHITECTURE

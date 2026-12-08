@@ -17,6 +17,47 @@ def dump(path, data):
     path.write_text(json.dumps(data,indent=2,allow_nan=False),encoding="utf-8")
 
 
+def wm_multistep(trainer, steps=32, seed=7):
+    """Autoregressive world-model state error per predicted step.
+
+    Collects one trajectory of the current actor, then predicts forward from
+    every intermediate state with the real actions and poses, comparing the
+    imagined state against the recorded one. Errors are in the world model's
+    normalized output units. A horizon beyond the first large-error step buys
+    BPTT cost without reliable gradients.
+    """
+    import torch
+    from go2_supermimic.supermimic import state as st
+    env, term = trainer.env, trainer.term
+    obs, _ = env.reset(seed=seed)
+    traj = []
+    with torch.no_grad():
+        for _ in range(steps):
+            s = st.robot_state(env, term.height_field)
+            pose = st.planar_pose(env)
+            relief = trainer._relief(pose)
+            a = trainer.actor(obs["actor"])
+            traj.append((s, a, relief))
+            obs, _, done, trunc, _ = env.step(a)
+    scale = trainer.wm.out_norm.var.sqrt()[: st.STATE_DIM] + 1e-6
+    err_sum = torch.zeros(steps, device=trainer.dev)
+    counts = torch.zeros(steps, device=trainer.dev)
+    with torch.no_grad():
+        for t in range(steps - 1):
+            s = traj[t][0].clone()
+            for j in range(t, steps - 1):
+                a_prev = traj[j - 1][1] if j > 0 else torch.zeros_like(traj[j][1])
+                s_pred, _ = trainer.wm(s, traj[j][1], a_prev, trainer.xi, traj[j][2])
+                err = ((s_pred - traj[j + 1][0]) / scale).abs().amax(-1)
+                depth = j - t + 1
+                err_sum[depth] += err.sum()
+                counts[depth] += err.shape[0]
+                s = s_pred
+    mean = err_sum / counts.clamp(min=1)
+    marks = [k for k in (1, 2, 4, 8, 16, 31) if k < steps]
+    return {str(k): float(mean[k]) for k in marks}
+
+
 def evaluate(trainer, seconds=6., seed=2026):
     import torch
     from go2_supermimic.supermimic import state as st
@@ -127,7 +168,7 @@ def main():
     install_compatibility()
     import torch
     from go2_supermimic.supermimic.train import TrainCfg,Trainer
-    from go2_supermimic.supermimic.velocity import VelocityActor
+    from go2_supermimic.supermimic.velocity import build_velocity_actor
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("high")
     settings = json.loads(args.config.read_text(encoding="utf-8"))
@@ -160,11 +201,13 @@ def main():
         report["nonfinite_steps"] = trainer.nonfinite_steps
         print("Running paired AFTER physics diagnostic",flush=True)
         report["after"] = evaluate(trainer,args.seconds)
+        report["wm_multistep"] = wm_multistep(trainer, steps=max(32, 2 * trainer.cfg.horizon))
         report["checkpoint"] = str(trainer.last_ckpt)
         # Reload independently and export just the deployable actor, with the
         # observation contract adjacent. Does not create a hardware controller.
         ck = torch.load(trainer.last_ckpt,map_location="cpu",weights_only=False)
-        restored = VelocityActor(hidden=tuple(trainer.cfg.actor_hidden)).eval()
+        restored = build_velocity_actor(trainer.history, tuple(trainer.cfg.actor_hidden),
+                                      trainer.cfg.actor_gru_hidden, trainer.terms).eval()
         restored.load_state_dict(ck["actor"])
         x = trainer.obs[:1].cpu()
         with torch.no_grad():
@@ -187,6 +230,8 @@ def main():
                                       for name in ("opt_actor","opt_critic","opt_wm")}
         dump(trainer.log_dir/"actor-contract.json",{
             "architecture":ck["architecture"],"history":trainer.history,"frequency_hz":50,
+            "temporal_module":("gru hidden %d"%trainer.cfg.actor_gru_hidden
+                               if trainer.cfg.actor_gru_hidden else "flat-mlp"),
             "observation_terms":trainer.terms,"observation_dim":trainer.obs.shape[-1],
             "history_layout":"term-major, oldest to newest",
             "terrain":"21x15 cells, 6cm pitch, 2cm sub-samples, lower then upper surfaces; base_z minus surface_z",

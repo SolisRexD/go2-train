@@ -86,6 +86,13 @@ class TrainCfg:
   horizon: int = 32
   imag_batch: int = 8192
   actor_hidden: tuple[int, ...] = (512, 256, 128)
+  actor_gru_hidden: int = 0
+  """GRU hidden size of the velocity actor; 0 selects the flat-history MLP.
+  The GRU actor carries ~1 s of proprioceptive/action memory for continuous
+  motions like lifting a leg over a threshold or stair."""
+  actor_history: int = 0
+  """Actor observation history frames at 50 Hz; 0 keeps the env default (5).
+  50 frames give the GRU actor a 1 s window."""
   critic_hidden: tuple[int, ...] = (512, 256, 128)
   critic_epochs: int = 5
   critic_minibatches: int = 4
@@ -276,6 +283,8 @@ class Trainer:
     if "terrain_levels" in env_cfg.curriculum:
       env_cfg.curriculum["terrain_levels"].params["steps"] = cfg.terrain_curriculum_iterations
     self.env_cfg = env_cfg
+    if cfg.actor_history:
+      env_cfg.observations["actor"].history_length = cfg.actor_history
     self.env = ManagerBasedRlEnv(cfg=env_cfg, device=cfg.device)
     self.dev = self.env.device
     self.term = self.env.command_manager.get_term("velocity" if self.velocity_task else "target")
@@ -292,9 +301,11 @@ class Trainer:
     self.field = self.term.height_field
     scan_points = getattr(self.field,"scan_points",tr.SCAN_POINTS)
     self.wm = WorldModel(cfg.wm_hidden, scan_points=scan_points).to(self.dev)
+    self.terms = st.obs_terms(env_cfg)
     if self.velocity_task:
-      from go2_supermimic.supermimic.velocity import VelocityActor
-      self.actor = VelocityActor(self.history,cfg.actor_hidden).to(self.dev)
+      from go2_supermimic.supermimic.velocity import build_velocity_actor
+      self.actor = build_velocity_actor(self.history, cfg.actor_hidden,
+                                        cfg.actor_gru_hidden, self.terms).to(self.dev)
     else:
       self.actor = Actor(obs_dim, cfg.actor_hidden, st.NUM_JOINTS).to(self.dev)
     self.opt_wm = torch.optim.Adam(self.wm.parameters(), lr=cfg.lr)
@@ -314,7 +325,6 @@ class Trainer:
     imag_cfg = ImagineCfg(horizon=cfg.horizon, compile=cfg.compile, sensor_grad=cfg.sensor_grad,
                           weights=weights)
     self.field = self.term.height_field  # None on flat ground
-    self.terms = st.obs_terms(env_cfg)
     if self.velocity_task:
       from go2_supermimic.supermimic.velocity import VelocityImagination
       self.imag = VelocityImagination(imag_cfg,self.consts,self.term.cfg,self.history,self.dev,self.terms,self.field)
@@ -358,8 +368,9 @@ class Trainer:
   def load(self, path: str) -> None:
     ckpt = torch.load(path, map_location=self.dev, weights_only=False)
     if self.velocity_task:
-      from go2_supermimic.supermimic.velocity import ARCHITECTURE
-      if ckpt.get("architecture") != ARCHITECTURE or ckpt.get("terrain_identity") != self.field.identity:
+      from go2_supermimic.supermimic.velocity import architecture
+      if (ckpt.get("architecture") != architecture(self.cfg.actor_gru_hidden)
+          or ckpt.get("terrain_identity") != self.field.identity):
         raise ValueError("Velocity task/terrain identity changed; full resume is incompatible")
     if self.cfg.task == "Go2-Traverse-Sandbox":
       old = ckpt.get("cfg", {})
@@ -634,7 +645,8 @@ class Trainer:
         "opt_actor": self.opt_actor.state_dict(),
         "opt_critic": self.opt_critic.state_dict(),
         "obs_dim": self.obs.shape[-1],
-        "architecture": "velocity-terrain-encoder-v1" if self.velocity_task else "chase-mlp",
+        "architecture": (("velocity-terrain-gru-v2" if self.cfg.actor_gru_hidden
+                          else "velocity-terrain-encoder-v1") if self.velocity_task else "chase-mlp"),
         "terrain_identity": self.field.identity if self.velocity_task else None,
       },
       path,
