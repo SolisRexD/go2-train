@@ -37,7 +37,7 @@ def unpack_generator(gen, packed: torch.Tensor) -> torch.Tensor:
 
 class ReplayBuffer:
   def __init__(self, num_envs: int, length: int, obs_dim: int, device: str,
-               gen_dim: int = GEN_DIM, scan_points: int = SCAN_POINTS):
+               gen_dim: int = GEN_DIM, scan_points: int = SCAN_POINTS, contact_dim: int = 0):
     self.n, self.L, self.device = num_envs, length, device
     f = lambda *shape: torch.zeros(num_envs, length, *shape, device=device)  # noqa: E731
     self.s = f(st.STATE_DIM)
@@ -49,14 +49,17 @@ class ReplayBuffer:
     self.relief = torch.zeros(num_envs, length, scan_points, device=device, dtype=torch.float16)
     self.gen = f(gen_dim)
     self.done = f()
+    self.contact = f(contact_dim) if contact_dim else None
     self.ptr = 0
     self.size = 0
 
-  def add(self, s, pose, a, a_prev, obs, gen, done, relief) -> None:
+  def add(self, s, pose, a, a_prev, obs, gen, done, relief, contact=None) -> None:
     i = self.ptr
     self.s[:, i], self.pose[:, i], self.a[:, i], self.a_prev[:, i] = s, pose, a, a_prev
     self.relief[:, i] = relief.half()
     self.obs[:, i], self.gen[:, i], self.done[:, i] = obs.half(), gen, done.float()
+    if self.contact is not None:
+      self.contact[:, i] = contact
     self.ptr = (self.ptr + 1) % self.L
     self.size = min(self.size + 1, self.L)
 
@@ -90,7 +93,7 @@ class WindowArchive:
   flight, falls). Unlike the replay buffer it is not overwritten every few
   seconds of sim time, so the world model keeps seeing jumps and landings."""
 
-  def __init__(self, capacity: int, k: int, context_dim: int, device: str, scan_points: int = SCAN_POINTS):
+  def __init__(self, capacity: int, k: int, context_dim: int, device: str, scan_points: int = SCAN_POINTS, contact_dim: int = 0):
     self.cap, self.device = capacity, device
     z = lambda *shape: torch.zeros(capacity, *shape, device=device)  # noqa: E731
     self.data = {
@@ -101,13 +104,16 @@ class WindowArchive:
     self.ptr = 0
     self.size = 0
 
+    if contact_dim:
+      self.data["contact"] = z(k, contact_dim)
+
   def add(self, windows: dict[str, torch.Tensor]) -> None:
     n = windows["s"].shape[0]
     if n == 0:
       return
     n = min(n, self.cap)
     idx = (self.ptr + torch.arange(n, device=self.device)) % self.cap
-    for k in WINDOW_KEYS:
+    for k in self.data:
       self.data[k][idx] = windows[k][:n]
     self.ptr = (self.ptr + n) % self.cap
     self.size = min(self.size + n, self.cap)

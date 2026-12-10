@@ -82,6 +82,11 @@ class MoeCtsDriver:
     self.last[done] = 0.0
     self.hist[done] = 0.0
 
+  def observe_executed_action(self, action: torch.Tensor) -> None:
+    """Keep shadow-driver history consistent when another policy controls an env."""
+    target = self.robot.data.default_joint_pos + self.our_scale * action
+    self.last = (target[:, self.idx] - self.default) / ACTION_SCALE
+
 
 class ActorDriver:
   """One of our own checkpoints driving the env, e.g. a flat-ground chase-and-dodge

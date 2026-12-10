@@ -13,7 +13,7 @@ from mjlab.tasks.velocity import mdp as vel_mdp
 
 from go2_supermimic.env.env_cfg import go2_chase_env_cfg
 from go2_supermimic.env.terrains import clean_look
-from go2_supermimic.env.velocity_terrain import AtlasField, KINDS, ProfileTerrainCfg, ROWS, SIZE
+from go2_supermimic.env.velocity_terrain import AtlasField, FlatField, KINDS, ProfileTerrainCfg, ROWS, SIZE
 from go2_supermimic.supermimic import state as st
 
 TASK = "Go2-Velocity-Terrain-v1"
@@ -56,7 +56,8 @@ class VelocityCommand(CommandTerm):
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
         self.robot = env.scene["robot"]
-        self.height_field = AtlasField(cfg.terrain_seed, cfg.difficulty, self.device)
+        self.height_field = (FlatField() if cfg.terrain_mode == "flat" else
+                             AtlasField(cfg.terrain_seed, cfg.difficulty, self.device))
         self.packed = torch.zeros(self.num_envs, GEN_DIM, device=self.device)
         self.packed[:,7] = torch.randint(0, 2**20, (self.num_envs,), device=self.device).float()
         self.obstacle_layout = None
@@ -110,6 +111,7 @@ class VelocityCommand(CommandTerm):
 
 @dataclass(kw_only=True)
 class VelocityCommandCfg(CommandTermCfg):
+    terrain_mode: str = "atlas"
     terrain_seed: int = 42
     difficulty: float = .25
     vx: tuple[float,float] = (-.6, 1.2)

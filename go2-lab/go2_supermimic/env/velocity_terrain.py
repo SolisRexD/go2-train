@@ -23,6 +23,27 @@ SCAN_Y = tuple(-.42 + .06 * i for i in range(15))
 SCAN_POINTS = 2 * len(SCAN_X) * len(SCAN_Y)  # per-cell lower/upper surface
 
 
+class FlatField:
+    """Infinite z=0 plane shared by physics, sensing, and imagined rollouts."""
+    scan_points = SCAN_POINTS
+    identity = hashlib.sha256(b"velocity-infinite-plane-v1:z=0").hexdigest()
+
+    def reference(self, xy):
+        return xy[..., 0] * 0.
+
+    def sample(self, xy, smooth=True):
+        return self.reference(xy)
+
+    def relief(self, xy, yaw, grad=False):
+        with torch.set_grad_enabled(grad and torch.is_grad_enabled()):
+            zero = (xy[:, :1] + yaw[:, None]) * 0.
+            return zero.expand(-1, self.scan_points)
+
+    def manifest(self):
+        return {"version": "velocity-infinite-plane-v1", "sha256": self.identity,
+                "geometry": "infinite plane", "height_m": 0., "tile_boundary": False}
+
+
 def profile(kind, difficulty, seed):
     """Return [x0,x1,z0,z1] nonoverlapping segments covering the entire tile.
 
@@ -141,6 +162,17 @@ class AtlasField:
                 table[r,c,:len(p)] = p
                 table[r,c,len(p):, :2] = SIZE[0] + 100
         self.table = torch.tensor(table, device=device)
+        # Search one sorted list instead of expanding every profile segment for
+        # every scan point. This matters for differentiating long dense scans.
+        flat, owners = [], []
+        for r, row in enumerate(self.profiles):
+            for c, segments in enumerate(row):
+                flat.extend(segments.tolist())
+                owners.extend([r*len(KINDS)+c]*len(segments))
+        self.segments = torch.tensor(flat, device=device)
+        self.owners = torch.tensor(owners, device=device)
+        # Double keys avoid rounding local boundaries when adding tile offsets.
+        self.segment_keys = self.segments[:, 0].double()+self.owners.double()*SIZE[0]
         xx, yy = torch.meshgrid(torch.tensor(SCAN_X), torch.tensor(SCAN_Y), indexing="ij")
         self.offsets = torch.stack([xx.flatten(), yy.flatten()], -1).to(device)
         # 2 cm subsamples inside each 6 cm cell. Min/max retains narrow features
@@ -161,17 +193,23 @@ class AtlasField:
         row = (u / SIZE[0]).floor().long().clamp(0, ROWS-1)
         col = (v / SIZE[1]).floor().long().clamp(0, len(KINDS)-1)
         x = (u - row*SIZE[0]).clamp(0, SIZE[0]-1e-5)
-        p = self.table[row, col]
-        left, right, z0, z1 = p.unbind(-1)
-        xx = x.unsqueeze(-1)
-        if smooth:
-            edge = .003
-            weights = ((xx-left)/edge+.5).clamp(0,1) - ((xx-right)/edge+.5).clamp(0,1)
-        else:
-            weights = ((xx >= left) & (xx < right)).to(x.dtype)
-        alpha = ((xx-left)/(right-left).clamp(min=1e-6)).clamp(0,1)
-        heights = z0 + alpha*(z1-z0)
-        return (weights*heights).sum(-1)
+        owner = row*len(KINDS)+col
+        keys = x.double()+owner.double()*SIZE[0]
+        index = (torch.searchsorted(self.segment_keys, keys.contiguous(), right=True)-1).clamp(0,len(self.segments)-1)
+        p = self.segments[index]
+        def height(segment):
+            left,right,z0,z1 = segment.unbind(-1)
+            alpha = ((x-left)/(right-left).clamp(min=1e-6)).clamp(0,1)
+            return z0+alpha*(z1-z0)
+        if not smooth:
+            return height(p)
+        edge = .003
+        left_weight = 1-((x-p[...,0])/edge+.5).clamp(0,1)
+        right_weight = ((x-p[...,1])/edge+.5).clamp(0,1)
+        before,after = (index-1).clamp(min=0),(index+1).clamp(max=len(self.segments)-1)
+        return (height(p)*(1-left_weight-right_weight)
+                +height(self.segments[before])*left_weight*(self.owners[before] == owner)
+                +height(self.segments[after])*right_weight*(self.owners[after] == owner))
 
     def relief(self, xy, yaw, grad=False):
         with torch.set_grad_enabled(grad and torch.is_grad_enabled()):

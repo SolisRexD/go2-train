@@ -90,6 +90,9 @@ OBS_NOISE = {
 def obs_terms(env_cfg) -> tuple[tuple[str, int], ...]:
   """Actor terms (name, per-frame dim) of an env config, in order."""
   names = list(env_cfg.observations["actor"].terms)
+  if "history_mask" in names:
+    from go2_supermimic.supermimic.temporal import HISTORY, MAP_DIM, PROPRIO_DIMS, PROPRIO_TERMS
+    return tuple(zip(PROPRIO_TERMS, PROPRIO_DIMS)) + (("history_mask", HISTORY), ("terrain", MAP_DIM))
   if "velocity" in env_cfg.commands:
     from go2_supermimic.env.velocity_terrain import SCAN_POINTS as velocity_scan
     known = dict(OBS_TERMS) | {"velocity": 3, "height_scan": velocity_scan}

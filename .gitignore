@@ -35,3 +35,5 @@ wandb/
 .idea/
 .DS_Store
 Thumbs.db
+.agent-workbench/v2src/
+.agent-workbench/remote/

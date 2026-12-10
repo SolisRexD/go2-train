@@ -1,0 +1,162 @@
+{
+  "phase": "complete",
+  "gpu_cap": 1,
+  "selection": {
+    "base": {
+      "trials": 96,
+      "falls": 20,
+      "obstacles": 56,
+      "cleared": 35,
+      "nonfoot": 0.046872995706730515,
+      "edge": 0.034863014677111386,
+      "tracking": 0.2654202355005909,
+      "yaw": 0.45676610863162165,
+      "vibration": 34.22560075305566,
+      "run_lateral": 1.6352715127586146
+    },
+    "h2s734": {
+      "trials": 96,
+      "falls": 17,
+      "obstacles": 56,
+      "cleared": 37,
+      "nonfoot": 0.0502278859770495,
+      "edge": 0.03797802096289752,
+      "tracking": 0.2809866300645749,
+      "yaw": 0.4550672417744504,
+      "vibration": 33.946516517716674,
+      "run_lateral": 1.149815881000907
+    },
+    "h6s734": {
+      "trials": 96,
+      "falls": 20,
+      "obstacles": 56,
+      "cleared": 34,
+      "nonfoot": 0.05589348729129821,
+      "edge": 0.036076299052505714,
+      "tracking": 0.2759300835640854,
+      "yaw": 0.4554449587661021,
+      "vibration": 34.276316851785495,
+      "run_lateral": 1.1902132316216203
+    },
+    "h2s915": {
+      "trials": 96,
+      "falls": 25,
+      "obstacles": 56,
+      "cleared": 32,
+      "nonfoot": 0.046222212585816484,
+      "edge": 0.037179220149819156,
+      "tracking": 0.2753679022732208,
+      "yaw": 0.4547075513877611,
+      "vibration": 33.31461719393458,
+      "run_lateral": 1.474114199305699
+    },
+    "h6s915": {
+      "trials": 96,
+      "falls": 20,
+      "obstacles": 56,
+      "cleared": 32,
+      "nonfoot": 0.053443062905881154,
+      "edge": 0.045215818202606305,
+      "tracking": 0.2696314947546344,
+      "yaw": 0.4514696503678817,
+      "vibration": 33.856663801236806,
+      "run_lateral": 1.4037446953935846
+    },
+    "large1": {
+      "trials": 96,
+      "falls": 23,
+      "obstacles": 56,
+      "cleared": 34,
+      "nonfoot": 0.04698986056171895,
+      "edge": 0.039712280373829,
+      "tracking": 0.2689819383293942,
+      "yaw": 0.42914625207311285,
+      "vibration": 32.48217536176578,
+      "run_lateral": 1.5579445053547187
+    },
+    "large2": {
+      "trials": 96,
+      "falls": 19,
+      "obstacles": 56,
+      "cleared": 31,
+      "nonfoot": 0.05902909187375799,
+      "edge": 0.055728057286527785,
+      "tracking": 0.27021653926444056,
+      "yaw": 0.451144799727782,
+      "vibration": 32.03044855839646,
+      "run_lateral": 1.7865893632685375
+    },
+    "large3": {
+      "trials": 96,
+      "falls": 23,
+      "obstacles": 56,
+      "cleared": 17,
+      "nonfoot": 0.1603285950390403,
+      "edge": 0.025396966306288418,
+      "tracking": 0.4276059362265198,
+      "yaw": 0.47674668734226827,
+      "vibration": 26.259529098465073,
+      "run_lateral": 2.080932901948594
+    }
+  },
+  "large": [
+    {
+      "stage": 1,
+      "checkpoint": "/root/supermimic/v5-20261210/outputs/study/checkpoints/2026-12-10_23-55-53_large-h6-s960/model_768.pt",
+      "physical_transitions": 788480,
+      "nonfinite": 0,
+      "iterations": 768,
+      "terrain_seed": 107,
+      "transfer": "/root/supermimic/v5-20261210/outputs/study/checkpoints/2026-12-10_23-40-37_small-h6-s734/model_320.pt"
+    },
+    {
+      "stage": 2,
+      "checkpoint": "/root/supermimic/v5-20261210/outputs/study/checkpoints/2026-12-11_00-10-02_large-h6-s961/model_768.pt",
+      "physical_transitions": 788480,
+      "nonfinite": 0,
+      "iterations": 768,
+      "terrain_seed": 211,
+      "transfer": "/root/supermimic/v5-20261210/outputs/study/checkpoints/2026-12-10_23-55-53_large-h6-s960/model_768.pt"
+    },
+    {
+      "stage": 3,
+      "checkpoint": "/root/supermimic/v5-20261210/outputs/study/checkpoints/2026-12-11_00-20-30_large-h6-s962/model_768.pt",
+      "physical_transitions": 788480,
+      "nonfinite": 0,
+      "iterations": 768,
+      "terrain_seed": 307,
+      "transfer": "/root/supermimic/v5-20261210/outputs/study/checkpoints/2026-12-11_00-10-02_large-h6-s961/model_768.pt"
+    }
+  ],
+  "selected_horizon": 6,
+  "transfer": "h6s734",
+  "best_large": "large2",
+  "selected": "large2",
+  "test": {
+    "base": {
+      "trials": 192,
+      "falls": 44,
+      "obstacles": 112,
+      "cleared": 63,
+      "nonfoot": 0.05678562316705993,
+      "edge": 0.04574347230569824,
+      "tracking": 0.2749386740035143,
+      "yaw": 0.4562848714694584,
+      "vibration": 33.170016627064946,
+      "run_lateral": 1.4665202876201977
+    },
+    "large2": {
+      "trials": 192,
+      "falls": 43,
+      "obstacles": 112,
+      "cleared": 65,
+      "nonfoot": 0.06544789167726585,
+      "edge": 0.045787154627466686,
+      "tracking": 0.2871816489859715,
+      "yaw": 0.46425553322151464,
+      "vibration": 31.712448639076882,
+      "run_lateral": 1.6638360192899655
+    }
+  },
+  "hardware_tested": false
+}

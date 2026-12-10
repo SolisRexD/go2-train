@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import time
 from collections import defaultdict
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, field
 from datetime import datetime
 from pathlib import Path
 
@@ -35,12 +35,17 @@ class TrainCfg:
   device: str = "cuda:0"
   task: str = "Go2-Chase-Terrain"
   velocity_terrain_seed: int = 42
+  velocity_terrain_mode: str = "atlas"
+  """atlas for obstacle transects; flat for the v2 infinite-plane baseline."""
+  velocity_episode_length_s: float = 12.
   velocity_difficulty: float = .25
   velocity_task_version: str = "velocity-atlas-v1"
   velocity_vx_min: float = -.6
   velocity_vx_max: float = 1.2
   velocity_vy: float = .4
   velocity_wz: float = 1.
+  velocity_reward: dict = field(default_factory=dict)
+  """Explicit v2 DynamicRewardCfg overrides, persisted in checkpoints."""
   sandbox_seed: int = 42
   """Reproducible coordinate-based terrain seed for Go2-Traverse-Sandbox."""
   sandbox_world_version: str = "noise-prefabs-v2"
@@ -87,12 +92,11 @@ class TrainCfg:
   imag_batch: int = 8192
   actor_hidden: tuple[int, ...] = (512, 256, 128)
   actor_gru_hidden: int = 0
-  """GRU hidden size of the velocity actor; 0 selects the flat-history MLP.
-  The GRU actor carries ~1 s of proprioceptive/action memory for continuous
-  motions like lifting a leg over a threshold or stair."""
   actor_history: int = 0
-  """Actor observation history frames at 50 Hz; 0 keeps the env default (5).
-  50 frames give the GRU actor a 1 s window."""
+  residual_prior: str = ""
+  residual_limit_rad: float = .07
+  study_motor_lag_steps: int = 0
+  study_sensor_lag_frames: int = 0
   critic_hidden: tuple[int, ...] = (512, 256, 128)
   critic_epochs: int = 5
   critic_minibatches: int = 4
@@ -255,20 +259,43 @@ class Trainer:
     env_cfg = load_env_cfg(cfg.task)
     env_cfg.scene.num_envs = cfg.num_envs
     self.velocity_task = "velocity" in env_cfg.commands
+    self.temporal_task = cfg.task == "Go2-Velocity-Terrain-v2"
+    self.architecture = "velocity-terrain-encoder-v1" if self.velocity_task else "chase-mlp"
+    self.reward_version = "v1"
+    if self.temporal_task:
+      from go2_supermimic.supermimic.temporal import ARCHITECTURE
+      from go2_supermimic.env.velocity_v2 import DynamicRewardCfg, REWARD_VERSION
+      self.architecture, self.reward_version = ARCHITECTURE, REWARD_VERSION
+      env_cfg.commands["velocity"].reward = DynamicRewardCfg(**cfg.velocity_reward)
+      env_cfg.rewards["terminated"].weight = -env_cfg.commands["velocity"].reward.fall_cost/(env_cfg.decimation*env_cfg.sim.mujoco.timestep)
     if self.velocity_task:
       from go2_supermimic.env.velocity_terrain import VERSION
-      if cfg.velocity_task_version != VERSION or not 0 < cfg.velocity_difficulty <= 1:
-        raise ValueError("Unsupported velocity task version or difficulty outside (0,1]")
+      if cfg.velocity_task_version != VERSION or cfg.velocity_terrain_mode not in ("atlas", "flat"):
+        raise ValueError("Unsupported velocity task version or terrain mode")
+      if not 0 <= cfg.velocity_difficulty <= 1 or (cfg.velocity_terrain_mode == "atlas" and cfg.velocity_difficulty == 0):
+        raise ValueError("Atlas difficulty must be in (0,1]; flat difficulty in [0,1]")
+      if cfg.velocity_episode_length_s <= 0:
+        raise ValueError("Velocity episode length must be positive")
       cmd = env_cfg.commands["velocity"]
+      cmd.terrain_mode = cfg.velocity_terrain_mode
+      env_cfg.episode_length_s = cfg.velocity_episode_length_s
       cmd.terrain_seed, cmd.difficulty = cfg.velocity_terrain_seed, cfg.velocity_difficulty
       if cfg.velocity_vx_min > cfg.velocity_vx_max or min(cfg.velocity_vy,cfg.velocity_wz) < 0:
         raise ValueError("Invalid velocity command bounds")
       cmd.vx = (cfg.velocity_vx_min,cfg.velocity_vx_max)
       cmd.vy,cmd.wz = cfg.velocity_vy,cfg.velocity_wz
-      gen_cfg = env_cfg.scene.terrain.terrain_generator
-      gen_cfg.seed, gen_cfg.difficulty_range = cfg.velocity_terrain_seed, (0.,cfg.velocity_difficulty)
-      for sub in gen_cfg.sub_terrains.values():
-        sub.seed = cfg.velocity_terrain_seed
+      if cfg.velocity_terrain_mode == "flat":
+        if not self.temporal_task:
+          raise ValueError("The flat velocity baseline requires the v2 task")
+        from mjlab.terrains import TerrainEntityCfg
+        from go2_supermimic.env.terrains import clean_look
+        env_cfg.scene.terrain = clean_look(TerrainEntityCfg(terrain_type="plane", env_spacing=4.))
+        env_cfg.terminations.pop("tile_boundary", None)
+      else:
+        gen_cfg = env_cfg.scene.terrain.terrain_generator
+        gen_cfg.seed, gen_cfg.difficulty_range = cfg.velocity_terrain_seed, (0.,cfg.velocity_difficulty)
+        for sub in gen_cfg.sub_terrains.values():
+          sub.seed = cfg.velocity_terrain_seed
       if cfg.expert_policy:
         raise ValueError("Chase expert observations are incompatible with the velocity task")
     elif env_cfg.commands["target"].target.sandbox_seed is not None:
@@ -277,18 +304,28 @@ class Trainer:
         raise ValueError(f"Unsupported sandbox version: {cfg.sandbox_world_version}; current: {WORLD_VERSION}")
       env_cfg.commands["target"].target.sandbox_seed = cfg.sandbox_seed
       configure_pool(env_cfg, cfg.num_envs)
+    if cfg.study_motor_lag_steps:
+      import copy
+      robot = env_cfg.scene.entities["robot"]
+      robot.articulation = copy.deepcopy(robot.articulation)
+      for actuator in robot.articulation.actuators:
+        actuator.delay_max_lag = cfg.study_motor_lag_steps
+        actuator.delay_update_period = 400  # hold a bus latency for two seconds
+    if cfg.actor_history and not self.temporal_task:
+      env_cfg.observations["actor"].history_length = cfg.actor_history
     env_cfg.seed = cfg.seed
     if not self.velocity_task:
       env_cfg.commands["target"].target.curriculum_steps = cfg.target_curriculum_iterations
     if "terrain_levels" in env_cfg.curriculum:
       env_cfg.curriculum["terrain_levels"].params["steps"] = cfg.terrain_curriculum_iterations
     self.env_cfg = env_cfg
-    if cfg.actor_history:
-      env_cfg.observations["actor"].history_length = cfg.actor_history
     self.env = ManagerBasedRlEnv(cfg=env_cfg, device=cfg.device)
     self.dev = self.env.device
     self.term = self.env.command_manager.get_term("velocity" if self.velocity_task else "target")
     self.history = env_cfg.observations["actor"].history_length
+    if self.temporal_task:
+      from go2_supermimic.supermimic.temporal import HISTORY
+      self.history = HISTORY
 
     obs, _ = self.env.reset()
     self.obs = obs["actor"]
@@ -301,22 +338,38 @@ class Trainer:
     self.field = self.term.height_field
     scan_points = getattr(self.field,"scan_points",tr.SCAN_POINTS)
     self.wm = WorldModel(cfg.wm_hidden, scan_points=scan_points).to(self.dev)
-    self.terms = st.obs_terms(env_cfg)
-    if self.velocity_task:
-      from go2_supermimic.supermimic.velocity import build_velocity_actor
-      self.actor = build_velocity_actor(self.history, cfg.actor_hidden,
-                                        cfg.actor_gru_hidden, self.terms).to(self.dev)
+    if self.temporal_task:
+      from go2_supermimic.supermimic.temporal import TemporalActor
+      from go2_supermimic.supermimic.dynamics_v2 import KinematicWorldModel
+      self.wm = KinematicWorldModel(self.env.scene["robot"].joint_names, self.consts.default_q,
+                                    cfg.wm_hidden, scan_points).to(self.dev)
+      self.actor = TemporalActor(self.history,self.consts.default_q,self.consts.action_scale,
+                                 self.consts.soft_limits).to(self.dev)
+      if cfg.residual_prior:
+        from go2_supermimic.supermimic.residual import BlindResidual
+        self.actor = BlindResidual(cfg.residual_prior, self.env.scene["robot"].joint_names,
+                                   self.consts, cfg.residual_limit_rad).to(self.dev)
+        self.actor.sim_sensor_lag = cfg.study_sensor_lag_frames
+        self.architecture = "velocity-blind-moe-residual-v1"
+    elif self.velocity_task:
+      from go2_supermimic.supermimic.velocity import build_velocity_actor, architecture
+      self.architecture = architecture(cfg.actor_gru_hidden)
+      self.actor = build_velocity_actor(self.history, cfg.actor_hidden, cfg.actor_gru_hidden, st.obs_terms(env_cfg)).to(self.dev)
     else:
       self.actor = Actor(obs_dim, cfg.actor_hidden, st.NUM_JOINTS).to(self.dev)
     self.opt_wm = torch.optim.Adam(self.wm.parameters(), lr=cfg.lr)
     self.opt_actor = torch.optim.Adam(self.actor.parameters(), lr=cfg.lr, betas=(0.9, 0.95))
 
     buffer_kw = {}
-    if self.velocity_task:
+    if self.temporal_task:
+      from go2_supermimic.env.velocity_v2 import GEN_DIM, CONTACT_DIM
+      buffer_kw.update(gen_dim=GEN_DIM, contact_dim=CONTACT_DIM)
+    elif self.velocity_task:
       from go2_supermimic.env.velocity import GEN_DIM
       buffer_kw["gen_dim"] = GEN_DIM
     self.buf = ReplayBuffer(cfg.num_envs, cfg.buffer_len, obs_dim, self.dev,scan_points=scan_points,**buffer_kw)
-    self.archive = WindowArchive(cfg.archive_size, cfg.wm_window, st.CONTEXT_DIM, self.dev,scan_points=scan_points)
+    self.archive = WindowArchive(cfg.archive_size, cfg.wm_window, st.CONTEXT_DIM, self.dev,
+                                 scan_points=scan_points, contact_dim=buffer_kw.get("contact_dim", 0))
     self.explore = torch.arange(cfg.num_envs, device=self.dev) < int(cfg.explore_frac * cfg.num_envs)
     self.ou = torch.zeros(cfg.num_envs, st.NUM_JOINTS, device=self.dev)
     # Imagination uses the env's reward weights, so the two cannot drift apart.
@@ -324,14 +377,21 @@ class Trainer:
                                for f in fields(RewardWeights) if f.name in env_cfg.rewards})
     imag_cfg = ImagineCfg(horizon=cfg.horizon, compile=cfg.compile, sensor_grad=cfg.sensor_grad,
                           weights=weights)
-    self.field = self.term.height_field  # None on flat ground
-    if self.velocity_task:
+    self.field = self.term.height_field  # Velocity flat tasks use an explicit zero-height field.
+    self.terms = st.obs_terms(env_cfg)
+    if self.temporal_task:
+      from go2_supermimic.supermimic.velocity_v2 import TemporalImagination
+      self.imag = TemporalImagination(imag_cfg,self.consts,self.term.cfg,self.history,self.dev,self.terms,self.field)
+    elif self.velocity_task:
       from go2_supermimic.supermimic.velocity import VelocityImagination
       self.imag = VelocityImagination(imag_cfg,self.consts,self.term.cfg,self.history,self.dev,self.terms,self.field)
     else:
       self.imag = Imagination(imag_cfg, self.consts, self.term.cfg.target, self.history, self.dev,
                               self.terms, self.field)
     self.critic = Critic(self.imag.critic_dim, cfg.critic_hidden).to(self.dev)
+    if self.temporal_task:
+      from go2_supermimic.supermimic.temporal import TemporalCritic
+      self.critic = TemporalCritic(self.imag.privileged_dim, self.history).to(self.dev)
     self.opt_critic = torch.optim.Adam(self.critic.parameters(), lr=cfg.lr)
     self.driver = self.expert = None
     if cfg.driver_policy:
@@ -354,6 +414,7 @@ class Trainer:
     self.writer = SummaryWriter(str(self.log_dir))
     self.ep_stats: dict[str, list[float]] = defaultdict(list)
     self.env_steps = 0
+    self.driver_counts = torch.zeros(cfg.num_envs, device=self.dev, dtype=torch.long)
     self.actor_frozen_until = 0
     self.policy_start = cfg.warmup_iterations
     self.lr_scale = 1.0
@@ -368,10 +429,16 @@ class Trainer:
   def load(self, path: str) -> None:
     ckpt = torch.load(path, map_location=self.dev, weights_only=False)
     if self.velocity_task:
-      from go2_supermimic.supermimic.velocity import architecture
-      if (ckpt.get("architecture") != architecture(self.cfg.actor_gru_hidden)
-          or ckpt.get("terrain_identity") != self.field.identity):
+      if ckpt.get("architecture") != self.architecture or ckpt.get("terrain_identity") != self.field.identity:
         raise ValueError("Velocity task/terrain identity changed; full resume is incompatible")
+      if self.temporal_task and (ckpt.get("reward_version") != self.reward_version or
+                                ckpt["cfg"].get("velocity_reward", {}) != self.cfg.velocity_reward):
+        raise ValueError("Reward version/config changed; full resume is incompatible")
+      if self.temporal_task and ckpt.get("reward_config", asdict(self.term.cfg.reward)) != asdict(self.term.cfg.reward):
+        raise ValueError("Effective reward constants changed; full resume is incompatible")
+      if self.temporal_task and (ckpt.get("control_dt") != self.env.step_dt or
+                                ckpt.get("actor_history") != self.history):
+        raise ValueError("Control period/history changed; full resume is incompatible")
     if self.cfg.task == "Go2-Traverse-Sandbox":
       old = ckpt.get("cfg", {})
       if (old.get("sandbox_world_version") != self.cfg.sandbox_world_version
@@ -395,7 +462,7 @@ class Trainer:
       )
       print(f"world model re-initialised (shape changed); policy updates from iteration "
             f"{self.policy_start}", flush=True)
-    old_obs_dim = ckpt["actor"]["norm.mean"].shape[0]
+    old_obs_dim = ckpt["obs_dim"] if self.temporal_task else ckpt["actor"]["norm.mean"].shape[0]
     new_obs_dim = self.obs.shape[-1]
     if old_obs_dim == new_obs_dim:
       self.actor.load_state_dict(ckpt["actor"])
@@ -451,6 +518,14 @@ class Trainer:
       n_moe = int(fade * cfg.driver_frac * cfg.num_envs) if self.driver is not None else 0
       n_exp = int(fade * cfg.expert_frac * cfg.num_envs) if self.expert is not None else 0
       moe = self.env_index >= cfg.num_envs - n_moe
+      if self.temporal_task:
+        # Interleave selected environments across terrain columns, rotate only
+        # once per episode-length block so a driver can complete a motion.
+        phase = self.env_steps // max(1, cfg.num_envs*self.env.max_episode_length)
+        rank = (self.env_index*n_moe//max(1, cfg.num_envs) !=
+                ((self.env_index+1)*n_moe//max(1, cfg.num_envs)))
+        moe = torch.roll(rank, int(phase % cfg.num_envs)) if n_moe else torch.zeros_like(rank)
+        self.driver_counts += moe.long()
       exp = (self.env_index >= cfg.num_envs - n_moe - n_exp) & ~moe
       if self.driver is not None:
         cmd = self.term.command if self.velocity_task else self.steer(
@@ -464,6 +539,8 @@ class Trainer:
         self.explore.unsqueeze(-1), self.ou, cfg.action_noise * torch.randn_like(a)
       )
       a = a + noise
+      if self.temporal_task and self.driver is not None:
+        self.driver.observe_executed_action(a)
       obs, _, term, trunc, extras = env.step(a)
       done = term | trunc
       if self.driver is not None:
@@ -471,7 +548,12 @@ class Trainer:
         if not self.velocity_task:
           self.steer.resample(done, self.term.gen.center)
       self.ou = torch.where(done.unsqueeze(-1), torch.zeros_like(self.ou), self.ou)
-      self.buf.add(s, pose, a, self.a_prev, self.obs, gen, done, relief)
+      self.buf.add(s, pose, a, self.a_prev, self.obs, gen, done, relief,
+                   self.term.last_contact if self.temporal_task else None)
+      if self.temporal_task:
+        values = torch.stack([v.mean() for v in self.term.last_reward_terms.values()]).cpu().tolist()
+        for name, value in zip(self.term.last_reward_terms, values):
+          self.ep_stats[f"RewardDensity/{name}"].append(value)
       keep = ~done
       if keep.any():
         s1 = st.robot_state(env, field=self.field)
@@ -504,11 +586,14 @@ class Trainer:
   def _gather(self, env, idx, valid) -> dict[str, torch.Tensor]:
     b, k = self.buf, self.cfg.wm_window
     e = env.unsqueeze(-1)
-    return {
+    result = {
       "s": b.s[e, idx], "pose": b.pose[e, idx], "a": b.a[e, idx[:, :k]],
       "a_prev": b.a_prev[e, idx[:, :k]], "xi": self.xi[env], "valid": valid,
       "relief": b.relief[e, idx[:, :k]],
     }
+    if self.temporal_task:
+      result["contact"] = b.contact[e, idx[:, :k]]
+    return result
 
   def _foot_height(self,w):
     s = w["s"]
@@ -567,6 +652,7 @@ class Trainer:
       loss = self.wm.loss(
         w["s"][:, 0], w["a"], w["a_prev"], w["xi"], w["relief"].float(), w["s"][:, 1:],
         pose_tgt, w["valid"],
+        **({"contacts": w["contact"], "poses": w["pose"], "field": self.field} if self.temporal_task else {}),
       )
       self.opt_wm.zero_grad(set_to_none=True)
       loss.backward()
@@ -590,6 +676,8 @@ class Trainer:
     }
     for p in self.wm.parameters():
       p.requires_grad_(False)
+    for p in self.critic.parameters():
+      p.requires_grad_(False)
     hint = cfg.dodge_shaping * max(0.0, 1.0 - self.it / max(1, cfg.dodge_shaping_decay_iterations))
     objective, data = self.imag.rollout(self.wm, self.actor, self.critic, seed, hint)
     loss = -objective.mean()
@@ -602,6 +690,8 @@ class Trainer:
     if self.it > self.actor_frozen_until and finite:
       self.opt_actor.step()
     for p in self.wm.parameters():
+      p.requires_grad_(True)
+    for p in self.critic.parameters():
       p.requires_grad_(True)
 
     # Critic on the imagined transitions.
@@ -633,6 +723,7 @@ class Trainer:
 
   def save(self, it: int) -> Path:
     path = self.log_dir / f"model_{it}.pt"
+    temporary = path.with_suffix(".pt.tmp")
     torch.save(
       {
         "supermimic": True,
@@ -645,12 +736,16 @@ class Trainer:
         "opt_actor": self.opt_actor.state_dict(),
         "opt_critic": self.opt_critic.state_dict(),
         "obs_dim": self.obs.shape[-1],
-        "architecture": (("velocity-terrain-gru-v2" if self.cfg.actor_gru_hidden
-                          else "velocity-terrain-encoder-v1") if self.velocity_task else "chase-mlp"),
+        "architecture": self.architecture,
+        "reward_version": self.reward_version,
+        "reward_config": asdict(self.term.cfg.reward) if self.temporal_task else None,
+        "control_dt": self.env.step_dt,
+        "actor_history": self.history,
         "terrain_identity": self.field.identity if self.velocity_task else None,
       },
-      path,
+      temporary,
     )
+    temporary.replace(path)  # Independent evaluators only see complete checkpoints.
     return path
 
   def run(self) -> None:
