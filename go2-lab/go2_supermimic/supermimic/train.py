@@ -155,6 +155,26 @@ class TrainCfg:
   seed: int = 0
   run_name: str = "supermimic"
   log_root: str = "logs/supermimic"
+  evaluation_mode: str = ""
+  """Optional deterministic evaluator mode; empty keeps the training recipe."""
+
+
+def nominalize_env_cfg(env_cfg) -> None:
+  """Remove deliberate training corruption for the ideal closed-loop gate."""
+  group = env_cfg.observations.get("actor")
+  if group is not None:
+    group.enable_corruption = False
+    for term in group.terms.values():
+      term.noise = None
+  for name in tuple(env_cfg.events):
+    lowered = name.lower()
+    if any(token in lowered for token in ("friction", "com", "mass", "gain", "push")):
+      env_cfg.events.pop(name)
+  reset = env_cfg.events.get("reset_base")
+  if reset is not None:
+    pose = reset.params.get("pose_range", {})
+    reset.params["pose_range"] = {key: (0.0, 0.0) for key in pose}
+    reset.params["velocity_range"] = {}
 
 
 class Actor(nn.Module):
@@ -318,6 +338,10 @@ class Trainer:
       env_cfg.commands["target"].target.curriculum_steps = cfg.target_curriculum_iterations
     if "terrain_levels" in env_cfg.curriculum:
       env_cfg.curriculum["terrain_levels"].params["steps"] = cfg.terrain_curriculum_iterations
+    if cfg.evaluation_mode:
+      if cfg.evaluation_mode != "ideal":
+        raise ValueError(f"unknown evaluation mode: {cfg.evaluation_mode}")
+      nominalize_env_cfg(env_cfg)
     self.env_cfg = env_cfg
     self.env = ManagerBasedRlEnv(cfg=env_cfg, device=cfg.device)
     self.dev = self.env.device

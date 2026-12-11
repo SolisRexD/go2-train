@@ -5,3 +5,5 @@
 - Limit training to one server GPU at a time. The scheduler waits for a card with no compute client and records PID/status.
 - Treat H2/H6 as an ablation of imagination horizon. The measured latency factor is more consequential than this horizon choice.
 - Treat the large model as an offline simulation artifact. Real Go2 control requires separately calibrated DDS/SDK mapping, gains, zero offsets, safety and an on-site operator.
+- Do not begin sim2real from an aggregate score. Ordinary, training-closed-loop, held-out and timing/dynamics stress domains are separate gates; any failed earlier gate blocks the next one.
+- The ideal gate requires zero falls, 100% completion for every obstacle class, velocity RMSE <= 0.15 and stop speed <= 0.10 m/s. The stress gate requires zero falls and >= 95% obstacle completion.

@@ -54,6 +54,19 @@ def assess(name,ck,split):
         cases+=json.loads(path.read_text())[name]
     return cases
 
+def gate(name,split):
+    """Apply separated readiness gates without turning a blocked result into a crash."""
+    ordinary=BASE/f"{split}-{name}-ordinary.json"
+    stress=BASE/f"{split}-{name}-stress.json"
+    out=BASE/f"{split}-{name}-gates.json"
+    proc=subprocess.run([sys.executable,"scripts/terrain_study_gate.py",
+                         "--ordinary",ordinary,"--stress",stress,"--out",out],
+                        cwd=ROOT,env=CPU,text=True,capture_output=True)
+    if proc.returncode not in (0,2):
+        print(proc.stdout,flush=True);print(proc.stderr,flush=True)
+        raise RuntimeError(f"gate failed unexpectedly for {name}: {proc.returncode}")
+    return json.loads(out.read_text())
+
 def metrics(rows):
     obstacles=[r for r in rows if r["obstacle"]]
     return dict(trials=len(rows),falls=sum(r["falls"] for r in rows),obstacles=len(obstacles),
@@ -92,8 +105,10 @@ def main():
     selected=min(names,key=lambda n:key(summary["selection"][n]))
     summary.update(phase="independent_test",best_large=large_best,selected=selected);dump(BASE/"campaign.json",summary)
     summary["test"]={}
+    summary["gates"]={}
     for name in dict.fromkeys(["base",large_best,selected]):
         summary["test"][name]=metrics(assess(name,cks[name],"test"));dump(BASE/"campaign.json",summary)
+        summary["gates"][name]=gate(name,"test");dump(BASE/"campaign.json",summary)
     summary["phase"]="complete";summary["hardware_tested"]=False
     dump(BASE/"campaign.json",summary)
     print(json.dumps(summary,indent=2),flush=True)

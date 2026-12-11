@@ -1,0 +1,146 @@
+{
+  "protocol": "sim2real-readiness-gates-v1",
+  "hardware_tested": false,
+  "deployment_allowed": false,
+  "domains": {
+    "ordinary": {
+      "actor": "large2",
+      "sources": [
+        "outputs\\terrain-study\\test-large2-ordinary.json"
+      ],
+      "trials": 96,
+      "falls": 0,
+      "obstacle_trials": 56,
+      "cleared": 54,
+      "clear_rate": 0.9642857142857143,
+      "tracking_rmse": 0.10626829262471407,
+      "stop_speed_mean": 0.028347558448946146,
+      "vibration_proxy": 15.68972879660506,
+      "per_case": {
+        "threshold": {
+          "trials": 8,
+          "falls": 0,
+          "cleared": 8,
+          "clear_rate": 1
+        },
+        "ledge_up": {
+          "trials": 8,
+          "falls": 0,
+          "cleared": 8,
+          "clear_rate": 1
+        },
+        "ledge_down": {
+          "trials": 8,
+          "falls": 0,
+          "cleared": 8,
+          "clear_rate": 1
+        },
+        "stairs_up": {
+          "trials": 8,
+          "falls": 0,
+          "cleared": 8,
+          "clear_rate": 1
+        },
+        "stairs_down": {
+          "trials": 8,
+          "falls": 0,
+          "cleared": 8,
+          "clear_rate": 1
+        },
+        "gap": {
+          "trials": 8,
+          "falls": 0,
+          "cleared": 6,
+          "clear_rate": 0.75
+        },
+        "depression": {
+          "trials": 8,
+          "falls": 0,
+          "cleared": 8,
+          "clear_rate": 1
+        }
+      }
+    },
+    "stress": {
+      "actor": "large2",
+      "sources": [
+        "outputs\\terrain-study\\test-large2-stress.json"
+      ],
+      "trials": 96,
+      "falls": 43,
+      "obstacle_trials": 56,
+      "cleared": 11,
+      "clear_rate": 0.19642857142857142,
+      "tracking_rmse": 0.46809500534722887,
+      "stop_speed_mean": 0.4409053030483244,
+      "vibration_proxy": 47.735168481548705,
+      "per_case": {
+        "threshold": {
+          "trials": 8,
+          "falls": 2,
+          "cleared": 0,
+          "clear_rate": 0
+        },
+        "ledge_up": {
+          "trials": 8,
+          "falls": 4,
+          "cleared": 2,
+          "clear_rate": 0.25
+        },
+        "ledge_down": {
+          "trials": 8,
+          "falls": 5,
+          "cleared": 1,
+          "clear_rate": 0.125
+        },
+        "stairs_up": {
+          "trials": 8,
+          "falls": 4,
+          "cleared": 0,
+          "clear_rate": 0
+        },
+        "stairs_down": {
+          "trials": 8,
+          "falls": 5,
+          "cleared": 2,
+          "clear_rate": 0.25
+        },
+        "gap": {
+          "trials": 8,
+          "falls": 2,
+          "cleared": 5,
+          "clear_rate": 0.625
+        },
+        "depression": {
+          "trials": 8,
+          "falls": 4,
+          "cleared": 1,
+          "clear_rate": 0.125
+        }
+      }
+    }
+  },
+  "gates": [
+    {
+      "name": "ideal_closed_loop",
+      "status": "blocked",
+      "checks": {
+        "zero_falls": true,
+        "all_obstacle_cases_clear": false,
+        "tracking_rmse_le_0_15": true,
+        "stop_speed_le_0_10": true
+      },
+      "reason": "Do not add sim2real disturbances until every ideal check passes"
+    },
+    {
+      "name": "timing_and_dynamics_stress",
+      "status": "blocked",
+      "checks": {
+        "zero_falls": false,
+        "clear_rate_ge_0_95": false
+      },
+      "reason": "Timing and dynamics mismatch is still too large for sim2real"
+    }
+  ],
+  "next_step": "Evaluate in the exact training environment, then fix and retrain until the ideal gate passes"
+}
