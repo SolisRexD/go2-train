@@ -122,6 +122,17 @@ def main() -> None:
         falls = int(terminated.sum())
         obstacle_trials = sum(row["obstacle_trials"] for row in rows)
         cleared = sum(row["clear"] for row in rows)
+        obstacle_rows = [row for row in rows if row["obstacle_trials"]]
+        checks = {
+            "zero_falls": falls == 0,
+            "all_obstacle_kinds_clear": all(
+                row["falls"] == 0 and row["clear"] == row["obstacle_trials"]
+                for row in obstacle_rows
+            ),
+            "tracking_rmse_le_0_15": float((tracking.sum() / count.sum().clamp(min=1)).sqrt()) <= 0.15,
+            "stop_speed_le_0_10": stop_mean is not None and stop_mean <= 0.10,
+        }
+        deployment_allowed = all(checks.values())
         report = {
             "protocol": "sim2real-readiness-gates-v1",
             "domain": "training_closed_loop_ideal",
@@ -136,8 +147,9 @@ def main() -> None:
             "tracking_rmse": float((tracking.sum() / count.sum().clamp(min=1)).sqrt()),
             "stop_speed_mean": stop_mean,
             "per_kind": rows,
+            "gate": {"status": "pass" if deployment_allowed else "blocked", "checks": checks},
             "hardware_tested": False,
-            "deployment_allowed": False,
+            "deployment_allowed": deployment_allowed,
         }
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
