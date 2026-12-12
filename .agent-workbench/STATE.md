@@ -2,6 +2,11 @@
 
 Updated 2026-12-13 (Asia/Hong_Kong).
 
+- Current: `docs/experiments/adaptive-20261213/README.md`. Default `scripts/stair_delay_demo.py` uses learned receipt timing and wide forecaster, no manual gain. Optional strength head was better on matched pushes but worse on independent native stairs. Stage checkpoints and hashes in `go2-lab/weights/stair-delay-wide.contract.json`.
+- `/root/supermimic/delay-20261213/` guarded GPU 4 runs completed. 11.3664M original + 36.864M mixed + 19.968M strength-search control steps. Warp stairs 2135/2184, 18 falls. CPU stairs 720/768, 26 falls; mixed 586/630, 25 falls. Zero-delay copies diverge after the first physics step (`repeatability.json`). Seven focused tests passed. No hardware; need actual execution feedback and terrain sensing. Do not deploy.
+
+## Earlier 2026-12-13 (preview)
+
 - Current: `docs/experiments/preview-20261213/README.md`; use `scripts/stair_demo.py --preview --view` or `--compare`. Frozen `stairs.ts` + `stair-preview.json` (stage 2, heading gain 2.5). Ideal local geometry, no device input.
 - `/root/supermimic/preview-20261213/` GPU 4 guarded serial jobs completed: 17.28M + 25.6M steps, leg ablations and heading sweep. Final Warp seed 948531 1536/1536, CPU seed 665911 192/192; no falls. CPU foot-side contact 4.18% to 0.85%; ordinary CPU seed 85471 56/56 but gap contact worse. 15/17 cm and gap tracking over 0.15. No hardware or stress progression.
 - Targeted Windows `go2-lab/tests/test_stairs.py`: 3 passed. Paired native simulation and MP4 verified. Raw results and trial seeds described in report.

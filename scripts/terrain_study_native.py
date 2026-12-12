@@ -27,7 +27,7 @@ class Trial:
         ET.SubElement(root,"option",timestep=".005",integrator="implicitfast",iterations="40")
         wb=root.find("worldbody");body=wb.find("body"); inert=body.find("inertial")
         mass_scale=rng.uniform(.91,1.12) if stress else rng.uniform(.98,1.02)
-        if staircase is not None:mass_scale=1.
+        if staircase is not None and not stress:mass_scale=1.
         inert.set("mass",str(float(inert.get("mass"))*mass_scale))
         put(inert,"diaginertia",np.fromstring(inert.get("diaginertia"),sep=" ")*mass_scale)
         com=rng.uniform(-.018,.018,3) if stress else np.zeros(3)
@@ -38,10 +38,10 @@ class Trial:
         tread=float(rng.uniform(.25,.38));first=1.1
         self.speed=.62
         if staircase is not None:
-            if kind not in ("stairs_up", "stairs_down") or stress:
-                raise ValueError("fixed stair trials require clean stairs")
+            if kind not in ("stairs_up", "stairs_down"):
+                raise ValueError("fixed stair trials require stairs")
             self.height,tread,first,self.speed=staircase
-            fr=0.85
+            if not stress:fr=0.85
         h=self.height; w=self.width
         if kind=="threshold": seq=[(w,h),(.7,0),(w,h)]
         elif kind=="gap": seq=[(w,-.20),(.7,0),(w,-.20)]

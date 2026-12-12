@@ -1,6 +1,12 @@
 # 跨设备交接 / 项目记忆
 
-## 2026-12-13：当前版本，主动抬腿
+## 2026-12-13：学习选时与关节补偿（当前仿真版）
+
+[完整结果与复现](docs/experiments/adaptive-20261213/README.md) · [切换演示](docs/experiments/adaptive-20261213/go2-learned.mp4) · [上一轮手写选时](docs/experiments/delay-20261213/README.md)。运行 `.\runtime\windows\.venv\Scripts\python.exe scripts\stair_delay_demo.py`。主版 `learned` = `stairs.ts` + `stair-preview.json` + `stair-timing.pt` + `stair-delay-wide.pt`。学习幅度 `strength` 仅作对照。服务器 `/root/supermimic/delay-20261213/` 单卡 4 作业已结束。
+
+独立 CPU 楼梯 720/768、26 跌倒，混合地形 586/630、25 跌倒。继续处理高延迟下楼、门槛和速度跟踪。真实地形与实际执行序号反馈都尚未确认；保持 `deployment_allowed=false`。下一步先采集只读状态与时间戳，离线比较动作、输入坐标系、执行时序和地形估计。
+
+## 2026-12-13：上一版，主动抬腿
 
 [验收报告](docs/experiments/preview-20261213/README.md) · [同步慢放](docs/experiments/preview-20261213/go2-preview.mp4)。Windows 执行 `.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --preview --view`。仓库内 `stairs.ts` 和 `stair-preview.json` 配合使用。`--compare` 输出纯本体和预瞄同步慢放。
 

@@ -1,0 +1,25 @@
+{
+  "architecture": "stair-delay-mlp-v1",
+  "parameters": 145804,
+  "sha256": "10ba3cb0df0cd35606bea7b2ceaa6f0497c46872e0850b9fc63f50e33fa8d75d",
+  "base": "stairs.ts",
+  "preview": "stair-preview.json",
+  "order": "FL FR RL RR",
+  "control_dt_s": 0.02,
+  "latency_ticks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "alpha": 0.28,
+  "long_gain": 1.1,
+  "benchmark": "Windows CPU 1 thread, batch 1, 100 warmup + 2000 samples, Stream.predict+deliver only, synthetic 60 ms schedule; excludes actor, feature extraction, I/O and simulation",
+  "adapter_ms_p50_p95_p99": [
+    0.1347,
+    0.2415,
+    0.2957
+  ],
+  "hardware_ready": false,
+  "deployment_allowed": false
+}

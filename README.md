@@ -1,5 +1,11 @@
 # SuperMimic for Go2 EDU
 
+**2026-12-13：学习延迟补偿。** [看 17 cm 上楼的延迟切换视频](docs/experiments/adaptive-20261213/go2-learned.mp4) · [数据与复现](docs/experiments/adaptive-20261213/README.md) · [权重](go2-lab/weights/stair-delay-wide.contract.json)。独立 CPU 四级楼梯测试（含扰动），未补偿 300/768、原规则 689/768、学习版 720/768。学习版仍有 26 次跌倒，限仿真。用下面的命令生成对照视频：
+
+```powershell
+.\runtime\windows\.venv\Scripts\python.exe scripts\stair_delay_demo.py --out outputs\stairs\delay.mp4
+```
+
 **2026-12-13：Go2 在仿真里会提前抬脚上楼了。** [看纯本体与预瞄同步慢放](docs/experiments/preview-20261213/go2-preview.mp4) · [训练、消融与局限](docs/experiments/preview-20261213/README.md) · [交接](HANDOFF.md)。四级楼梯测试，Warp 1,536/1,536，CPU 192/192，均零跌倒。CPU 上楼足端碰立面的时间占比由 4.18% 降到 0.85%。使用理想局部地形；高阶速度误差仍超标，限仿真。
 
 已安装 Windows 环境后，在仓库根目录运行。默认每级高 17 cm、踏面 32 cm。第一条回放上、下楼，第二条输出同步比较视频。去掉 `--preview` 可单独看[上一版纯本体策略](docs/experiments/stairs-20261213/README.md)。

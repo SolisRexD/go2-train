@@ -1,0 +1,39 @@
+{
+  "seed": 81723,
+  "samples": 1179648,
+  "validation": 196608,
+  "epochs": [
+    {
+      "accuracy": 0.8716532588005066,
+      "mae_ms": 3.8047280311584473,
+      "startup": 0,
+      "stable_ms": 0.0
+    },
+    {
+      "accuracy": 0.8726094365119934,
+      "mae_ms": 3.78875732421875,
+      "startup": 0,
+      "stable_ms": 0.0
+    },
+    {
+      "accuracy": 0.8728179931640625,
+      "mae_ms": 3.763427734375,
+      "startup": 0,
+      "stable_ms": 0.0
+    },
+    {
+      "accuracy": 0.8721873164176941,
+      "mae_ms": 3.81622314453125,
+      "startup": 0,
+      "stable_ms": 0.0
+    },
+    {
+      "accuracy": 0.8731892704963684,
+      "mae_ms": 3.75335693359375,
+      "startup": 0,
+      "stable_ms": 0.0
+    }
+  ],
+  "hardware_ready": false,
+  "deployment_allowed": false
+}

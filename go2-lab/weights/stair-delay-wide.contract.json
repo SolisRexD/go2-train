@@ -1,0 +1,53 @@
+{
+  "architecture": "stair-delay-wide-v2",
+  "control_dt_s": 0.02,
+  "history_ticks": 12,
+  "latency_ticks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "order": "FL FR RL RR",
+  "parameters": {
+    "timing": 6116,
+    "forecast": 145804
+  },
+  "learned": {
+    "weights": "stair-delay-wide.pt",
+    "timing": "stair-timing.pt",
+    "long_gain": 1.0
+  },
+  "strength": {
+    "weights": "stair-delay-wide.pt",
+    "timing": "stair-timing.pt",
+    "strength": "stair-strength.json"
+  },
+  "sha256": {
+    "stairs.ts": "13de0eacecd3387d0fe82dfb16c5f3e3412f1ec53bdb1760b54364dd97de39cd",
+    "stair-preview.json": "fd2962c9673c6f2674523209f49d2534c4be4b308e626aa65a1cca89d0615580",
+    "stair-delay-initial.pt": "632d33eb14a484b880fb05ef8ffc6afdb522247a1c2fa4217921768793ee7416",
+    "stair-delay.pt": "10ba3cb0df0cd35606bea7b2ceaa6f0497c46872e0850b9fc63f50e33fa8d75d",
+    "stair-timing.pt": "8fc97b0474fbf9ae53785b53028a815fa0d66c5d5262e28d6e5428f5a2da1810",
+    "stair-delay-mix1.pt": "44ca7925d08e196f6c319e929075e3953b97968ec40740db3a913bdb22004c0f",
+    "stair-delay-mix2.pt": "a810bba85f5fbeeb98cd36681eda156e620ae7dd517eb225f86ac11e7e60000d",
+    "stair-delay-wide.pt": "151690ddd59e5d38926eac3ab860d31af6010ff2727c81a5fd57de63f79f47d9",
+    "stair-strength.json": "c7b6907895dcc455cc7f1ea04baebe7f3fb42f49d5dd1f6f4c24c8881ab44b77"
+  },
+  "input": "Latest executed sequence number at each completed tick; local simulated terrain and feet; previous applied target, command, IMU, joints and instantaneous teacher",
+  "benchmark": "Windows CPU 1 thread, batch 1 synthetic stable 60 ms, 100 warmup, 2000 samples of Stream.predict+deliver; excludes actor, features, I/O and simulator",
+  "adapter_ms_p50_p95_p99": {
+    "learned": [
+      0.1851,
+      0.5653,
+      0.5828
+    ],
+    "strength": [
+      0.2393,
+      0.2847,
+      0.4248
+    ]
+  },
+  "hardware_ready": false,
+  "deployment_allowed": false
+}

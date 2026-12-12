@@ -1,0 +1,2570 @@
+{
+  "hardware_ready": false,
+  "deployment_allowed": false,
+  "timing_warp": {
+    "-1": {
+      "all": {
+        "n": 2160,
+        "clear": 2061,
+        "falls": 40,
+        "rmse": 0.168,
+        "horizon_mae_ms": 3.18
+      },
+      "profile": {
+        "bursts": {
+          "n": 240,
+          "clear": 232,
+          "falls": 5,
+          "rmse": 0.16791,
+          "horizon_mae_ms": 6.871
+        },
+        "changes": {
+          "n": 240,
+          "clear": 231,
+          "falls": 2,
+          "rmse": 0.16338,
+          "horizon_mae_ms": 2.574
+        },
+        "clean": {
+          "n": 240,
+          "clear": 240,
+          "falls": 0,
+          "rmse": 0.11609,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 240,
+          "clear": 232,
+          "falls": 2,
+          "rmse": 0.15517,
+          "horizon_mae_ms": 6.51
+        },
+        "mixed20": {
+          "n": 240,
+          "clear": 239,
+          "falls": 0,
+          "rmse": 0.13726,
+          "horizon_mae_ms": 0.1
+        },
+        "mixed40": {
+          "n": 240,
+          "clear": 236,
+          "falls": 2,
+          "rmse": 0.15203,
+          "horizon_mae_ms": 0.3
+        },
+        "mixed60": {
+          "n": 240,
+          "clear": 214,
+          "falls": 13,
+          "rmse": 0.22214,
+          "horizon_mae_ms": 0.6
+        },
+        "rapid": {
+          "n": 240,
+          "clear": 226,
+          "falls": 3,
+          "rmse": 0.19891,
+          "horizon_mae_ms": 10.711
+        },
+        "switch": {
+          "n": 240,
+          "clear": 211,
+          "falls": 13,
+          "rmse": 0.19912,
+          "horizon_mae_ms": 0.95
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 1080,
+          "clear": 1009,
+          "falls": 36,
+          "rmse": 0.15709,
+          "horizon_mae_ms": 3.203
+        },
+        "stairs_up": {
+          "n": 1080,
+          "clear": 1052,
+          "falls": 4,
+          "rmse": 0.17891,
+          "horizon_mae_ms": 3.157
+        }
+      }
+    },
+    "-2": {
+      "all": {
+        "n": 2160,
+        "clear": 2032,
+        "falls": 41,
+        "rmse": 0.17107,
+        "horizon_mae_ms": 1.822
+      },
+      "profile": {
+        "bursts": {
+          "n": 240,
+          "clear": 226,
+          "falls": 3,
+          "rmse": 0.17201,
+          "horizon_mae_ms": 4.337
+        },
+        "changes": {
+          "n": 240,
+          "clear": 226,
+          "falls": 6,
+          "rmse": 0.16501,
+          "horizon_mae_ms": 1.182
+        },
+        "clean": {
+          "n": 240,
+          "clear": 240,
+          "falls": 0,
+          "rmse": 0.11655,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 240,
+          "clear": 232,
+          "falls": 1,
+          "rmse": 0.15199,
+          "horizon_mae_ms": 3.679
+        },
+        "mixed20": {
+          "n": 240,
+          "clear": 238,
+          "falls": 0,
+          "rmse": 0.1429,
+          "horizon_mae_ms": 0.15
+        },
+        "mixed40": {
+          "n": 240,
+          "clear": 229,
+          "falls": 3,
+          "rmse": 0.15541,
+          "horizon_mae_ms": 0.2
+        },
+        "mixed60": {
+          "n": 240,
+          "clear": 206,
+          "falls": 13,
+          "rmse": 0.24013,
+          "horizon_mae_ms": 0.15
+        },
+        "rapid": {
+          "n": 240,
+          "clear": 226,
+          "falls": 3,
+          "rmse": 0.17685,
+          "horizon_mae_ms": 6.152
+        },
+        "switch": {
+          "n": 240,
+          "clear": 209,
+          "falls": 12,
+          "rmse": 0.21875,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 1080,
+          "clear": 981,
+          "falls": 39,
+          "rmse": 0.1639,
+          "horizon_mae_ms": 1.831
+        },
+        "stairs_up": {
+          "n": 1080,
+          "clear": 1051,
+          "falls": 2,
+          "rmse": 0.17823,
+          "horizon_mae_ms": 1.814
+        }
+      }
+    }
+  },
+  "timing_native": {
+    "-1": {
+      "all": {
+        "n": 280,
+        "clear": 246,
+        "falls": 14,
+        "rmse": 0.18979,
+        "horizon_mae_ms": 4.471
+      },
+      "profile": {
+        "bursts": {
+          "n": 40,
+          "clear": 34,
+          "falls": 2,
+          "rmse": 0.21687,
+          "horizon_mae_ms": 9.965
+        },
+        "changes": {
+          "n": 40,
+          "clear": 35,
+          "falls": 2,
+          "rmse": 0.17079,
+          "horizon_mae_ms": 2.125
+        },
+        "clean": {
+          "n": 40,
+          "clear": 40,
+          "falls": 0,
+          "rmse": 0.11335,
+          "horizon_mae_ms": 0
+        },
+        "jitter": {
+          "n": 40,
+          "clear": 36,
+          "falls": 1,
+          "rmse": 0.16961,
+          "horizon_mae_ms": 7.26
+        },
+        "rapid": {
+          "n": 40,
+          "clear": 33,
+          "falls": 1,
+          "rmse": 0.20698,
+          "horizon_mae_ms": 10.395
+        },
+        "stress60": {
+          "n": 40,
+          "clear": 32,
+          "falls": 6,
+          "rmse": 0.23288,
+          "horizon_mae_ms": 0.6
+        },
+        "switch": {
+          "n": 40,
+          "clear": 36,
+          "falls": 2,
+          "rmse": 0.21801,
+          "horizon_mae_ms": 0.95
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 140,
+          "clear": 131,
+          "falls": 9,
+          "rmse": 0.13821,
+          "horizon_mae_ms": 4.433
+        },
+        "stairs_up": {
+          "n": 140,
+          "clear": 115,
+          "falls": 5,
+          "rmse": 0.24136,
+          "horizon_mae_ms": 4.509
+        }
+      }
+    },
+    "-2": {
+      "all": {
+        "n": 280,
+        "clear": 247,
+        "falls": 15,
+        "rmse": 0.1866,
+        "horizon_mae_ms": 2.551
+      },
+      "profile": {
+        "bursts": {
+          "n": 40,
+          "clear": 31,
+          "falls": 3,
+          "rmse": 0.21256,
+          "horizon_mae_ms": 5.465
+        },
+        "changes": {
+          "n": 40,
+          "clear": 33,
+          "falls": 5,
+          "rmse": 0.20276,
+          "horizon_mae_ms": 0.985
+        },
+        "clean": {
+          "n": 40,
+          "clear": 40,
+          "falls": 0,
+          "rmse": 0.11335,
+          "horizon_mae_ms": 0
+        },
+        "jitter": {
+          "n": 40,
+          "clear": 38,
+          "falls": 0,
+          "rmse": 0.16035,
+          "horizon_mae_ms": 5.215
+        },
+        "rapid": {
+          "n": 40,
+          "clear": 40,
+          "falls": 0,
+          "rmse": 0.16869,
+          "horizon_mae_ms": 5.49
+        },
+        "stress60": {
+          "n": 40,
+          "clear": 33,
+          "falls": 4,
+          "rmse": 0.21853,
+          "horizon_mae_ms": 0.15
+        },
+        "switch": {
+          "n": 40,
+          "clear": 32,
+          "falls": 3,
+          "rmse": 0.22997,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 140,
+          "clear": 130,
+          "falls": 9,
+          "rmse": 0.13614,
+          "horizon_mae_ms": 2.526
+        },
+        "stairs_up": {
+          "n": 140,
+          "clear": 117,
+          "falls": 6,
+          "rmse": 0.23707,
+          "horizon_mae_ms": 2.576
+        }
+      }
+    }
+  },
+  "warp_stairs": {
+    "none": {
+      "all": {
+        "n": 2184,
+        "clear": 1069,
+        "falls": 384,
+        "rmse": 0.40538,
+        "horizon_mae_ms": 30.646
+      },
+      "profile": {
+        "20ms": {
+          "n": 168,
+          "clear": 120,
+          "falls": 6,
+          "rmse": 0.30656,
+          "horizon_mae_ms": 20.0
+        },
+        "40ms": {
+          "n": 168,
+          "clear": 50,
+          "falls": 25,
+          "rmse": 0.54436,
+          "horizon_mae_ms": 40.0
+        },
+        "60ms": {
+          "n": 168,
+          "clear": 15,
+          "falls": 70,
+          "rmse": 0.5675,
+          "horizon_mae_ms": 60.0
+        },
+        "bursts": {
+          "n": 168,
+          "clear": 87,
+          "falls": 16,
+          "rmse": 0.42948,
+          "horizon_mae_ms": 29.827
+        },
+        "changes": {
+          "n": 168,
+          "clear": 82,
+          "falls": 37,
+          "rmse": 0.42702,
+          "horizon_mae_ms": 30.591
+        },
+        "clean": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.11586,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 168,
+          "clear": 91,
+          "falls": 16,
+          "rmse": 0.40734,
+          "horizon_mae_ms": 26.106
+        },
+        "mixed20": {
+          "n": 168,
+          "clear": 120,
+          "falls": 8,
+          "rmse": 0.32581,
+          "horizon_mae_ms": 20.0
+        },
+        "mixed40": {
+          "n": 168,
+          "clear": 41,
+          "falls": 29,
+          "rmse": 0.53401,
+          "horizon_mae_ms": 40.0
+        },
+        "mixed60": {
+          "n": 168,
+          "clear": 18,
+          "falls": 73,
+          "rmse": 0.5629,
+          "horizon_mae_ms": 60.0
+        },
+        "noise": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.12042,
+          "horizon_mae_ms": 0.0
+        },
+        "rapid": {
+          "n": 168,
+          "clear": 96,
+          "falls": 21,
+          "rmse": 0.38746,
+          "horizon_mae_ms": 29.621
+        },
+        "switch": {
+          "n": 168,
+          "clear": 13,
+          "falls": 83,
+          "rmse": 0.54128,
+          "horizon_mae_ms": 42.25
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 1092,
+          "clear": 675,
+          "falls": 274,
+          "rmse": 0.34917,
+          "horizon_mae_ms": 30.563
+        },
+        "stairs_up": {
+          "n": 1092,
+          "clear": 394,
+          "falls": 110,
+          "rmse": 0.4616,
+          "horizon_mae_ms": 30.728
+        }
+      }
+    },
+    "ewma": {
+      "all": {
+        "n": 2184,
+        "clear": 2092,
+        "falls": 30,
+        "rmse": 0.16049,
+        "horizon_mae_ms": 2.293
+      },
+      "profile": {
+        "20ms": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.11639,
+          "horizon_mae_ms": 0.1
+        },
+        "40ms": {
+          "n": 168,
+          "clear": 162,
+          "falls": 1,
+          "rmse": 0.15135,
+          "horizon_mae_ms": 0.3
+        },
+        "60ms": {
+          "n": 168,
+          "clear": 150,
+          "falls": 8,
+          "rmse": 0.21068,
+          "horizon_mae_ms": 0.6
+        },
+        "bursts": {
+          "n": 168,
+          "clear": 166,
+          "falls": 0,
+          "rmse": 0.16121,
+          "horizon_mae_ms": 6.841
+        },
+        "changes": {
+          "n": 168,
+          "clear": 159,
+          "falls": 4,
+          "rmse": 0.16942,
+          "horizon_mae_ms": 2.49
+        },
+        "clean": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.11764,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 168,
+          "clear": 165,
+          "falls": 0,
+          "rmse": 0.14856,
+          "horizon_mae_ms": 6.696
+        },
+        "mixed20": {
+          "n": 168,
+          "clear": 167,
+          "falls": 0,
+          "rmse": 0.13467,
+          "horizon_mae_ms": 0.1
+        },
+        "mixed40": {
+          "n": 168,
+          "clear": 165,
+          "falls": 0,
+          "rmse": 0.14986,
+          "horizon_mae_ms": 0.3
+        },
+        "mixed60": {
+          "n": 168,
+          "clear": 150,
+          "falls": 6,
+          "rmse": 0.21133,
+          "horizon_mae_ms": 0.6
+        },
+        "noise": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.12275,
+          "horizon_mae_ms": 0.0
+        },
+        "rapid": {
+          "n": 168,
+          "clear": 159,
+          "falls": 1,
+          "rmse": 0.18213,
+          "horizon_mae_ms": 10.828
+        },
+        "switch": {
+          "n": 168,
+          "clear": 145,
+          "falls": 10,
+          "rmse": 0.21038,
+          "horizon_mae_ms": 0.95
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 1092,
+          "clear": 1024,
+          "falls": 29,
+          "rmse": 0.15272,
+          "horizon_mae_ms": 2.284
+        },
+        "stairs_up": {
+          "n": 1092,
+          "clear": 1068,
+          "falls": 1,
+          "rmse": 0.16826,
+          "horizon_mae_ms": 2.301
+        }
+      }
+    },
+    "learned": {
+      "all": {
+        "n": 2184,
+        "clear": 2135,
+        "falls": 18,
+        "rmse": 0.14721,
+        "horizon_mae_ms": 1.305
+      },
+      "profile": {
+        "20ms": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.12397,
+          "horizon_mae_ms": 0.15
+        },
+        "40ms": {
+          "n": 168,
+          "clear": 164,
+          "falls": 0,
+          "rmse": 0.13529,
+          "horizon_mae_ms": 0.2
+        },
+        "60ms": {
+          "n": 168,
+          "clear": 164,
+          "falls": 1,
+          "rmse": 0.17243,
+          "horizon_mae_ms": 0.15
+        },
+        "bursts": {
+          "n": 168,
+          "clear": 164,
+          "falls": 1,
+          "rmse": 0.15414,
+          "horizon_mae_ms": 4.23
+        },
+        "changes": {
+          "n": 168,
+          "clear": 164,
+          "falls": 2,
+          "rmse": 0.14637,
+          "horizon_mae_ms": 1.127
+        },
+        "clean": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.11298,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 168,
+          "clear": 166,
+          "falls": 1,
+          "rmse": 0.13976,
+          "horizon_mae_ms": 3.809
+        },
+        "mixed20": {
+          "n": 168,
+          "clear": 167,
+          "falls": 1,
+          "rmse": 0.13411,
+          "horizon_mae_ms": 0.15
+        },
+        "mixed40": {
+          "n": 168,
+          "clear": 162,
+          "falls": 2,
+          "rmse": 0.15078,
+          "horizon_mae_ms": 0.2
+        },
+        "mixed60": {
+          "n": 168,
+          "clear": 161,
+          "falls": 3,
+          "rmse": 0.18038,
+          "horizon_mae_ms": 0.15
+        },
+        "noise": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.12002,
+          "horizon_mae_ms": 0.0
+        },
+        "rapid": {
+          "n": 168,
+          "clear": 158,
+          "falls": 3,
+          "rmse": 0.1723,
+          "horizon_mae_ms": 6.246
+        },
+        "switch": {
+          "n": 168,
+          "clear": 161,
+          "falls": 4,
+          "rmse": 0.17115,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 1092,
+          "clear": 1057,
+          "falls": 13,
+          "rmse": 0.12869,
+          "horizon_mae_ms": 1.3
+        },
+        "stairs_up": {
+          "n": 1092,
+          "clear": 1078,
+          "falls": 5,
+          "rmse": 0.16572,
+          "horizon_mae_ms": 1.309
+        }
+      }
+    },
+    "strength": {
+      "all": {
+        "n": 2184,
+        "clear": 2137,
+        "falls": 19,
+        "rmse": 0.14852,
+        "horizon_mae_ms": 1.305
+      },
+      "profile": {
+        "20ms": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.12848,
+          "horizon_mae_ms": 0.15
+        },
+        "40ms": {
+          "n": 168,
+          "clear": 163,
+          "falls": 2,
+          "rmse": 0.13894,
+          "horizon_mae_ms": 0.2
+        },
+        "60ms": {
+          "n": 168,
+          "clear": 161,
+          "falls": 2,
+          "rmse": 0.18174,
+          "horizon_mae_ms": 0.15
+        },
+        "bursts": {
+          "n": 168,
+          "clear": 163,
+          "falls": 1,
+          "rmse": 0.16666,
+          "horizon_mae_ms": 4.23
+        },
+        "changes": {
+          "n": 168,
+          "clear": 167,
+          "falls": 1,
+          "rmse": 0.14425,
+          "horizon_mae_ms": 1.127
+        },
+        "clean": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.11393,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 168,
+          "clear": 167,
+          "falls": 0,
+          "rmse": 0.13605,
+          "horizon_mae_ms": 3.809
+        },
+        "mixed20": {
+          "n": 168,
+          "clear": 168,
+          "falls": 0,
+          "rmse": 0.13106,
+          "horizon_mae_ms": 0.15
+        },
+        "mixed40": {
+          "n": 168,
+          "clear": 163,
+          "falls": 0,
+          "rmse": 0.1461,
+          "horizon_mae_ms": 0.2
+        },
+        "mixed60": {
+          "n": 168,
+          "clear": 160,
+          "falls": 5,
+          "rmse": 0.17666,
+          "horizon_mae_ms": 0.15
+        },
+        "noise": {
+          "n": 168,
+          "clear": 167,
+          "falls": 0,
+          "rmse": 0.12258,
+          "horizon_mae_ms": 0.0
+        },
+        "rapid": {
+          "n": 168,
+          "clear": 160,
+          "falls": 3,
+          "rmse": 0.16559,
+          "horizon_mae_ms": 6.246
+        },
+        "switch": {
+          "n": 168,
+          "clear": 162,
+          "falls": 5,
+          "rmse": 0.17876,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 1092,
+          "clear": 1064,
+          "falls": 14,
+          "rmse": 0.12942,
+          "horizon_mae_ms": 1.3
+        },
+        "stairs_up": {
+          "n": 1092,
+          "clear": 1073,
+          "falls": 5,
+          "rmse": 0.16763,
+          "horizon_mae_ms": 1.309
+        }
+      }
+    }
+  },
+  "native_stairs": {
+    "none": {
+      "all": {
+        "n": 768,
+        "clear": 300,
+        "falls": 221,
+        "rmse": 0.39359,
+        "horizon_mae_ms": 33.192
+      },
+      "profile": {
+        "20ms": {
+          "n": 64,
+          "clear": 41,
+          "falls": 6,
+          "rmse": 0.31976,
+          "horizon_mae_ms": 20
+        },
+        "40ms": {
+          "n": 64,
+          "clear": 7,
+          "falls": 29,
+          "rmse": 0.49372,
+          "horizon_mae_ms": 40
+        },
+        "60ms": {
+          "n": 64,
+          "clear": 2,
+          "falls": 40,
+          "rmse": 0.55336,
+          "horizon_mae_ms": 60
+        },
+        "bursts": {
+          "n": 64,
+          "clear": 24,
+          "falls": 12,
+          "rmse": 0.40587,
+          "horizon_mae_ms": 30.531
+        },
+        "changes": {
+          "n": 64,
+          "clear": 26,
+          "falls": 16,
+          "rmse": 0.37668,
+          "horizon_mae_ms": 30.472
+        },
+        "clean": {
+          "n": 64,
+          "clear": 64,
+          "falls": 0,
+          "rmse": 0.10727,
+          "horizon_mae_ms": 0
+        },
+        "jitter": {
+          "n": 64,
+          "clear": 38,
+          "falls": 1,
+          "rmse": 0.34382,
+          "horizon_mae_ms": 26.95
+        },
+        "rapid": {
+          "n": 64,
+          "clear": 35,
+          "falls": 9,
+          "rmse": 0.36221,
+          "horizon_mae_ms": 28.75
+        },
+        "stress20": {
+          "n": 64,
+          "clear": 39,
+          "falls": 4,
+          "rmse": 0.32251,
+          "horizon_mae_ms": 20
+        },
+        "stress40": {
+          "n": 64,
+          "clear": 14,
+          "falls": 22,
+          "rmse": 0.48218,
+          "horizon_mae_ms": 40
+        },
+        "stress60": {
+          "n": 64,
+          "clear": 1,
+          "falls": 46,
+          "rmse": 0.50625,
+          "horizon_mae_ms": 60
+        },
+        "switch": {
+          "n": 64,
+          "clear": 9,
+          "falls": 36,
+          "rmse": 0.44939,
+          "horizon_mae_ms": 41.6
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 384,
+          "clear": 213,
+          "falls": 153,
+          "rmse": 0.32147,
+          "horizon_mae_ms": 33.407
+        },
+        "stairs_up": {
+          "n": 384,
+          "clear": 87,
+          "falls": 68,
+          "rmse": 0.4657,
+          "horizon_mae_ms": 32.977
+        }
+      }
+    },
+    "ewma": {
+      "all": {
+        "n": 768,
+        "clear": 689,
+        "falls": 33,
+        "rmse": 0.18008,
+        "horizon_mae_ms": 2.831
+      },
+      "profile": {
+        "20ms": {
+          "n": 64,
+          "clear": 64,
+          "falls": 0,
+          "rmse": 0.12485,
+          "horizon_mae_ms": 0.1
+        },
+        "40ms": {
+          "n": 64,
+          "clear": 61,
+          "falls": 2,
+          "rmse": 0.15644,
+          "horizon_mae_ms": 0.3
+        },
+        "60ms": {
+          "n": 64,
+          "clear": 54,
+          "falls": 5,
+          "rmse": 0.22097,
+          "horizon_mae_ms": 0.6
+        },
+        "bursts": {
+          "n": 64,
+          "clear": 55,
+          "falls": 2,
+          "rmse": 0.1911,
+          "horizon_mae_ms": 9.438
+        },
+        "changes": {
+          "n": 64,
+          "clear": 59,
+          "falls": 2,
+          "rmse": 0.16885,
+          "horizon_mae_ms": 2.212
+        },
+        "clean": {
+          "n": 64,
+          "clear": 64,
+          "falls": 0,
+          "rmse": 0.10727,
+          "horizon_mae_ms": 0
+        },
+        "jitter": {
+          "n": 64,
+          "clear": 59,
+          "falls": 1,
+          "rmse": 0.17097,
+          "horizon_mae_ms": 7.278
+        },
+        "rapid": {
+          "n": 64,
+          "clear": 53,
+          "falls": 1,
+          "rmse": 0.21852,
+          "horizon_mae_ms": 12.091
+        },
+        "stress20": {
+          "n": 64,
+          "clear": 63,
+          "falls": 0,
+          "rmse": 0.13583,
+          "horizon_mae_ms": 0.1
+        },
+        "stress40": {
+          "n": 64,
+          "clear": 60,
+          "falls": 2,
+          "rmse": 0.18446,
+          "horizon_mae_ms": 0.3
+        },
+        "stress60": {
+          "n": 64,
+          "clear": 46,
+          "falls": 9,
+          "rmse": 0.25394,
+          "horizon_mae_ms": 0.6
+        },
+        "switch": {
+          "n": 64,
+          "clear": 51,
+          "falls": 9,
+          "rmse": 0.22773,
+          "horizon_mae_ms": 0.95
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 384,
+          "clear": 360,
+          "falls": 21,
+          "rmse": 0.14146,
+          "horizon_mae_ms": 2.791
+        },
+        "stairs_up": {
+          "n": 384,
+          "clear": 329,
+          "falls": 12,
+          "rmse": 0.2187,
+          "horizon_mae_ms": 2.87
+        }
+      }
+    },
+    "learned": {
+      "all": {
+        "n": 768,
+        "clear": 720,
+        "falls": 26,
+        "rmse": 0.16301,
+        "horizon_mae_ms": 1.594
+      },
+      "profile": {
+        "20ms": {
+          "n": 64,
+          "clear": 64,
+          "falls": 0,
+          "rmse": 0.1279,
+          "horizon_mae_ms": 0.15
+        },
+        "40ms": {
+          "n": 64,
+          "clear": 63,
+          "falls": 1,
+          "rmse": 0.13808,
+          "horizon_mae_ms": 0.2
+        },
+        "60ms": {
+          "n": 64,
+          "clear": 57,
+          "falls": 5,
+          "rmse": 0.18423,
+          "horizon_mae_ms": 0.15
+        },
+        "bursts": {
+          "n": 64,
+          "clear": 57,
+          "falls": 1,
+          "rmse": 0.19105,
+          "horizon_mae_ms": 5.431
+        },
+        "changes": {
+          "n": 64,
+          "clear": 63,
+          "falls": 1,
+          "rmse": 0.1507,
+          "horizon_mae_ms": 0.966
+        },
+        "clean": {
+          "n": 64,
+          "clear": 64,
+          "falls": 0,
+          "rmse": 0.10727,
+          "horizon_mae_ms": 0
+        },
+        "jitter": {
+          "n": 64,
+          "clear": 61,
+          "falls": 0,
+          "rmse": 0.15648,
+          "horizon_mae_ms": 5.191
+        },
+        "rapid": {
+          "n": 64,
+          "clear": 59,
+          "falls": 1,
+          "rmse": 0.18112,
+          "horizon_mae_ms": 5.987
+        },
+        "stress20": {
+          "n": 64,
+          "clear": 63,
+          "falls": 1,
+          "rmse": 0.13894,
+          "horizon_mae_ms": 0.15
+        },
+        "stress40": {
+          "n": 64,
+          "clear": 61,
+          "falls": 2,
+          "rmse": 0.16881,
+          "horizon_mae_ms": 0.2
+        },
+        "stress60": {
+          "n": 64,
+          "clear": 54,
+          "falls": 6,
+          "rmse": 0.21193,
+          "horizon_mae_ms": 0.15
+        },
+        "switch": {
+          "n": 64,
+          "clear": 54,
+          "falls": 8,
+          "rmse": 0.19964,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 384,
+          "clear": 367,
+          "falls": 16,
+          "rmse": 0.12745,
+          "horizon_mae_ms": 1.591
+        },
+        "stairs_up": {
+          "n": 384,
+          "clear": 353,
+          "falls": 10,
+          "rmse": 0.19857,
+          "horizon_mae_ms": 1.597
+        }
+      }
+    },
+    "strength": {
+      "all": {
+        "n": 768,
+        "clear": 702,
+        "falls": 30,
+        "rmse": 0.1683,
+        "horizon_mae_ms": 1.594
+      },
+      "profile": {
+        "20ms": {
+          "n": 64,
+          "clear": 64,
+          "falls": 0,
+          "rmse": 0.11799,
+          "horizon_mae_ms": 0.15
+        },
+        "40ms": {
+          "n": 64,
+          "clear": 61,
+          "falls": 2,
+          "rmse": 0.15033,
+          "horizon_mae_ms": 0.2
+        },
+        "60ms": {
+          "n": 64,
+          "clear": 57,
+          "falls": 4,
+          "rmse": 0.20186,
+          "horizon_mae_ms": 0.15
+        },
+        "bursts": {
+          "n": 64,
+          "clear": 58,
+          "falls": 3,
+          "rmse": 0.18261,
+          "horizon_mae_ms": 5.431
+        },
+        "changes": {
+          "n": 64,
+          "clear": 58,
+          "falls": 4,
+          "rmse": 0.1679,
+          "horizon_mae_ms": 0.966
+        },
+        "clean": {
+          "n": 64,
+          "clear": 64,
+          "falls": 0,
+          "rmse": 0.10727,
+          "horizon_mae_ms": 0
+        },
+        "jitter": {
+          "n": 64,
+          "clear": 60,
+          "falls": 1,
+          "rmse": 0.173,
+          "horizon_mae_ms": 5.191
+        },
+        "rapid": {
+          "n": 64,
+          "clear": 56,
+          "falls": 2,
+          "rmse": 0.18007,
+          "horizon_mae_ms": 5.987
+        },
+        "stress20": {
+          "n": 64,
+          "clear": 61,
+          "falls": 2,
+          "rmse": 0.14286,
+          "horizon_mae_ms": 0.15
+        },
+        "stress40": {
+          "n": 64,
+          "clear": 57,
+          "falls": 4,
+          "rmse": 0.17264,
+          "horizon_mae_ms": 0.2
+        },
+        "stress60": {
+          "n": 64,
+          "clear": 53,
+          "falls": 4,
+          "rmse": 0.20637,
+          "horizon_mae_ms": 0.15
+        },
+        "switch": {
+          "n": 64,
+          "clear": 53,
+          "falls": 4,
+          "rmse": 0.21665,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "stairs_down": {
+          "n": 384,
+          "clear": 367,
+          "falls": 16,
+          "rmse": 0.12849,
+          "horizon_mae_ms": 1.591
+        },
+        "stairs_up": {
+          "n": 384,
+          "clear": 335,
+          "falls": 14,
+          "rmse": 0.2081,
+          "horizon_mae_ms": 1.597
+        }
+      }
+    }
+  },
+  "warp_mixed": {
+    "none": {
+      "all": {
+        "n": 2016,
+        "clear": 1035,
+        "falls": 352,
+        "rmse": 0.41201,
+        "horizon_mae_ms": 30.932
+      },
+      "profile": {
+        "bursts": {
+          "n": 224,
+          "clear": 122,
+          "falls": 28,
+          "rmse": 0.4069,
+          "horizon_mae_ms": 29.423
+        },
+        "changes": {
+          "n": 224,
+          "clear": 113,
+          "falls": 41,
+          "rmse": 0.43112,
+          "horizon_mae_ms": 30.518
+        },
+        "clean": {
+          "n": 224,
+          "clear": 222,
+          "falls": 2,
+          "rmse": 0.12434,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 224,
+          "clear": 150,
+          "falls": 9,
+          "rmse": 0.37115,
+          "horizon_mae_ms": 25.981
+        },
+        "mixed20": {
+          "n": 224,
+          "clear": 173,
+          "falls": 10,
+          "rmse": 0.30679,
+          "horizon_mae_ms": 20.0
+        },
+        "mixed40": {
+          "n": 224,
+          "clear": 75,
+          "falls": 37,
+          "rmse": 0.53178,
+          "horizon_mae_ms": 40.0
+        },
+        "mixed60": {
+          "n": 224,
+          "clear": 17,
+          "falls": 95,
+          "rmse": 0.58291,
+          "horizon_mae_ms": 60.0
+        },
+        "rapid": {
+          "n": 224,
+          "clear": 133,
+          "falls": 23,
+          "rmse": 0.4022,
+          "horizon_mae_ms": 30.219
+        },
+        "switch": {
+          "n": 224,
+          "clear": 30,
+          "falls": 107,
+          "rmse": 0.55088,
+          "horizon_mae_ms": 42.25
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 63,
+          "clear": 48,
+          "falls": 8,
+          "rmse": 0.32981,
+          "horizon_mae_ms": 30.888
+        },
+        "gap": {
+          "n": 252,
+          "clear": 166,
+          "falls": 42,
+          "rmse": 0.37723,
+          "horizon_mae_ms": 30.83
+        },
+        "stairs_down": {
+          "n": 693,
+          "clear": 433,
+          "falls": 167,
+          "rmse": 0.3442,
+          "horizon_mae_ms": 31.131
+        },
+        "stairs_up": {
+          "n": 693,
+          "clear": 246,
+          "falls": 88,
+          "rmse": 0.47489,
+          "horizon_mae_ms": 30.757
+        },
+        "threshold": {
+          "n": 315,
+          "clear": 142,
+          "falls": 47,
+          "rmse": 0.46711,
+          "horizon_mae_ms": 30.972
+        }
+      }
+    },
+    "ewma": {
+      "all": {
+        "n": 2016,
+        "clear": 1926,
+        "falls": 28,
+        "rmse": 0.1714,
+        "horizon_mae_ms": 3.182
+      },
+      "profile": {
+        "bursts": {
+          "n": 224,
+          "clear": 216,
+          "falls": 2,
+          "rmse": 0.16951,
+          "horizon_mae_ms": 6.708
+        },
+        "changes": {
+          "n": 224,
+          "clear": 220,
+          "falls": 2,
+          "rmse": 0.15794,
+          "horizon_mae_ms": 2.536
+        },
+        "clean": {
+          "n": 224,
+          "clear": 223,
+          "falls": 1,
+          "rmse": 0.12043,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 224,
+          "clear": 218,
+          "falls": 2,
+          "rmse": 0.15603,
+          "horizon_mae_ms": 6.563
+        },
+        "mixed20": {
+          "n": 224,
+          "clear": 223,
+          "falls": 0,
+          "rmse": 0.13974,
+          "horizon_mae_ms": 0.1
+        },
+        "mixed40": {
+          "n": 224,
+          "clear": 211,
+          "falls": 2,
+          "rmse": 0.17364,
+          "horizon_mae_ms": 0.3
+        },
+        "mixed60": {
+          "n": 224,
+          "clear": 200,
+          "falls": 8,
+          "rmse": 0.219,
+          "horizon_mae_ms": 0.6
+        },
+        "rapid": {
+          "n": 224,
+          "clear": 212,
+          "falls": 4,
+          "rmse": 0.19197,
+          "horizon_mae_ms": 10.883
+        },
+        "switch": {
+          "n": 224,
+          "clear": 203,
+          "falls": 7,
+          "rmse": 0.2143,
+          "horizon_mae_ms": 0.95
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 63,
+          "clear": 63,
+          "falls": 0,
+          "rmse": 0.10113,
+          "horizon_mae_ms": 3.317
+        },
+        "gap": {
+          "n": 252,
+          "clear": 238,
+          "falls": 8,
+          "rmse": 0.19105,
+          "horizon_mae_ms": 3.129
+        },
+        "stairs_down": {
+          "n": 693,
+          "clear": 669,
+          "falls": 9,
+          "rmse": 0.14468,
+          "horizon_mae_ms": 3.198
+        },
+        "stairs_up": {
+          "n": 693,
+          "clear": 672,
+          "falls": 6,
+          "rmse": 0.1772,
+          "horizon_mae_ms": 3.201
+        },
+        "threshold": {
+          "n": 315,
+          "clear": 284,
+          "falls": 5,
+          "rmse": 0.21574,
+          "horizon_mae_ms": 3.122
+        }
+      }
+    },
+    "learned": {
+      "all": {
+        "n": 2016,
+        "clear": 1932,
+        "falls": 25,
+        "rmse": 0.16646,
+        "horizon_mae_ms": 1.826
+      },
+      "profile": {
+        "bursts": {
+          "n": 224,
+          "clear": 220,
+          "falls": 1,
+          "rmse": 0.15508,
+          "horizon_mae_ms": 4.209
+        },
+        "changes": {
+          "n": 224,
+          "clear": 220,
+          "falls": 1,
+          "rmse": 0.16056,
+          "horizon_mae_ms": 1.165
+        },
+        "clean": {
+          "n": 224,
+          "clear": 222,
+          "falls": 0,
+          "rmse": 0.12507,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 224,
+          "clear": 215,
+          "falls": 1,
+          "rmse": 0.16389,
+          "horizon_mae_ms": 3.718
+        },
+        "mixed20": {
+          "n": 224,
+          "clear": 222,
+          "falls": 1,
+          "rmse": 0.14322,
+          "horizon_mae_ms": 0.15
+        },
+        "mixed40": {
+          "n": 224,
+          "clear": 213,
+          "falls": 1,
+          "rmse": 0.17051,
+          "horizon_mae_ms": 0.2
+        },
+        "mixed60": {
+          "n": 224,
+          "clear": 195,
+          "falls": 11,
+          "rmse": 0.22603,
+          "horizon_mae_ms": 0.15
+        },
+        "rapid": {
+          "n": 224,
+          "clear": 217,
+          "falls": 2,
+          "rmse": 0.17732,
+          "horizon_mae_ms": 6.29
+        },
+        "switch": {
+          "n": 224,
+          "clear": 208,
+          "falls": 7,
+          "rmse": 0.17648,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 63,
+          "clear": 63,
+          "falls": 0,
+          "rmse": 0.08918,
+          "horizon_mae_ms": 1.933
+        },
+        "gap": {
+          "n": 252,
+          "clear": 238,
+          "falls": 9,
+          "rmse": 0.20756,
+          "horizon_mae_ms": 1.774
+        },
+        "stairs_down": {
+          "n": 693,
+          "clear": 663,
+          "falls": 10,
+          "rmse": 0.13293,
+          "horizon_mae_ms": 1.829
+        },
+        "stairs_up": {
+          "n": 693,
+          "clear": 683,
+          "falls": 2,
+          "rmse": 0.16928,
+          "horizon_mae_ms": 1.855
+        },
+        "threshold": {
+          "n": 315,
+          "clear": 285,
+          "falls": 4,
+          "rmse": 0.2166,
+          "horizon_mae_ms": 1.773
+        }
+      }
+    },
+    "strength": {
+      "all": {
+        "n": 2016,
+        "clear": 1944,
+        "falls": 28,
+        "rmse": 0.16548,
+        "horizon_mae_ms": 1.826
+      },
+      "profile": {
+        "bursts": {
+          "n": 224,
+          "clear": 211,
+          "falls": 5,
+          "rmse": 0.17977,
+          "horizon_mae_ms": 4.209
+        },
+        "changes": {
+          "n": 224,
+          "clear": 218,
+          "falls": 3,
+          "rmse": 0.15341,
+          "horizon_mae_ms": 1.165
+        },
+        "clean": {
+          "n": 224,
+          "clear": 224,
+          "falls": 0,
+          "rmse": 0.11856,
+          "horizon_mae_ms": 0.0
+        },
+        "jitter": {
+          "n": 224,
+          "clear": 218,
+          "falls": 2,
+          "rmse": 0.15274,
+          "horizon_mae_ms": 3.718
+        },
+        "mixed20": {
+          "n": 224,
+          "clear": 224,
+          "falls": 0,
+          "rmse": 0.13972,
+          "horizon_mae_ms": 0.15
+        },
+        "mixed40": {
+          "n": 224,
+          "clear": 219,
+          "falls": 0,
+          "rmse": 0.15916,
+          "horizon_mae_ms": 0.2
+        },
+        "mixed60": {
+          "n": 224,
+          "clear": 211,
+          "falls": 9,
+          "rmse": 0.19667,
+          "horizon_mae_ms": 0.15
+        },
+        "rapid": {
+          "n": 224,
+          "clear": 213,
+          "falls": 3,
+          "rmse": 0.19589,
+          "horizon_mae_ms": 6.29
+        },
+        "switch": {
+          "n": 224,
+          "clear": 206,
+          "falls": 6,
+          "rmse": 0.19335,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 63,
+          "clear": 63,
+          "falls": 0,
+          "rmse": 0.08945,
+          "horizon_mae_ms": 1.933
+        },
+        "gap": {
+          "n": 252,
+          "clear": 245,
+          "falls": 6,
+          "rmse": 0.18543,
+          "horizon_mae_ms": 1.774
+        },
+        "stairs_down": {
+          "n": 693,
+          "clear": 673,
+          "falls": 10,
+          "rmse": 0.13341,
+          "horizon_mae_ms": 1.829
+        },
+        "stairs_up": {
+          "n": 693,
+          "clear": 678,
+          "falls": 2,
+          "rmse": 0.17306,
+          "horizon_mae_ms": 1.855
+        },
+        "threshold": {
+          "n": 315,
+          "clear": 285,
+          "falls": 10,
+          "rmse": 0.21858,
+          "horizon_mae_ms": 1.773
+        }
+      }
+    }
+  },
+  "native_mixed": {
+    "none": {
+      "all": {
+        "n": 630,
+        "clear": 317,
+        "falls": 147,
+        "rmse": 0.36498,
+        "horizon_mae_ms": 31.735
+      },
+      "profile": {
+        "changes": {
+          "n": 90,
+          "clear": 56,
+          "falls": 18,
+          "rmse": 0.35495,
+          "horizon_mae_ms": 30.019
+        },
+        "clean": {
+          "n": 90,
+          "clear": 90,
+          "falls": 0,
+          "rmse": 0.10709,
+          "horizon_mae_ms": 0
+        },
+        "rapid": {
+          "n": 90,
+          "clear": 64,
+          "falls": 10,
+          "rmse": 0.33186,
+          "horizon_mae_ms": 30.525
+        },
+        "stress20": {
+          "n": 90,
+          "clear": 67,
+          "falls": 4,
+          "rmse": 0.27533,
+          "horizon_mae_ms": 20
+        },
+        "stress40": {
+          "n": 90,
+          "clear": 24,
+          "falls": 22,
+          "rmse": 0.47694,
+          "horizon_mae_ms": 40
+        },
+        "stress60": {
+          "n": 90,
+          "clear": 3,
+          "falls": 48,
+          "rmse": 0.54317,
+          "horizon_mae_ms": 60
+        },
+        "switch": {
+          "n": 90,
+          "clear": 13,
+          "falls": 45,
+          "rmse": 0.46556,
+          "horizon_mae_ms": 41.6
+        }
+      },
+      "case": {
+        "depression": {
+          "n": 70,
+          "clear": 44,
+          "falls": 15,
+          "rmse": 0.33455,
+          "horizon_mae_ms": 32.078
+        },
+        "gap": {
+          "n": 70,
+          "clear": 44,
+          "falls": 10,
+          "rmse": 0.367,
+          "horizon_mae_ms": 32.189
+        },
+        "ledge_down": {
+          "n": 70,
+          "clear": 39,
+          "falls": 17,
+          "rmse": 0.34446,
+          "horizon_mae_ms": 31.686
+        },
+        "ledge_up": {
+          "n": 70,
+          "clear": 43,
+          "falls": 13,
+          "rmse": 0.32003,
+          "horizon_mae_ms": 31.866
+        },
+        "stairs_down": {
+          "n": 140,
+          "clear": 73,
+          "falls": 55,
+          "rmse": 0.32196,
+          "horizon_mae_ms": 31.544
+        },
+        "stairs_up": {
+          "n": 140,
+          "clear": 45,
+          "falls": 27,
+          "rmse": 0.44798,
+          "horizon_mae_ms": 31.303
+        },
+        "threshold": {
+          "n": 70,
+          "clear": 29,
+          "falls": 10,
+          "rmse": 0.37894,
+          "horizon_mae_ms": 32.102
+        }
+      }
+    },
+    "ewma": {
+      "all": {
+        "n": 630,
+        "clear": 555,
+        "falls": 36,
+        "rmse": 0.18941,
+        "horizon_mae_ms": 2.269
+      },
+      "profile": {
+        "changes": {
+          "n": 90,
+          "clear": 80,
+          "falls": 5,
+          "rmse": 0.18652,
+          "horizon_mae_ms": 2.242
+        },
+        "clean": {
+          "n": 90,
+          "clear": 90,
+          "falls": 0,
+          "rmse": 0.10709,
+          "horizon_mae_ms": 0
+        },
+        "rapid": {
+          "n": 90,
+          "clear": 81,
+          "falls": 5,
+          "rmse": 0.19904,
+          "horizon_mae_ms": 11.689
+        },
+        "stress20": {
+          "n": 90,
+          "clear": 85,
+          "falls": 2,
+          "rmse": 0.1364,
+          "horizon_mae_ms": 0.1
+        },
+        "stress40": {
+          "n": 90,
+          "clear": 76,
+          "falls": 7,
+          "rmse": 0.20054,
+          "horizon_mae_ms": 0.3
+        },
+        "stress60": {
+          "n": 90,
+          "clear": 69,
+          "falls": 10,
+          "rmse": 0.26587,
+          "horizon_mae_ms": 0.6
+        },
+        "switch": {
+          "n": 90,
+          "clear": 74,
+          "falls": 7,
+          "rmse": 0.23044,
+          "horizon_mae_ms": 0.95
+        }
+      },
+      "case": {
+        "depression": {
+          "n": 70,
+          "clear": 70,
+          "falls": 0,
+          "rmse": 0.14578,
+          "horizon_mae_ms": 2.397
+        },
+        "gap": {
+          "n": 70,
+          "clear": 57,
+          "falls": 3,
+          "rmse": 0.30027,
+          "horizon_mae_ms": 2.286
+        },
+        "ledge_down": {
+          "n": 70,
+          "clear": 69,
+          "falls": 1,
+          "rmse": 0.13815,
+          "horizon_mae_ms": 2.214
+        },
+        "ledge_up": {
+          "n": 70,
+          "clear": 69,
+          "falls": 1,
+          "rmse": 0.1375,
+          "horizon_mae_ms": 2.338
+        },
+        "stairs_down": {
+          "n": 140,
+          "clear": 125,
+          "falls": 14,
+          "rmse": 0.14241,
+          "horizon_mae_ms": 2.276
+        },
+        "stairs_up": {
+          "n": 140,
+          "clear": 113,
+          "falls": 8,
+          "rmse": 0.23385,
+          "horizon_mae_ms": 2.182
+        },
+        "threshold": {
+          "n": 70,
+          "clear": 52,
+          "falls": 9,
+          "rmse": 0.23047,
+          "horizon_mae_ms": 2.268
+        }
+      }
+    },
+    "learned": {
+      "all": {
+        "n": 630,
+        "clear": 586,
+        "falls": 25,
+        "rmse": 0.17459,
+        "horizon_mae_ms": 1.145
+      },
+      "profile": {
+        "changes": {
+          "n": 90,
+          "clear": 80,
+          "falls": 5,
+          "rmse": 0.17509,
+          "horizon_mae_ms": 0.936
+        },
+        "clean": {
+          "n": 90,
+          "clear": 90,
+          "falls": 0,
+          "rmse": 0.10709,
+          "horizon_mae_ms": 0
+        },
+        "rapid": {
+          "n": 90,
+          "clear": 87,
+          "falls": 1,
+          "rmse": 0.17539,
+          "horizon_mae_ms": 6.027
+        },
+        "stress20": {
+          "n": 90,
+          "clear": 88,
+          "falls": 1,
+          "rmse": 0.14783,
+          "horizon_mae_ms": 0.15
+        },
+        "stress40": {
+          "n": 90,
+          "clear": 84,
+          "falls": 3,
+          "rmse": 0.18143,
+          "horizon_mae_ms": 0.2
+        },
+        "stress60": {
+          "n": 90,
+          "clear": 75,
+          "falls": 11,
+          "rmse": 0.22481,
+          "horizon_mae_ms": 0.15
+        },
+        "switch": {
+          "n": 90,
+          "clear": 82,
+          "falls": 4,
+          "rmse": 0.21054,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "depression": {
+          "n": 70,
+          "clear": 69,
+          "falls": 1,
+          "rmse": 0.13857,
+          "horizon_mae_ms": 1.189
+        },
+        "gap": {
+          "n": 70,
+          "clear": 67,
+          "falls": 2,
+          "rmse": 0.26348,
+          "horizon_mae_ms": 1.161
+        },
+        "ledge_down": {
+          "n": 70,
+          "clear": 69,
+          "falls": 1,
+          "rmse": 0.13469,
+          "horizon_mae_ms": 1.126
+        },
+        "ledge_up": {
+          "n": 70,
+          "clear": 68,
+          "falls": 2,
+          "rmse": 0.136,
+          "horizon_mae_ms": 1.166
+        },
+        "stairs_down": {
+          "n": 140,
+          "clear": 131,
+          "falls": 9,
+          "rmse": 0.12613,
+          "horizon_mae_ms": 1.157
+        },
+        "stairs_up": {
+          "n": 140,
+          "clear": 123,
+          "falls": 4,
+          "rmse": 0.21748,
+          "horizon_mae_ms": 1.102
+        },
+        "threshold": {
+          "n": 70,
+          "clear": 59,
+          "falls": 6,
+          "rmse": 0.21138,
+          "horizon_mae_ms": 1.142
+        }
+      }
+    },
+    "strength": {
+      "all": {
+        "n": 630,
+        "clear": 583,
+        "falls": 24,
+        "rmse": 0.17528,
+        "horizon_mae_ms": 1.145
+      },
+      "profile": {
+        "changes": {
+          "n": 90,
+          "clear": 83,
+          "falls": 3,
+          "rmse": 0.18015,
+          "horizon_mae_ms": 0.936
+        },
+        "clean": {
+          "n": 90,
+          "clear": 90,
+          "falls": 0,
+          "rmse": 0.10709,
+          "horizon_mae_ms": 0
+        },
+        "rapid": {
+          "n": 90,
+          "clear": 82,
+          "falls": 2,
+          "rmse": 0.19498,
+          "horizon_mae_ms": 6.027
+        },
+        "stress20": {
+          "n": 90,
+          "clear": 88,
+          "falls": 0,
+          "rmse": 0.14106,
+          "horizon_mae_ms": 0.15
+        },
+        "stress40": {
+          "n": 90,
+          "clear": 85,
+          "falls": 3,
+          "rmse": 0.16432,
+          "horizon_mae_ms": 0.2
+        },
+        "stress60": {
+          "n": 90,
+          "clear": 73,
+          "falls": 11,
+          "rmse": 0.22726,
+          "horizon_mae_ms": 0.15
+        },
+        "switch": {
+          "n": 90,
+          "clear": 82,
+          "falls": 5,
+          "rmse": 0.21209,
+          "horizon_mae_ms": 0.55
+        }
+      },
+      "case": {
+        "depression": {
+          "n": 70,
+          "clear": 69,
+          "falls": 1,
+          "rmse": 0.13114,
+          "horizon_mae_ms": 1.189
+        },
+        "gap": {
+          "n": 70,
+          "clear": 63,
+          "falls": 4,
+          "rmse": 0.27807,
+          "horizon_mae_ms": 1.161
+        },
+        "ledge_down": {
+          "n": 70,
+          "clear": 70,
+          "falls": 0,
+          "rmse": 0.13237,
+          "horizon_mae_ms": 1.126
+        },
+        "ledge_up": {
+          "n": 70,
+          "clear": 69,
+          "falls": 1,
+          "rmse": 0.13223,
+          "horizon_mae_ms": 1.166
+        },
+        "stairs_down": {
+          "n": 140,
+          "clear": 133,
+          "falls": 6,
+          "rmse": 0.136,
+          "horizon_mae_ms": 1.157
+        },
+        "stairs_up": {
+          "n": 140,
+          "clear": 121,
+          "falls": 5,
+          "rmse": 0.21712,
+          "horizon_mae_ms": 1.102
+        },
+        "threshold": {
+          "n": 70,
+          "clear": 58,
+          "falls": 7,
+          "rmse": 0.19746,
+          "horizon_mae_ms": 1.142
+        }
+      }
+    }
+  },
+  "warp_attack": {
+    "none": {
+      "all": {
+        "n": 1536,
+        "clear": 149,
+        "falls": 648,
+        "rmse": 0.58166,
+        "horizon_mae_ms": 60.0
+      },
+      "profile": {
+        "push-122-L": {
+          "n": 192,
+          "clear": 20,
+          "falls": 73,
+          "rmse": 0.57703,
+          "horizon_mae_ms": 60.0
+        },
+        "push-122-R": {
+          "n": 192,
+          "clear": 20,
+          "falls": 89,
+          "rmse": 0.58411,
+          "horizon_mae_ms": 60.0
+        },
+        "push-152-L": {
+          "n": 192,
+          "clear": 17,
+          "falls": 86,
+          "rmse": 0.58498,
+          "horizon_mae_ms": 60.0
+        },
+        "push-152-R": {
+          "n": 192,
+          "clear": 15,
+          "falls": 77,
+          "rmse": 0.59149,
+          "horizon_mae_ms": 60.0
+        },
+        "push-182-L": {
+          "n": 192,
+          "clear": 25,
+          "falls": 75,
+          "rmse": 0.57821,
+          "horizon_mae_ms": 60.0
+        },
+        "push-182-R": {
+          "n": 192,
+          "clear": 19,
+          "falls": 85,
+          "rmse": 0.58257,
+          "horizon_mae_ms": 60.0
+        },
+        "push-92-L": {
+          "n": 192,
+          "clear": 18,
+          "falls": 83,
+          "rmse": 0.57781,
+          "horizon_mae_ms": 60.0
+        },
+        "push-92-R": {
+          "n": 192,
+          "clear": 15,
+          "falls": 80,
+          "rmse": 0.57711,
+          "horizon_mae_ms": 60.0
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 48,
+          "clear": 12,
+          "falls": 26,
+          "rmse": 0.5996,
+          "horizon_mae_ms": 60.0
+        },
+        "gap": {
+          "n": 192,
+          "clear": 20,
+          "falls": 120,
+          "rmse": 0.59758,
+          "horizon_mae_ms": 60.0
+        },
+        "stairs_down": {
+          "n": 528,
+          "clear": 113,
+          "falls": 349,
+          "rmse": 0.54614,
+          "horizon_mae_ms": 60.0
+        },
+        "stairs_up": {
+          "n": 528,
+          "clear": 0,
+          "falls": 103,
+          "rmse": 0.60281,
+          "horizon_mae_ms": 60.0
+        },
+        "threshold": {
+          "n": 240,
+          "clear": 4,
+          "falls": 50,
+          "rmse": 0.59696,
+          "horizon_mae_ms": 60.0
+        }
+      }
+    },
+    "ewma": {
+      "all": {
+        "n": 1536,
+        "clear": 1384,
+        "falls": 57,
+        "rmse": 0.21045,
+        "horizon_mae_ms": 0.6
+      },
+      "profile": {
+        "push-122-L": {
+          "n": 192,
+          "clear": 178,
+          "falls": 4,
+          "rmse": 0.20705,
+          "horizon_mae_ms": 0.6
+        },
+        "push-122-R": {
+          "n": 192,
+          "clear": 165,
+          "falls": 8,
+          "rmse": 0.22711,
+          "horizon_mae_ms": 0.6
+        },
+        "push-152-L": {
+          "n": 192,
+          "clear": 172,
+          "falls": 10,
+          "rmse": 0.20983,
+          "horizon_mae_ms": 0.6
+        },
+        "push-152-R": {
+          "n": 192,
+          "clear": 171,
+          "falls": 9,
+          "rmse": 0.2189,
+          "horizon_mae_ms": 0.6
+        },
+        "push-182-L": {
+          "n": 192,
+          "clear": 174,
+          "falls": 7,
+          "rmse": 0.2082,
+          "horizon_mae_ms": 0.6
+        },
+        "push-182-R": {
+          "n": 192,
+          "clear": 173,
+          "falls": 7,
+          "rmse": 0.20242,
+          "horizon_mae_ms": 0.6
+        },
+        "push-92-L": {
+          "n": 192,
+          "clear": 175,
+          "falls": 7,
+          "rmse": 0.20113,
+          "horizon_mae_ms": 0.6
+        },
+        "push-92-R": {
+          "n": 192,
+          "clear": 176,
+          "falls": 5,
+          "rmse": 0.20897,
+          "horizon_mae_ms": 0.6
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 48,
+          "clear": 48,
+          "falls": 0,
+          "rmse": 0.11028,
+          "horizon_mae_ms": 0.6
+        },
+        "gap": {
+          "n": 192,
+          "clear": 182,
+          "falls": 7,
+          "rmse": 0.2108,
+          "horizon_mae_ms": 0.6
+        },
+        "stairs_down": {
+          "n": 528,
+          "clear": 480,
+          "falls": 23,
+          "rmse": 0.1988,
+          "horizon_mae_ms": 0.6
+        },
+        "stairs_up": {
+          "n": 528,
+          "clear": 504,
+          "falls": 6,
+          "rmse": 0.1777,
+          "horizon_mae_ms": 0.6
+        },
+        "threshold": {
+          "n": 240,
+          "clear": 170,
+          "falls": 21,
+          "rmse": 0.32791,
+          "horizon_mae_ms": 0.6
+        }
+      }
+    },
+    "learned": {
+      "all": {
+        "n": 1536,
+        "clear": 1418,
+        "falls": 46,
+        "rmse": 0.1867,
+        "horizon_mae_ms": 0.15
+      },
+      "profile": {
+        "push-122-L": {
+          "n": 192,
+          "clear": 174,
+          "falls": 6,
+          "rmse": 0.20247,
+          "horizon_mae_ms": 0.15
+        },
+        "push-122-R": {
+          "n": 192,
+          "clear": 181,
+          "falls": 3,
+          "rmse": 0.18515,
+          "horizon_mae_ms": 0.15
+        },
+        "push-152-L": {
+          "n": 192,
+          "clear": 180,
+          "falls": 7,
+          "rmse": 0.17272,
+          "horizon_mae_ms": 0.15
+        },
+        "push-152-R": {
+          "n": 192,
+          "clear": 181,
+          "falls": 5,
+          "rmse": 0.18217,
+          "horizon_mae_ms": 0.15
+        },
+        "push-182-L": {
+          "n": 192,
+          "clear": 183,
+          "falls": 4,
+          "rmse": 0.17085,
+          "horizon_mae_ms": 0.15
+        },
+        "push-182-R": {
+          "n": 192,
+          "clear": 169,
+          "falls": 8,
+          "rmse": 0.20106,
+          "horizon_mae_ms": 0.15
+        },
+        "push-92-L": {
+          "n": 192,
+          "clear": 175,
+          "falls": 8,
+          "rmse": 0.18627,
+          "horizon_mae_ms": 0.15
+        },
+        "push-92-R": {
+          "n": 192,
+          "clear": 175,
+          "falls": 5,
+          "rmse": 0.19288,
+          "horizon_mae_ms": 0.15
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 48,
+          "clear": 48,
+          "falls": 0,
+          "rmse": 0.09478,
+          "horizon_mae_ms": 0.15
+        },
+        "gap": {
+          "n": 192,
+          "clear": 177,
+          "falls": 9,
+          "rmse": 0.19797,
+          "horizon_mae_ms": 0.15
+        },
+        "stairs_down": {
+          "n": 528,
+          "clear": 482,
+          "falls": 17,
+          "rmse": 0.17351,
+          "horizon_mae_ms": 0.15
+        },
+        "stairs_up": {
+          "n": 528,
+          "clear": 519,
+          "falls": 3,
+          "rmse": 0.16876,
+          "horizon_mae_ms": 0.15
+        },
+        "threshold": {
+          "n": 240,
+          "clear": 192,
+          "falls": 17,
+          "rmse": 0.26452,
+          "horizon_mae_ms": 0.15
+        }
+      }
+    },
+    "strength": {
+      "all": {
+        "n": 1536,
+        "clear": 1452,
+        "falls": 35,
+        "rmse": 0.1836,
+        "horizon_mae_ms": 0.15
+      },
+      "profile": {
+        "push-122-L": {
+          "n": 192,
+          "clear": 184,
+          "falls": 3,
+          "rmse": 0.18287,
+          "horizon_mae_ms": 0.15
+        },
+        "push-122-R": {
+          "n": 192,
+          "clear": 181,
+          "falls": 7,
+          "rmse": 0.18117,
+          "horizon_mae_ms": 0.15
+        },
+        "push-152-L": {
+          "n": 192,
+          "clear": 181,
+          "falls": 4,
+          "rmse": 0.18507,
+          "horizon_mae_ms": 0.15
+        },
+        "push-152-R": {
+          "n": 192,
+          "clear": 181,
+          "falls": 5,
+          "rmse": 0.18739,
+          "horizon_mae_ms": 0.15
+        },
+        "push-182-L": {
+          "n": 192,
+          "clear": 186,
+          "falls": 2,
+          "rmse": 0.16566,
+          "horizon_mae_ms": 0.15
+        },
+        "push-182-R": {
+          "n": 192,
+          "clear": 173,
+          "falls": 7,
+          "rmse": 0.19852,
+          "horizon_mae_ms": 0.15
+        },
+        "push-92-L": {
+          "n": 192,
+          "clear": 186,
+          "falls": 3,
+          "rmse": 0.17849,
+          "horizon_mae_ms": 0.15
+        },
+        "push-92-R": {
+          "n": 192,
+          "clear": 180,
+          "falls": 4,
+          "rmse": 0.1896,
+          "horizon_mae_ms": 0.15
+        }
+      },
+      "case": {
+        "flat": {
+          "n": 48,
+          "clear": 48,
+          "falls": 0,
+          "rmse": 0.10233,
+          "horizon_mae_ms": 0.15
+        },
+        "gap": {
+          "n": 192,
+          "clear": 186,
+          "falls": 4,
+          "rmse": 0.18089,
+          "horizon_mae_ms": 0.15
+        },
+        "stairs_down": {
+          "n": 528,
+          "clear": 503,
+          "falls": 12,
+          "rmse": 0.17198,
+          "horizon_mae_ms": 0.15
+        },
+        "stairs_up": {
+          "n": 528,
+          "clear": 518,
+          "falls": 4,
+          "rmse": 0.176,
+          "horizon_mae_ms": 0.15
+        },
+        "threshold": {
+          "n": 240,
+          "clear": 197,
+          "falls": 15,
+          "rmse": 0.24428,
+          "horizon_mae_ms": 0.15
+        }
+      }
+    }
+  }
+}

@@ -74,7 +74,7 @@ def make_env(lanes, n, seed):
     return ManagerBasedRlEnv(cfg=cfg, device='cuda:0')
 
 @torch.no_grad()
-def simulate(env, actor, lanes, candidates, repeats, seed, steps=400, preview=None):
+def simulate(env, actor, lanes, candidates, repeats, seed, steps=400, preview=None, channel=None):
     dev, n, m = env.device, env.num_envs, len(lanes)*repeats
     pop = len(candidates)
     assert n == pop*m and abs(env.step_dt-.02) < 1e-7
@@ -95,6 +95,8 @@ def simulate(env, actor, lanes, candidates, repeats, seed, steps=400, preview=No
     d = robot.data
     if preview is not None:
         preview.reset(robot, origins, lane, lanes, candidates.repeat_interleave(m, dim=0))
+    if channel is not None:
+        channel.reset(robot, actor, preview, m, seed, steps)
     f = torch.zeros(n, 11, 45, device=dev)
     mask = torch.zeros(n, 11, device=dev)
     a = torch.zeros(n, 12, device=dev)
@@ -108,13 +110,18 @@ def simulate(env, actor, lanes, candidates, repeats, seed, steps=400, preview=No
         cmd[:, 0] = speed.clamp(max=.012*k)
         frame = torch.cat((d.root_link_ang_vel_b, d.projected_gravity_b,
                            d.joint_pos-d.default_joint_pos, d.joint_vel, a, cmd), -1)
+        measured = d.joint_pos
+        if channel is not None:
+            frame, measured = channel.sense(frame, k)
         f = torch.cat((f[:, 1:], frame[:, None]), 1)
         mask[:, max(0, 10-k)] = 1
         if preview is not None:
             preview.steer(f, cmd)
         targets = actor.targets(f, mask)
         if preview is not None:
-            targets = preview.act(actor, targets, d.joint_pos, cmd[:, 0])
+            targets = preview.act(actor, targets, measured, cmd[:, 0])
+        if channel is not None:
+            targets = channel.dispatch(f, targets, alive, k)
         a = ((targets-actor.q0)/actor.scale).index_select(1, actor.inv)
         env.step(a)
         pos = d.root_link_pos_w
@@ -154,6 +161,8 @@ def simulate(env, actor, lanes, candidates, repeats, seed, steps=400, preview=No
     if preview is not None:
         stats.update(edge=edge/count, course=course/count)
         preview.score(stats, count)
+    if channel is not None:
+        stats.update(channel.metrics())
     return {k: v.float().reshape(pop, repeats, len(lanes)) for k, v in stats.items()}
 
 

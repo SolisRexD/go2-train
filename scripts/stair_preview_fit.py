@@ -16,7 +16,6 @@ class Preview:
         self.stabilize = stabilize
 
     def reset(self, robot, origins, lane, lanes, weights):
-        assert all(w >= 20 for _, w in lanes)
         self.weights = weights
         if self.gains is not None:
             self.gain = self.gains.repeat_interleave(len(lane)//len(self.gains))
@@ -31,6 +30,16 @@ class Preview:
         self.edges = origins[:, 0:1] + 1.1 + hw[:, 1:] * ticks
         self.rises = hw[:, :1].expand(-1, 4)
         self.tops = self.rises * (1 + ticks)
+        if any(w < 20 for _, w in lanes):
+            # Match both faces of each narrow feature in Flight.function.
+            narrow = hw[:, 1:] < .20
+            start = origins[:, 0:1] + 1.1
+            w = hw[:, 1:]
+            pair = torch.cat([w*0, w, .70+w, .70+2*w], 1)
+            levels = (ticks % 2 == 0).float()
+            self.edges = torch.where(narrow, start+pair, self.edges)
+            self.rises = torch.where(narrow, hw[:, :1]*(2*levels-1), self.rises)
+            self.tops = torch.where(narrow, hw[:, :1]*levels, self.tops)
         self.feet = st.limb_positions_w(robot)['feet']
         self.seen = torch.zeros(len(lane), 4, 4, device=dev, dtype=torch.bool)
         self.margin = torch.zeros_like(self.seen, dtype=torch.float32) - .12
