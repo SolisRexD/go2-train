@@ -13,3 +13,5 @@
 *.png binary
 *.jpg binary
 *.mp4 binary
+go2-lab/weights/*.ts binary
+*.gz binary

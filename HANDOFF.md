@@ -1,6 +1,13 @@
 # 跨设备交接 / 项目记忆
 
-更新时间：2026-12-11。已完成一轮受控消融、三阶段大规模仿真训练和独立 CPU MuJoCo 评测。下一端先读本文件、`docs/experiments/terrain-study-20261211.md` 和 `.agent-workbench/STATE.md`。
+## 2026-12-13：以此为当前状态
+
+[训练与复现报告](docs/experiments/stairs-20261213/README.md) · [仿真视频](docs/experiments/stairs-20261213/go2-stairs.mp4)。Windows 执行 `.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --view`，已包含推理模型。旧的停止指令与待做列表属于历史记录。
+
+- 本次只在服务器单张空闲卡串行训练，两阶段 4,096 万个控制步，全部已结束。服务器工作目录 `/root/supermimic/stairs-20261213/`。原 SuperMimic H6 对照保留，当前默认楼梯策略是冻结社区 MoE-CTS + 物理闭环搜索的 24 系数修正，选第一阶段参数和第二阶段的调节规则。
+- 纯本体感知，Warp 757/768（17 cm 上楼 91/96），CPU 192/192；均为四级。原图 Warp 165/168、普通 CPU 53/56，未通过完整门槛。后续优先解决上楼偏航出界、碰脚与窄缝卡脚，避免混合续训损害平地和高阶表现。未连接实机，不进入迁移阶段。
+
+## 以下为历史实验
 
 ## 2026-12-11 训练结果
 

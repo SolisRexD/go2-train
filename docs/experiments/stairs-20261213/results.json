@@ -1,0 +1,1542 @@
+{
+  "date": "2026-12-13",
+  "deployment_allowed": false,
+  "hardware_tested": false,
+  "actor_sha256": "13de0eacecd3387d0fe82dfb16c5f3e3412f1ec53bdb1760b54364dd97de39cd",
+  "transitions": [
+    15360000,
+    25600000
+  ],
+  "selected": "combo",
+  "warp_stairs": {
+    "stairs-test": {
+      "seed": 92435,
+      "base": {
+        "8": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.11713,
+          "nonfoot": 0.031094,
+          "slow": 0.000781,
+          "peak_deg": 12.779888,
+          "score": 1.739628
+        },
+        "12": {
+          "trials": 48,
+          "clear": 45,
+          "falls": 0,
+          "outside": 3,
+          "rmse": 0.221682,
+          "nonfoot": 0.028737,
+          "slow": 0.009949,
+          "peak_deg": 18.035853,
+          "score": 0.994664
+        },
+        "15": {
+          "trials": 48,
+          "clear": 40,
+          "falls": 0,
+          "outside": 6,
+          "rmse": 0.276868,
+          "nonfoot": 0.051419,
+          "slow": 0.056973,
+          "peak_deg": 24.46917,
+          "score": -0.046803
+        },
+        "17": {
+          "trials": 48,
+          "clear": 33,
+          "falls": 1,
+          "outside": 7,
+          "rmse": 0.350884,
+          "nonfoot": 0.063982,
+          "slow": 0.107616,
+          "peak_deg": 27.51553,
+          "score": -1.136464
+        },
+        "-8": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.078335,
+          "nonfoot": 0.000885,
+          "slow": 0.0,
+          "peak_deg": 7.94276,
+          "score": 2.067944
+        },
+        "-12": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.080447,
+          "nonfoot": 0.006667,
+          "slow": 0.0,
+          "peak_deg": 12.239899,
+          "score": 1.977743
+        },
+        "-15": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.088372,
+          "nonfoot": 0.011875,
+          "slow": 0.0,
+          "peak_deg": 15.424468,
+          "score": 1.891375
+        },
+        "-17": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.097442,
+          "nonfoot": 0.012552,
+          "slow": 0.0,
+          "peak_deg": 17.730602,
+          "score": 1.839205
+        }
+      },
+      "trained": {
+        "8": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.113922,
+          "nonfoot": 0.013594,
+          "slow": 0.0,
+          "peak_deg": 13.378139,
+          "score": 1.848175
+        },
+        "12": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.162431,
+          "nonfoot": 0.01651,
+          "slow": 0.002917,
+          "peak_deg": 18.562347,
+          "score": 1.652667
+        },
+        "15": {
+          "trials": 48,
+          "clear": 47,
+          "falls": 0,
+          "outside": 1,
+          "rmse": 0.184108,
+          "nonfoot": 0.015176,
+          "slow": 0.011563,
+          "peak_deg": 22.703872,
+          "score": 1.389833
+        },
+        "17": {
+          "trials": 48,
+          "clear": 47,
+          "falls": 0,
+          "outside": 1,
+          "rmse": 0.20938,
+          "nonfoot": 0.018758,
+          "slow": 0.019896,
+          "peak_deg": 24.675317,
+          "score": 1.266926
+        },
+        "-8": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.075722,
+          "nonfoot": 0.000573,
+          "slow": 0.0,
+          "peak_deg": 10.150554,
+          "score": 2.03965
+        },
+        "-12": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.081443,
+          "nonfoot": 0.005729,
+          "slow": 0.0,
+          "peak_deg": 15.646081,
+          "score": 1.933151
+        },
+        "-15": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.086553,
+          "nonfoot": 0.008854,
+          "slow": 0.0,
+          "peak_deg": 19.187581,
+          "score": 1.855676
+        },
+        "-17": {
+          "trials": 48,
+          "clear": 48,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.09511,
+          "nonfoot": 0.012344,
+          "slow": 0.0,
+          "peak_deg": 21.759628,
+          "score": 1.784624
+        }
+      },
+      "base_mean": {
+        "clear": 0.932292,
+        "falls": 0.002604,
+        "outside": 0.041667,
+        "rmse": 0.163895,
+        "nonfoot": 0.025901,
+        "slow": 0.021915,
+        "peak_deg": 17.017271,
+        "score": 1.165912
+      },
+      "trained_mean": {
+        "clear": 0.994792,
+        "falls": 0.0,
+        "outside": 0.005208,
+        "rmse": 0.126084,
+        "nonfoot": 0.011442,
+        "slow": 0.004297,
+        "peak_deg": 18.25794,
+        "score": 1.721338
+      }
+    },
+    "mixed-test": {
+      "seed": 110345,
+      "base": {
+        "8": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.125809,
+          "nonfoot": 0.028646,
+          "slow": 0.0025,
+          "peak_deg": 13.659082,
+          "score": 1.296006
+        },
+        "12": {
+          "trials": 72,
+          "clear": 71,
+          "falls": 0,
+          "outside": 1,
+          "rmse": 0.207088,
+          "nonfoot": 0.030966,
+          "slow": 0.014748,
+          "peak_deg": 18.622562,
+          "score": 0.724173
+        },
+        "15": {
+          "trials": 72,
+          "clear": 61,
+          "falls": 0,
+          "outside": 10,
+          "rmse": 0.264633,
+          "nonfoot": 0.036399,
+          "slow": 0.036192,
+          "peak_deg": 24.100242,
+          "score": -0.56787
+        },
+        "17": {
+          "trials": 72,
+          "clear": 43,
+          "falls": 0,
+          "outside": 21,
+          "rmse": 0.386198,
+          "nonfoot": 0.066623,
+          "slow": 0.113343,
+          "peak_deg": 28.494503,
+          "score": -3.119951
+        },
+        "-8": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.079403,
+          "nonfoot": 0.000903,
+          "slow": 0.0,
+          "peak_deg": 8.100132,
+          "score": 1.948604
+        },
+        "-12": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.083769,
+          "nonfoot": 0.007118,
+          "slow": 0.0,
+          "peak_deg": 12.127961,
+          "score": 1.829163
+        },
+        "-15": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.089888,
+          "nonfoot": 0.011146,
+          "slow": 0.0,
+          "peak_deg": 15.285316,
+          "score": 1.743544
+        },
+        "-17": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.09644,
+          "nonfoot": 0.011458,
+          "slow": 0.0,
+          "peak_deg": 17.675571,
+          "score": 1.689357
+        }
+      },
+      "trained": {
+        "8": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.128859,
+          "nonfoot": 0.016806,
+          "slow": 0.0,
+          "peak_deg": 13.144287,
+          "score": 1.380853
+        },
+        "12": {
+          "trials": 72,
+          "clear": 71,
+          "falls": 0,
+          "outside": 1,
+          "rmse": 0.161675,
+          "nonfoot": 0.012094,
+          "slow": 0.002621,
+          "peak_deg": 20.285383,
+          "score": 1.108363
+        },
+        "15": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.203006,
+          "nonfoot": 0.010208,
+          "slow": 0.008715,
+          "peak_deg": 24.094705,
+          "score": 0.979497
+        },
+        "17": {
+          "trials": 72,
+          "clear": 64,
+          "falls": 0,
+          "outside": 3,
+          "rmse": 0.250242,
+          "nonfoot": 0.010527,
+          "slow": 0.023979,
+          "peak_deg": 26.243664,
+          "score": 0.252253
+        },
+        "-8": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.109204,
+          "nonfoot": 0.00184,
+          "slow": 0.0,
+          "peak_deg": 10.946695,
+          "score": 1.791252
+        },
+        "-12": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.109008,
+          "nonfoot": 0.011771,
+          "slow": 0.0,
+          "peak_deg": 14.950881,
+          "score": 1.675725
+        },
+        "-15": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.108951,
+          "nonfoot": 0.015799,
+          "slow": 0.0,
+          "peak_deg": 17.622227,
+          "score": 1.622076
+        },
+        "-17": {
+          "trials": 72,
+          "clear": 72,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.112678,
+          "nonfoot": 0.014826,
+          "slow": 0.0,
+          "peak_deg": 19.580994,
+          "score": 1.588891
+        }
+      },
+      "base_mean": {
+        "clear": 0.928819,
+        "falls": 0.0,
+        "outside": 0.055556,
+        "rmse": 0.166653,
+        "nonfoot": 0.024157,
+        "slow": 0.020848,
+        "peak_deg": 17.258171,
+        "score": 0.692878
+      },
+      "trained_mean": {
+        "clear": 0.984375,
+        "falls": 0.0,
+        "outside": 0.006944,
+        "rmse": 0.147953,
+        "nonfoot": 0.011734,
+        "slow": 0.004414,
+        "peak_deg": 18.358606,
+        "score": 1.299864
+      }
+    },
+    "combo-test": {
+      "seed": 390771,
+      "base": {
+        "8": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.132302,
+          "nonfoot": 0.030313,
+          "slow": 0.002266,
+          "peak_deg": 13.51249,
+          "score": 1.254073
+        },
+        "12": {
+          "trials": 96,
+          "clear": 92,
+          "falls": 0,
+          "outside": 4,
+          "rmse": 0.208005,
+          "nonfoot": 0.028186,
+          "slow": 0.008425,
+          "peak_deg": 17.963766,
+          "score": 0.566906
+        },
+        "15": {
+          "trials": 96,
+          "clear": 79,
+          "falls": 0,
+          "outside": 15,
+          "rmse": 0.277442,
+          "nonfoot": 0.039454,
+          "slow": 0.042714,
+          "peak_deg": 24.738418,
+          "score": -0.853076
+        },
+        "17": {
+          "trials": 96,
+          "clear": 60,
+          "falls": 0,
+          "outside": 17,
+          "rmse": 0.374424,
+          "nonfoot": 0.086874,
+          "slow": 0.139497,
+          "peak_deg": 28.205076,
+          "score": -2.653479
+        },
+        "-8": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.078361,
+          "nonfoot": 0.001172,
+          "slow": 0.0,
+          "peak_deg": 7.903835,
+          "score": 1.950102
+        },
+        "-12": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.082846,
+          "nonfoot": 0.006823,
+          "slow": 0.0,
+          "peak_deg": 12.075304,
+          "score": 1.837946
+        },
+        "-15": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.089118,
+          "nonfoot": 0.010104,
+          "slow": 0.0,
+          "peak_deg": 15.376163,
+          "score": 1.752251
+        },
+        "-17": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.096587,
+          "nonfoot": 0.012604,
+          "slow": 0.0,
+          "peak_deg": 17.582396,
+          "score": 1.677285
+        }
+      },
+      "trained": {
+        "8": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.115046,
+          "nonfoot": 0.01638,
+          "slow": 0.000443,
+          "peak_deg": 13.458162,
+          "score": 1.424751
+        },
+        "12": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.149244,
+          "nonfoot": 0.014792,
+          "slow": 0.00224,
+          "peak_deg": 18.802866,
+          "score": 1.234804
+        },
+        "15": {
+          "trials": 96,
+          "clear": 90,
+          "falls": 0,
+          "outside": 6,
+          "rmse": 0.191102,
+          "nonfoot": 0.01592,
+          "slow": 0.009101,
+          "peak_deg": 22.648551,
+          "score": 0.532096
+        },
+        "17": {
+          "trials": 96,
+          "clear": 91,
+          "falls": 0,
+          "outside": 5,
+          "rmse": 0.217789,
+          "nonfoot": 0.020338,
+          "slow": 0.018014,
+          "peak_deg": 24.921692,
+          "score": 0.407756
+        },
+        "-8": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.07849,
+          "nonfoot": 0.000495,
+          "slow": 0.0,
+          "peak_deg": 9.725984,
+          "score": 1.881694
+        },
+        "-12": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.083444,
+          "nonfoot": 0.009193,
+          "slow": 0.0,
+          "peak_deg": 14.313847,
+          "score": 1.745775
+        },
+        "-15": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.090572,
+          "nonfoot": 0.013568,
+          "slow": 0.0,
+          "peak_deg": 17.121699,
+          "score": 1.666132
+        },
+        "-17": {
+          "trials": 96,
+          "clear": 96,
+          "falls": 0,
+          "outside": 0,
+          "rmse": 0.097917,
+          "nonfoot": 0.014062,
+          "slow": 0.0,
+          "peak_deg": 19.180346,
+          "score": 1.608341
+        }
+      },
+      "base_mean": {
+        "clear": 0.925781,
+        "falls": 0.0,
+        "outside": 0.046875,
+        "rmse": 0.167386,
+        "nonfoot": 0.026941,
+        "slow": 0.024113,
+        "peak_deg": 17.169682,
+        "score": 0.691501
+      },
+      "trained_mean": {
+        "clear": 0.985677,
+        "falls": 0.0,
+        "outside": 0.014323,
+        "rmse": 0.12795,
+        "nonfoot": 0.013093,
+        "slow": 0.003725,
+        "peak_deg": 17.521645,
+        "score": 1.312669
+      }
+    }
+  },
+  "native_stairs": {
+    "base": {
+      "up": {
+        "trials": 96,
+        "cleared": 89,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.199918,
+        "max_tilt": 21.304145,
+        "angular_accel_xy": 25.429055,
+        "nonfoot_fraction": 0.030859,
+        "foot_edge_fraction": 0.041302
+      },
+      "down": {
+        "trials": 96,
+        "cleared": 96,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.09039,
+        "max_tilt": 14.585864,
+        "angular_accel_xy": 20.58445,
+        "nonfoot_fraction": 0.010156,
+        "foot_edge_fraction": 0.004609
+      },
+      "by_height_cm": {
+        "8": {
+          "up": 24,
+          "down": 24
+        },
+        "12": {
+          "up": 24,
+          "down": 24
+        },
+        "15": {
+          "up": 23,
+          "down": 24
+        },
+        "17": {
+          "up": 18,
+          "down": 24
+        }
+      }
+    },
+    "stairs": {
+      "up": {
+        "trials": 96,
+        "cleared": 96,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.173068,
+        "max_tilt": 21.334716,
+        "angular_accel_xy": 24.457947,
+        "nonfoot_fraction": 0.015911,
+        "foot_edge_fraction": 0.042995
+      },
+      "down": {
+        "trials": 96,
+        "cleared": 96,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.079286,
+        "max_tilt": 18.203694,
+        "angular_accel_xy": 21.45737,
+        "nonfoot_fraction": 0.008307,
+        "foot_edge_fraction": 0.004714
+      },
+      "by_height_cm": {
+        "8": {
+          "up": 24,
+          "down": 24
+        },
+        "12": {
+          "up": 24,
+          "down": 24
+        },
+        "15": {
+          "up": 24,
+          "down": 24
+        },
+        "17": {
+          "up": 24,
+          "down": 24
+        }
+      }
+    },
+    "mixed": {
+      "up": {
+        "trials": 96,
+        "cleared": 89,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.20167,
+        "max_tilt": 22.717842,
+        "angular_accel_xy": 31.272238,
+        "nonfoot_fraction": 0.015208,
+        "foot_edge_fraction": 0.045573
+      },
+      "down": {
+        "trials": 96,
+        "cleared": 96,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.124921,
+        "max_tilt": 16.974069,
+        "angular_accel_xy": 26.839801,
+        "nonfoot_fraction": 0.014193,
+        "foot_edge_fraction": 0.00487
+      },
+      "by_height_cm": {
+        "8": {
+          "up": 24,
+          "down": 24
+        },
+        "12": {
+          "up": 24,
+          "down": 24
+        },
+        "15": {
+          "up": 24,
+          "down": 24
+        },
+        "17": {
+          "up": 17,
+          "down": 24
+        }
+      }
+    },
+    "combo": {
+      "up": {
+        "trials": 96,
+        "cleared": 96,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.172239,
+        "max_tilt": 21.308649,
+        "angular_accel_xy": 24.45532,
+        "nonfoot_fraction": 0.015807,
+        "foot_edge_fraction": 0.042552
+      },
+      "down": {
+        "trials": 96,
+        "cleared": 96,
+        "obstacles": 96,
+        "falls": 0,
+        "tracking_rmse": 0.079545,
+        "max_tilt": 16.406612,
+        "angular_accel_xy": 21.564423,
+        "nonfoot_fraction": 0.01099,
+        "foot_edge_fraction": 0.005365
+      },
+      "by_height_cm": {
+        "8": {
+          "up": 24,
+          "down": 24
+        },
+        "12": {
+          "up": 24,
+          "down": 24
+        },
+        "15": {
+          "up": 24,
+          "down": 24
+        },
+        "17": {
+          "up": 24,
+          "down": 24
+        }
+      }
+    }
+  },
+  "native_ordinary": {
+    "base": {
+      "overall": {
+        "trials": 96,
+        "cleared": 54,
+        "obstacles": 56,
+        "falls": 0,
+        "tracking_rmse": 0.09818,
+        "max_tilt": 9.869008,
+        "angular_accel_xy": 16.469645,
+        "nonfoot_fraction": 0.015361,
+        "foot_edge_fraction": 0.019917
+      },
+      "by_case": {
+        "depression": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.082985,
+          "max_tilt": 8.800068,
+          "angular_accel_xy": 19.541996,
+          "nonfoot_fraction": 0.001667,
+          "foot_edge_fraction": 0.011
+        },
+        "gap": {
+          "trials": 8,
+          "cleared": 6,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.233714,
+          "max_tilt": 26.906187,
+          "angular_accel_xy": 20.706738,
+          "nonfoot_fraction": 0.141333,
+          "foot_edge_fraction": 0.142667
+        },
+        "ledge_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.084865,
+          "max_tilt": 8.580962,
+          "angular_accel_xy": 19.097908,
+          "nonfoot_fraction": 0.01,
+          "foot_edge_fraction": 0.01
+        },
+        "ledge_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.0911,
+          "max_tilt": 10.265857,
+          "angular_accel_xy": 19.342789,
+          "nonfoot_fraction": 0.005333,
+          "foot_edge_fraction": 0.012333
+        },
+        "reverse": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.066117,
+          "max_tilt": 7.679312,
+          "angular_accel_xy": 15.218896,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "run": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.077592,
+          "max_tilt": 7.510922,
+          "angular_accel_xy": 12.234783,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "side": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.094183,
+          "max_tilt": 6.585744,
+          "angular_accel_xy": 8.791186,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "stairs_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.092448,
+          "max_tilt": 8.349189,
+          "angular_accel_xy": 19.253078,
+          "nonfoot_fraction": 0.001,
+          "foot_edge_fraction": 0.003
+        },
+        "stairs_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.102373,
+          "max_tilt": 10.493409,
+          "angular_accel_xy": 22.284707,
+          "nonfoot_fraction": 0.018,
+          "foot_edge_fraction": 0.034
+        },
+        "stop_restart": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.081057,
+          "max_tilt": 8.273859,
+          "angular_accel_xy": 13.687462,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.001667
+        },
+        "threshold": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.098789,
+          "max_tilt": 8.803566,
+          "angular_accel_xy": 21.253146,
+          "nonfoot_fraction": 0.007,
+          "foot_edge_fraction": 0.024333
+        },
+        "turn": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.072939,
+          "max_tilt": 6.179022,
+          "angular_accel_xy": 6.223054,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        }
+      }
+    },
+    "stairs": {
+      "overall": {
+        "trials": 96,
+        "cleared": 53,
+        "obstacles": 56,
+        "falls": 0,
+        "tracking_rmse": 0.098197,
+        "max_tilt": 10.34967,
+        "angular_accel_xy": 18.553156,
+        "nonfoot_fraction": 0.014889,
+        "foot_edge_fraction": 0.018
+      },
+      "by_case": {
+        "depression": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.080725,
+          "max_tilt": 8.408555,
+          "angular_accel_xy": 21.099383,
+          "nonfoot_fraction": 0.006,
+          "foot_edge_fraction": 0.016333
+        },
+        "gap": {
+          "trials": 8,
+          "cleared": 5,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.264064,
+          "max_tilt": 29.377161,
+          "angular_accel_xy": 24.535696,
+          "nonfoot_fraction": 0.148333,
+          "foot_edge_fraction": 0.109
+        },
+        "ledge_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.082795,
+          "max_tilt": 10.515042,
+          "angular_accel_xy": 20.309711,
+          "nonfoot_fraction": 0.003667,
+          "foot_edge_fraction": 0.009667
+        },
+        "ledge_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.084182,
+          "max_tilt": 10.982447,
+          "angular_accel_xy": 20.701759,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.007667
+        },
+        "reverse": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.066862,
+          "max_tilt": 7.635052,
+          "angular_accel_xy": 15.344217,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "run": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.095106,
+          "max_tilt": 6.406082,
+          "angular_accel_xy": 25.780646,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "side": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.094278,
+          "max_tilt": 6.894666,
+          "angular_accel_xy": 8.937535,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "stairs_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.078431,
+          "max_tilt": 9.995443,
+          "angular_accel_xy": 19.721297,
+          "nonfoot_fraction": 0.002333,
+          "foot_edge_fraction": 0.006667
+        },
+        "stairs_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.096302,
+          "max_tilt": 12.427921,
+          "angular_accel_xy": 22.373069,
+          "nonfoot_fraction": 0.011333,
+          "foot_edge_fraction": 0.040667
+        },
+        "stop_restart": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.076161,
+          "max_tilt": 7.621364,
+          "angular_accel_xy": 15.722412,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.001
+        },
+        "threshold": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.086878,
+          "max_tilt": 7.777402,
+          "angular_accel_xy": 21.838528,
+          "nonfoot_fraction": 0.007,
+          "foot_edge_fraction": 0.025
+        },
+        "turn": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.072579,
+          "max_tilt": 6.154907,
+          "angular_accel_xy": 6.27362,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        }
+      }
+    },
+    "mixed": {
+      "overall": {
+        "trials": 96,
+        "cleared": 55,
+        "obstacles": 56,
+        "falls": 0,
+        "tracking_rmse": 0.117008,
+        "max_tilt": 11.017004,
+        "angular_accel_xy": 22.210029,
+        "nonfoot_fraction": 0.009472,
+        "foot_edge_fraction": 0.014556
+      },
+      "by_case": {
+        "depression": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.129379,
+          "max_tilt": 11.736715,
+          "angular_accel_xy": 29.088193,
+          "nonfoot_fraction": 0.001,
+          "foot_edge_fraction": 0.004667
+        },
+        "gap": {
+          "trials": 8,
+          "cleared": 7,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.214382,
+          "max_tilt": 27.745459,
+          "angular_accel_xy": 30.602247,
+          "nonfoot_fraction": 0.091333,
+          "foot_edge_fraction": 0.093
+        },
+        "ledge_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.121095,
+          "max_tilt": 11.34929,
+          "angular_accel_xy": 28.790839,
+          "nonfoot_fraction": 0.002,
+          "foot_edge_fraction": 0.007667
+        },
+        "ledge_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.120666,
+          "max_tilt": 10.180398,
+          "angular_accel_xy": 25.415071,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.002667
+        },
+        "reverse": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.066862,
+          "max_tilt": 7.635052,
+          "angular_accel_xy": 15.344217,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "run": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.092218,
+          "max_tilt": 6.930669,
+          "angular_accel_xy": 13.038093,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "side": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.094278,
+          "max_tilt": 6.894666,
+          "angular_accel_xy": 8.937535,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "stairs_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.122138,
+          "max_tilt": 11.373019,
+          "angular_accel_xy": 28.994324,
+          "nonfoot_fraction": 0.006333,
+          "foot_edge_fraction": 0.010667
+        },
+        "stairs_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.130901,
+          "max_tilt": 13.588553,
+          "angular_accel_xy": 25.537243,
+          "nonfoot_fraction": 0.01,
+          "foot_edge_fraction": 0.041333
+        },
+        "stop_restart": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.112853,
+          "max_tilt": 8.661878,
+          "angular_accel_xy": 18.794546,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.007
+        },
+        "threshold": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.126751,
+          "max_tilt": 9.953438,
+          "angular_accel_xy": 35.704419,
+          "nonfoot_fraction": 0.003,
+          "foot_edge_fraction": 0.007667
+        },
+        "turn": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.072579,
+          "max_tilt": 6.154907,
+          "angular_accel_xy": 6.27362,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        }
+      }
+    },
+    "combo": {
+      "overall": {
+        "trials": 96,
+        "cleared": 53,
+        "obstacles": 56,
+        "falls": 0,
+        "tracking_rmse": 0.097374,
+        "max_tilt": 10.305883,
+        "angular_accel_xy": 17.475704,
+        "nonfoot_fraction": 0.017361,
+        "foot_edge_fraction": 0.019556
+      },
+      "by_case": {
+        "depression": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.082426,
+          "max_tilt": 8.334751,
+          "angular_accel_xy": 20.853986,
+          "nonfoot_fraction": 0.007,
+          "foot_edge_fraction": 0.017
+        },
+        "gap": {
+          "trials": 8,
+          "cleared": 5,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.282537,
+          "max_tilt": 29.006732,
+          "angular_accel_xy": 24.958937,
+          "nonfoot_fraction": 0.176,
+          "foot_edge_fraction": 0.125
+        },
+        "ledge_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.081275,
+          "max_tilt": 10.126234,
+          "angular_accel_xy": 20.494423,
+          "nonfoot_fraction": 0.004667,
+          "foot_edge_fraction": 0.008667
+        },
+        "ledge_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.082221,
+          "max_tilt": 10.982447,
+          "angular_accel_xy": 20.574878,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.007667
+        },
+        "reverse": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.066862,
+          "max_tilt": 7.635052,
+          "angular_accel_xy": 15.344217,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "run": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.06999,
+          "max_tilt": 7.099875,
+          "angular_accel_xy": 12.076141,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.005
+        },
+        "side": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.094278,
+          "max_tilt": 6.894666,
+          "angular_accel_xy": 8.937535,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        },
+        "stairs_down": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.076352,
+          "max_tilt": 9.666913,
+          "angular_accel_xy": 19.982811,
+          "nonfoot_fraction": 0.002667,
+          "foot_edge_fraction": 0.004
+        },
+        "stairs_up": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.096854,
+          "max_tilt": 12.370256,
+          "angular_accel_xy": 22.623839,
+          "nonfoot_fraction": 0.011,
+          "foot_edge_fraction": 0.041667
+        },
+        "stop_restart": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.076161,
+          "max_tilt": 7.621364,
+          "angular_accel_xy": 15.722412,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.001
+        },
+        "threshold": {
+          "trials": 8,
+          "cleared": 8,
+          "obstacles": 8,
+          "falls": 0,
+          "tracking_rmse": 0.086956,
+          "max_tilt": 7.777402,
+          "angular_accel_xy": 21.865647,
+          "nonfoot_fraction": 0.007,
+          "foot_edge_fraction": 0.024667
+        },
+        "turn": {
+          "trials": 8,
+          "cleared": 0,
+          "obstacles": 0,
+          "falls": 0,
+          "tracking_rmse": 0.072579,
+          "max_tilt": 6.154907,
+          "angular_accel_xy": 6.27362,
+          "nonfoot_fraction": 0.0,
+          "foot_edge_fraction": 0.0
+        }
+      }
+    }
+  },
+  "atlas": {
+    "warp-base": {
+      "protocol": "warp-atlas-v2",
+      "domain": "training_closed_loop_ideal",
+      "seed": 61011,
+      "terrain_identity": "0f1cabaf0fbaedf32ef5356578dce85fd26108ae0cdaa0ce9b9c0387ae2be55c",
+      "trials": 192,
+      "seconds": 11.0,
+      "falls": 0,
+      "truncated_or_outside": 0,
+      "obstacle_trials": 168,
+      "cleared": 164,
+      "tracking_rmse": 0.07165364921092987,
+      "yaw_rmse": 0.15808898210525513,
+      "stop_speed_mean": 0.030703043565154076,
+      "restart_min_speed": 0.5862852931022644,
+      "gate": {
+        "status": "blocked",
+        "checks": {
+          "zero_falls": true,
+          "stayed_in_lane": true,
+          "all_obstacle_kinds_clear": false,
+          "tracking_rmse_le_0_15": true,
+          "stop_speed_le_0_10": true,
+          "restart": true
+        }
+      },
+      "hardware_tested": false,
+      "deployment_allowed": false,
+      "checkpoint": "large2.pt",
+      "base": true
+    },
+    "clean-large2": {
+      "protocol": "warp-atlas-v2",
+      "domain": "training_closed_loop_ideal",
+      "seed": 61011,
+      "terrain_identity": "0f1cabaf0fbaedf32ef5356578dce85fd26108ae0cdaa0ce9b9c0387ae2be55c",
+      "trials": 192,
+      "seconds": 11.0,
+      "falls": 0,
+      "truncated_or_outside": 12,
+      "obstacle_trials": 168,
+      "cleared": 154,
+      "tracking_rmse": 0.12106353789567947,
+      "yaw_rmse": 0.17236627638339996,
+      "stop_speed_mean": 0.0215816181153059,
+      "restart_min_speed": 0.5986202359199524,
+      "gate": {
+        "status": "blocked",
+        "checks": {
+          "zero_falls": true,
+          "stayed_in_lane": false,
+          "all_obstacle_kinds_clear": false,
+          "tracking_rmse_le_0_15": true,
+          "stop_speed_le_0_10": true,
+          "restart": true
+        }
+      },
+      "hardware_tested": false,
+      "deployment_allowed": false,
+      "checkpoint": "large2.pt",
+      "base": false
+    },
+    "clean-stairs": {
+      "protocol": "warp-atlas-v2",
+      "domain": "training_closed_loop_ideal",
+      "seed": 61011,
+      "terrain_identity": "0f1cabaf0fbaedf32ef5356578dce85fd26108ae0cdaa0ce9b9c0387ae2be55c",
+      "trials": 192,
+      "seconds": 11.0,
+      "falls": 1,
+      "truncated_or_outside": 1,
+      "obstacle_trials": 168,
+      "cleared": 165,
+      "tracking_rmse": 0.07562460005283356,
+      "yaw_rmse": 0.17548725008964539,
+      "stop_speed_mean": 0.03641366586089134,
+      "restart_min_speed": 0.603370189666748,
+      "gate": {
+        "status": "blocked",
+        "checks": {
+          "zero_falls": false,
+          "stayed_in_lane": false,
+          "all_obstacle_kinds_clear": false,
+          "tracking_rmse_le_0_15": true,
+          "stop_speed_le_0_10": true,
+          "restart": true
+        }
+      },
+      "hardware_tested": false,
+      "deployment_allowed": false,
+      "checkpoint": "large2.pt",
+      "base": false,
+      "stairs": "outputs/fit.json"
+    },
+    "clean-mixed": {
+      "protocol": "warp-atlas-v2",
+      "domain": "training_closed_loop_ideal",
+      "seed": 61011,
+      "terrain_identity": "0f1cabaf0fbaedf32ef5356578dce85fd26108ae0cdaa0ce9b9c0387ae2be55c",
+      "trials": 192,
+      "seconds": 11.0,
+      "falls": 1,
+      "truncated_or_outside": 0,
+      "obstacle_trials": 168,
+      "cleared": 161,
+      "tracking_rmse": 0.10764165967702866,
+      "yaw_rmse": 0.17539796233177185,
+      "stop_speed_mean": 0.05027744174003601,
+      "restart_min_speed": 0.5545215606689453,
+      "gate": {
+        "status": "blocked",
+        "checks": {
+          "zero_falls": false,
+          "stayed_in_lane": true,
+          "all_obstacle_kinds_clear": false,
+          "tracking_rmse_le_0_15": true,
+          "stop_speed_le_0_10": true,
+          "restart": true
+        }
+      },
+      "hardware_tested": false,
+      "deployment_allowed": false,
+      "checkpoint": "large2.pt",
+      "base": false,
+      "stairs": "outputs/mixed.json"
+    },
+    "clean-combo": {
+      "protocol": "warp-atlas-v2",
+      "domain": "training_closed_loop_ideal",
+      "seed": 61011,
+      "terrain_identity": "0f1cabaf0fbaedf32ef5356578dce85fd26108ae0cdaa0ce9b9c0387ae2be55c",
+      "trials": 192,
+      "seconds": 11.0,
+      "falls": 0,
+      "truncated_or_outside": 2,
+      "obstacle_trials": 168,
+      "cleared": 165,
+      "tracking_rmse": 0.07063394784927368,
+      "yaw_rmse": 0.17499332129955292,
+      "stop_speed_mean": 0.04110217094421387,
+      "restart_min_speed": 0.6153580546379089,
+      "gate": {
+        "status": "blocked",
+        "checks": {
+          "zero_falls": true,
+          "stayed_in_lane": false,
+          "all_obstacle_kinds_clear": false,
+          "tracking_rmse_le_0_15": true,
+          "stop_speed_le_0_10": true,
+          "restart": true
+        }
+      },
+      "hardware_tested": false,
+      "deployment_allowed": false,
+      "checkpoint": "large2.pt",
+      "base": false,
+      "stairs": "outputs/combo.json"
+    }
+  }
+}

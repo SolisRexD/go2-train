@@ -1,0 +1,34 @@
+{
+  "sha256": "13de0eacecd3387d0fe82dfb16c5f3e3412f1ec53bdb1760b54364dd97de39cd",
+  "source_checkpoint": "docs/experiments/stairs-20261213/combo.json",
+  "prior_sha256": "bde5210a8114aa08bb0c611e49def1482faa1b2441673e5681374c30b935e32e",
+  "iteration": 32,
+  "control_dt": 0.02,
+  "history": 11,
+  "valid_mask": "0/1 oldest first",
+  "joint_order": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "layout": [
+    "gyro_body_rad_s:3",
+    "projected_gravity_body_unit:3",
+    "q_rad:12",
+    "dq_rad_s:12",
+    "previous_issued_q_target_rad:12",
+    "vx_m_s,vy_m_s,wz_rad_s:3"
+  ],
+  "output": "absolute joint target rad in SDK order",
+  "target_parity_max_rad": 2.384185791015625e-07,
+  "hardware_ready": false
+}

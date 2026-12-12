@@ -161,15 +161,24 @@ class TrainCfg:
 
 def nominalize_env_cfg(env_cfg) -> None:
   """Remove deliberate training corruption for the ideal closed-loop gate."""
+  import copy
+  # The Go2 articulation itself defaults to 0..2 substeps, even if the
+  # experiment-specific lag override is zero. Do not mutate shared configs.
+  robot = env_cfg.scene.entities["robot"]
+  robot.articulation = copy.deepcopy(robot.articulation)
+  for actuator in robot.articulation.actuators:
+    actuator.delay_min_lag = actuator.delay_max_lag = 0
   group = env_cfg.observations.get("actor")
   if group is not None:
     group.enable_corruption = False
     for term in group.terms.values():
       term.noise = None
   for name in tuple(env_cfg.events):
-    lowered = name.lower()
-    if any(token in lowered for token in ("friction", "com", "mass", "gain", "push")):
+    if name not in ("reset_base", "reset_robot_joints", "quiet_solver_warnings"):
       env_cfg.events.pop(name)
+  joints = env_cfg.events.get("reset_robot_joints")
+  if joints is not None:
+    joints.params.update(position_range=(0., 0.), velocity_range=(0., 0.))
   reset = env_cfg.events.get("reset_base")
   if reset is not None:
     pose = reset.params.get("pose_range", {})

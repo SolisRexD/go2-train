@@ -17,7 +17,7 @@ def put(e,k,v):e.set(k," ".join(f"{x:.8g}" for x in v))
 
 
 class Trial:
-    def __init__(self,kind,seed,stress,lag_override="as_drawn"):
+    def __init__(self,kind,seed,stress,lag_override="as_drawn", *, staircase=None):
         rng=np.random.default_rng(seed);self.kind=kind;self.stress=stress
         root=ET.parse(ROOT/"go2-lab/go2_supermimic/robot/go2.xml").getroot()
         root.remove(root.find("asset"));root.remove(root.find("sensor")) if root.find("sensor") is not None else None
@@ -27,6 +27,7 @@ class Trial:
         ET.SubElement(root,"option",timestep=".005",integrator="implicitfast",iterations="40")
         wb=root.find("worldbody");body=wb.find("body"); inert=body.find("inertial")
         mass_scale=rng.uniform(.91,1.12) if stress else rng.uniform(.98,1.02)
+        if staircase is not None:mass_scale=1.
         inert.set("mass",str(float(inert.get("mass"))*mass_scale))
         put(inert,"diaginertia",np.fromstring(inert.get("diaginertia"),sep=" ")*mass_scale)
         com=rng.uniform(-.018,.018,3) if stress else np.zeros(3)
@@ -35,6 +36,12 @@ class Trial:
         self.height=float(rng.uniform(.06,.17) if stress else rng.uniform(.03,.09))
         self.width=float(rng.uniform(.055,.17) if stress else rng.uniform(.03,.1))
         tread=float(rng.uniform(.25,.38));first=1.1
+        self.speed=.62
+        if staircase is not None:
+            if kind not in ("stairs_up", "stairs_down") or stress:
+                raise ValueError("fixed stair trials require clean stairs")
+            self.height,tread,first,self.speed=staircase
+            fr=0.85
         h=self.height; w=self.width
         if kind=="threshold": seq=[(w,h),(.7,0),(w,h)]
         elif kind=="gap": seq=[(w,-.20),(.7,0),(w,-.20)]
@@ -49,6 +56,7 @@ class Trial:
         seg=[(-8.,first,0.)];left=first
         for length,z in seq:seg.append((left,left+length,z));left+=length
         seg.append((left,18.,seq[-1][1] if kind.startswith("stairs") else 0.))
+        self.segments=seg
         for i,(x0,x1,z) in enumerate(seg):
             g=ET.SubElement(wb,"geom",name=f"ground{i}",type="box",condim="3",priority="1")
             put(g,"friction",[fr,.005,.0005]);put(g,"pos",[(x0+x1)/2,0,(z-2)/2]);put(g,"size",[(x1-x0)/2,3,(z+2)/2])
@@ -79,14 +87,16 @@ class Trial:
         self.old_sensor=None;self.age=0;self.errors=[];self.yaw_errors=[];self.rollrates=[];self.gyro_last=None
         self.maxside=0.;self.clear_ticks=0;self.cleared=False;self.fell=False;self.end_x=0.;self.heading=0.
         self.max_tilt=0.;self.outside=False;self.foot_edge_ticks=0;self.idle_speed=[]
-        self.info=dict(height_m=h,width_m=w,tread_m=tread,friction=fr,
+        self.info=dict(height_m=h,width_m=w,tread_m=tread,friction=fr,first_m=first,
             mass_scale=mass_scale,com_shift_m=com.tolist(),gain_scale=gain,actuation_delay_ticks=self.delay,
             sensor_delay_ticks=int(self.sensor_delay),
             start_yaw=self.yaw0,encoder_bias_max_rad=float(abs(self.bias).max()),seed=seed)
 
+        if self.is_obs:self.info["forward_command"]=self.speed
+
     def observation(self,t):
         desired={"run":[1.2,0,0],"reverse":[-.35,0,0],"turn":[0,0,.65],"side":[0,.28,0],
-                 "stop_restart":[0 if 2.5<t<4.5 else .64,0,0]}.get(self.kind,[.62,0,0])
+                 "stop_restart":[0 if 2.5<t<4.5 else .64,0,0]}.get(self.kind,[self.speed,0,0])
         self.cmd+=np.clip(desired-self.cmd, -np.array([.6,.5,1.5])*.02,np.array([.6,.5,1.5])*.02)
         d=self.d;rot=d.xmat[1].reshape(3,3)
         sensed=np.r_[d.qvel[3:6],-rot[2],d.qpos[self.qadr]+self.bias,d.qvel[self.vadr]]

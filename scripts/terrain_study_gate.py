@@ -95,7 +95,7 @@ def gate_ideal(summary: dict) -> dict:
                                 and summary["stop_speed_mean"] <= 0.10),
     }
     return {
-        "name": "ideal_closed_loop",
+        "name": "native_ordinary",
         "status": "pass" if all(checks.values()) else "blocked",
         "checks": checks,
         "reason": "All ideal checks pass" if all(checks.values()) else
@@ -120,11 +120,14 @@ def gate_stress(summary: dict) -> dict:
 def build_report(ordinary: list[Path], stress: list[Path]) -> dict:
     ideal = summarize(ordinary)
     disturbed = summarize(stress)
+    if ideal["actor"] != disturbed["actor"]:
+        raise ValueError("ordinary and stress trials must use the same actor")
     gates = [gate_ideal(ideal), gate_stress(disturbed)]
     return {
         "protocol": "sim2real-readiness-gates-v1",
         "hardware_tested": False,
-        "deployment_allowed": all(gate["status"] == "pass" for gate in gates),
+        "deployment_allowed": False,  # no training-domain or hardware evidence here
+        "native_checks_passed": all(gate["status"] == "pass" for gate in gates),
         "domains": {"ordinary": ideal, "stress": disturbed},
         "gates": gates,
         "next_step": (
@@ -145,7 +148,7 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    if not report["deployment_allowed"]:
+    if not report["native_checks_passed"]:
         raise SystemExit(2)
 
 

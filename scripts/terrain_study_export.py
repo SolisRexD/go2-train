@@ -27,18 +27,51 @@ class SDKActor(nn.Module):
         return self.actor.targets(f,valid).index_select(1,self.sdk_from_teacher)
 
 
+def stair_actor(prior, record):
+    import mujoco
+    import re
+    from download_velocity_driver import SHA256
+    from go2_supermimic.robot.go2 import GO2_XML, GO2_ACTION_SCALE, INIT_STATE, GO2_ARTICULATION
+    from go2_supermimic.supermimic.stair import StairPolicy
+    if record['prior_sha256'] != SHA256 or hashlib.sha256(prior.read_bytes()).hexdigest() != SHA256:
+        raise ValueError('wrong prior')
+    m = mujoco.MjModel.from_xml_path(str(GO2_XML))
+    names = [m.joint(i).name for i in range(1, m.njnt)]
+    def values(patterns):
+        return torch.tensor([[next(v for pat,v in patterns.items() if re.fullmatch(pat, name)) for name in names]])
+    limits = torch.tensor(m.jnt_range[1:], dtype=torch.float32)
+    center = limits.mean(-1, keepdim=True)
+    span = (limits[:, 1:] - limits[:, :1]) * .5 * GO2_ARTICULATION.soft_joint_pos_limit_factor
+    c = SimpleNamespace(default_q=values(INIT_STATE.joint_pos), action_scale=values(GO2_ACTION_SCALE),
+                        soft_limits=torch.cat([center-span,center+span], -1)[None])
+    actor = StairPolicy(prior, names, c, mixed=record.get('mixed', False)).eval()
+    w = torch.tensor(record['weights'])
+    if w.shape != (actor.size,) or not w.isfinite().all():
+        raise ValueError('invalid stair weights')
+    actor.weights.copy_(w)
+    return actor, names, c
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("checkpoint",type=Path);p.add_argument("--out",type=Path,required=True)
     p.add_argument("--prior",type=Path,required=True)
     a=p.parse_args();torch.set_num_threads(1)
-    ck=torch.load(a.checkpoint,map_location="cpu",weights_only=False)
-    if ck["architecture"]!="velocity-blind-moe-residual-v1": raise ValueError(ck["architecture"])
-    sd=ck["actor"];inv=sd["inv"]; names=[JOINTS[i] for i in inv.tolist()]
-    c=SimpleNamespace(default_q=sd["q0"][inv][None],action_scale=sd["scale"][inv][None],
-                      soft_limits=torch.stack([sd["lo"],sd["hi"]],-1)[inv][None])
-    actor=BlindResidual(a.prior,names,c,ck["cfg"]["residual_limit_rad"]).eval()
-    actor.load_state_dict(sd);wrap=SDKActor(actor,names).eval()
+    contract = a.out.with_suffix('.contract.json' if a.checkpoint.suffix == '.json' else '.json')
+    if {a.out.resolve(), contract.resolve()} & {a.checkpoint.resolve(), a.prior.resolve()}:
+        p.error('export paths must not overwrite policy inputs')
+    if a.checkpoint.suffix == '.json':
+        ck=json.loads(a.checkpoint.read_text())
+        actor,names,c=stair_actor(a.prior,ck)
+    else:
+        ck=torch.load(a.checkpoint,map_location="cpu",weights_only=False)
+        if ck["architecture"]!="velocity-blind-moe-residual-v1": raise ValueError(ck["architecture"])
+        sd=ck["actor"];inv=sd["inv"]; names=[JOINTS[i] for i in inv.tolist()]
+        c=SimpleNamespace(default_q=sd["q0"][inv][None],action_scale=sd["scale"][inv][None],
+                          soft_limits=torch.stack([sd["lo"],sd["hi"]],-1)[inv][None])
+        actor=BlindResidual(a.prior,names,c,ck["cfg"]["residual_limit_rad"]).eval()
+        actor.load_state_dict(sd)
+    wrap=SDKActor(actor,names).eval()
     a.out.parent.mkdir(parents=True,exist_ok=True)
     torch.manual_seed(615)
     x=torch.randn(4,11,45);valid=torch.ones(4,11);valid[1,:10]=0;valid[2,:4]=0
@@ -55,11 +88,11 @@ def main():
         err=float((value-ref).abs().max())
     if not err<2e-5: raise ValueError(f"SDK/simulator target mismatch: {err}")
     record=dict(sha256=hashlib.sha256(a.out.read_bytes()).hexdigest(),source_checkpoint=str(a.checkpoint),
-                prior_sha256=hashlib.sha256(a.prior.read_bytes()).hexdigest(),iteration=ck["iteration"],
+                prior_sha256=hashlib.sha256(a.prior.read_bytes()).hexdigest(),iteration=ck.get("iteration", len(ck.get("records", []))),
                 control_dt=.02,history=11,valid_mask="0/1 oldest first",joint_order=SDK,
                 layout=["gyro_body_rad_s:3","projected_gravity_body_unit:3","q_rad:12","dq_rad_s:12",
-                        "previous_applied_q_target_rad:12","vx_m_s,vy_m_s,wz_rad_s:3"],
+                        "previous_issued_q_target_rad:12","vx_m_s,vy_m_s,wz_rad_s:3"],
                 output="absolute joint target rad in SDK order",target_parity_max_rad=err,hardware_ready=False)
-    a.out.with_suffix(".json").write_text(json.dumps(record,indent=2)); print(json.dumps(record),flush=True)
+    contract.write_text(json.dumps(record,indent=2)); print(json.dumps(record),flush=True)
 
 if __name__=="__main__":main()

@@ -1,12 +1,14 @@
 # SuperMimic for Go2 EDU
 
-将 SuperMimic 方法用于 Unitree Go2 EDU 的研究工程。目标是在不加装组件、允许使用原装雷达/相机的条件下，低速稳定通过门槛、上下台阶与楼梯，并减少足端、腿部和机身磕碰。
+**2026-12-13：Go2 纯本体感知上下楼梯模拟已跑通。** [看 17 cm 四级上下楼视频](docs/experiments/stairs-20261213/go2-stairs.mp4) · [训练、消融和失败记录](docs/experiments/stairs-20261213/README.md) · [交接](HANDOFF.md)。选中策略在 Warp 专项同条件对比中从 711/768 提高到 757/768，零跌倒、11 次出界。综合地形和窄缝还未全通过，限仿真。
 
-**Windows 做小规模训练和实时观察，Linux 服务器做大规模训练；两端复用同一训练代码。** 本仓库包含运行所需的 Go2 网格和三套社区基线 actor 权重，克隆后按对应平台安装依赖即可，不需要复制虚拟环境。
+已安装 Windows 环境后，在仓库根目录运行以下命令。仓库包含可直接推理的 CPU 策略，默认使用 17 cm 级高、32 cm 踏面，分别上、下四级；去掉 `--view` 输出视频。
 
-新设备先看 [下载与资源清单](docs/DOWNLOADS.md)：工具下载地址、各平台依赖锁、已包含的模型和论文，以及本地训练检查点的单独迁移方式。
+```powershell
+.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --view
+```
 
-当前主任务是 [二维程序化沙盒](docs/SANDBOX.md)：先用多尺度噪声生成连续起伏地形，再按坡度、高差和间距规则生成院落、楼梯平台和门廊，同一策略学习自然地面及建筑中的门槛、台阶和楼梯。随着机器人移动生成并回收附近地形与建筑。已接入社区 Go2 版 SuperMimic 的真实采样、世界模型拟合、BPTT 策略更新和 critic 训练。原来的 [4 cm 门槛试跑](docs/THRESHOLD_PILOT.md) 保留作回归检查。短训练不代表稳定通行能力；原装传感器和真机部署尚未接入。
+工程同时保留 [SuperMimic 速度策略](docs/BLIND_RESIDUAL_STUDY.md)、[二维程序化沙盒](docs/SANDBOX.md) 和 [4 cm 门槛试跑](docs/THRESHOLD_PILOT.md)。下方 `run-go2.ps1` 默认打开旧沙盒，楼梯演示用上面的独立命令。Windows 用于观察与短跑，Linux 服务器用于训练。[下载与资源清单](docs/DOWNLOADS.md)。
 
 ## 获取代码
 
@@ -47,7 +49,7 @@ runtime/.venv/bin/python scripts/train_go2.py --profile smoke
 runtime/.venv/bin/python scripts/train_go2.py --profile server --device cuda:0
 ```
 
-服务器预设为 4096 个环境，应根据实际显存修改 `--num-envs` 和 batch。独立服务器尚未实测；此前 Linux/WSL 与原生 Windows 均已验证最小训练循环。配置和检查点迁移见 [PORTABILITY.md](PORTABILITY.md)。
+服务器预设为 4096 个环境，应根据实际显存修改 `--num-envs` 和 batch。此前 Linux/WSL 与原生 Windows 均已验证最小训练循环。配置和检查点迁移见 [PORTABILITY.md](PORTABILITY.md)。
 
 ## 目录与资料
 

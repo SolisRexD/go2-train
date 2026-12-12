@@ -12,3 +12,6 @@
 - `docs/SIM2REAL_GATES.md`: evaluation domains and hard thresholds.
 - `docs/BLIND_RESIDUAL_STUDY.md`: design and limitations.
 - `docs/experiments/terrain-study-20261211.md`: result interpretation.
+- `scripts/stair_fit.py` and `go2-lab/go2_supermimic/supermimic/stair.py`: Warp flight population search and blind gait corrections.
+- `scripts/stair_bench.py` and `scripts/stair_demo.py`: independent four-riser CPU tests, trajectory viewer and video.
+- `docs/experiments/stairs-20261213/`: current results, paired evidence, training logs and selected correction.

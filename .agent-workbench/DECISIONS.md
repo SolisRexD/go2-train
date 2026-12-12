@@ -7,3 +7,5 @@
 - Treat the large model as an offline simulation artifact. Real Go2 control requires separately calibrated DDS/SDK mapping, gains, zero offsets, safety and an on-site operator.
 - Do not begin sim2real from an aggregate score. Ordinary, training-closed-loop, held-out and timing/dynamics stress domains are separate gates; any failed earlier gate blocks the next one.
 - The ideal gate requires zero falls, 100% completion for every obstacle class, velocity RMSE <= 0.15 and stop speed <= 0.10 m/s. The stress gate requires zero falls and >= 95% obstacle completion.
+- 2026-12-13: Retain SuperMimic H6 as a control, add a distinct full-flight physics search (not PPO or imagined policy updates) because short-horizon residual learning underperformed the frozen prior on tall stairs. Select the first fit plus speed and descent taper. Mixed continuation made high steps worse.
+- Validate fixed actual stair dimensions separately: max difficulty did not guarantee exposure to tall risers. Require four feet and trunk past the actual exit for 0.4 s, no reset or lane exit. Disable the built-in actuator delay as well as the study override in ideal-mode tests.

@@ -31,7 +31,7 @@ no observation noise, no deliberate actuator lag, and no parameter randomisation
 It is the first result to inspect after retraining. The native evaluator remains
 useful as an independent check, but it cannot replace this result.
 
-The current separated native result is intentionally blocked: large2 has 0/96 falls and 54/56 ordinary obstacle traversals, but the gap class is only 6/8; the stress domain has 43/96 falls and 11/56 traversals. The machine-readable result is [terrain-study-gates-20261211.json](experiments/terrain-study-gates-20261211.json).
+The [December 13 stair experiment](experiments/stairs-20261213/README.md) adds the paired Warp and CPU tests. Its overall gate remains blocked. The original December 11 separated native result is intentionally blocked: large2 has 0/96 falls and 54/56 ordinary obstacle traversals, but the gap class is only 6/8; the stress domain has 43/96 falls and 11/56 traversals. The machine-readable result is [terrain-study-gates-20261211.json](experiments/terrain-study-gates-20261211.json).
 
 To apply the gate to a new native run:
 
@@ -42,4 +42,4 @@ python scripts/terrain_study_gate.py \
   --out docs/experiments/terrain-study-gates-latest.json
 ```
 
-The command returns exit code `2` while deployment is blocked. It never opens a robot connection.
+Exit code `2` means one or more native checks failed. Passing native checks alone never authorizes deployment. It never opens a robot connection.
