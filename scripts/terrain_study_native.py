@@ -107,11 +107,18 @@ class Trial:
         self.hist[:-1]=self.hist[1:];self.mask[:-1]=self.mask[1:]
         self.hist[-1]=np.r_[sensed,self.prev,self.cmd];self.mask[-1]=1
 
-    def step(self,target,t):
+    def step(self,target,t,substep=None):
         d=self.d;self.age+=1;self.queue.append(target.copy());d.ctrl[:]=self.queue.pop(0)
         # Previous *issued* joint target, as in the training action manager. The actuator delay is internal.
         self.prev=target.copy()
-        mj.mj_step(self.m,d,nstep=4);mj.mj_forward(self.m,d)
+        if substep is None:
+            mj.mj_step(self.m,d,nstep=4)
+        else:
+            for i in range(4):
+                mj.mj_step(self.m,d)
+                # Contacts and site_xpos still describe the beginning of this substep.
+                substep(self,t+i*.005)
+        mj.mj_forward(self.m,d)
         R=d.xmat[1].reshape(3,3);yaw=math.atan2(R[1,0],R[0,0]);c,s=math.cos(yaw),math.sin(yaw)
         vel=d.qvel[:2];local=np.array([c*vel[0]+s*vel[1],-s*vel[0]+c*vel[1]])
         if self.gyro_last is not None:self.rollrates.append(float(np.linalg.norm(d.qvel[3:5]-self.gyro_last)/.02))

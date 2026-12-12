@@ -74,11 +74,12 @@ def make_env(lanes, n, seed):
     return ManagerBasedRlEnv(cfg=cfg, device='cuda:0')
 
 @torch.no_grad()
-def simulate(env, actor, lanes, candidates, repeats, seed, steps=400):
+def simulate(env, actor, lanes, candidates, repeats, seed, steps=400, preview=None):
     dev, n, m = env.device, env.num_envs, len(lanes)*repeats
     pop = len(candidates)
     assert n == pop*m and abs(env.step_dt-.02) < 1e-7
-    actor.weights = candidates.repeat_interleave(m, dim=0)
+    if preview is None:
+        actor.weights = candidates.repeat_interleave(m, dim=0)
     gen = torch.Generator(device=dev).manual_seed(seed)
     lane = torch.arange(n, device=dev) % len(lanes)
     terrain = env.scene.terrain
@@ -92,6 +93,8 @@ def simulate(env, actor, lanes, candidates, repeats, seed, steps=400):
     env.reset()
     robot = env.scene['robot']
     d = robot.data
+    if preview is not None:
+        preview.reset(robot, origins, lane, lanes, candidates.repeat_interleave(m, dim=0))
     f = torch.zeros(n, 11, 45, device=dev)
     mask = torch.zeros(n, 11, device=dev)
     a = torch.zeros(n, 12, device=dev)
@@ -107,7 +110,11 @@ def simulate(env, actor, lanes, candidates, repeats, seed, steps=400):
                            d.joint_pos-d.default_joint_pos, d.joint_vel, a, cmd), -1)
         f = torch.cat((f[:, 1:], frame[:, None]), 1)
         mask[:, max(0, 10-k)] = 1
+        if preview is not None:
+            preview.steer(f, cmd)
         targets = actor.targets(f, mask)
+        if preview is not None:
+            targets = preview.act(actor, targets, d.joint_pos, cmd[:, 0])
         a = ((targets-actor.q0)/actor.scale).index_select(1, actor.inv)
         env.step(a)
         pos = d.root_link_pos_w
@@ -116,6 +123,8 @@ def simulate(env, actor, lanes, candidates, repeats, seed, steps=400):
         fallen |= alive & (cos < .5735764)
         in_lane = (feet[:, :, 1]-origins[:, None, 1]).abs().amax(1) < 1.95
         alive &= ~fallen & in_lane & (pos[:, 0]-origins[:, 0] > -.6) & (pos[:, 0]-origins[:, 0] < 7.6)
+        if preview is not None:
+            preview.observe(feet, alive)
         back = feet[:, :, 0].amin(1) - finish
         beyond = (back > .05) & (pos[:, 0] > finish+.25)
         hold = torch.where(alive & beyond, hold+1, 0.)
@@ -142,6 +151,9 @@ def simulate(env, actor, lanes, candidates, repeats, seed, steps=400):
         score -= 5*edge/count + .6*course/count + (tracking/count).sqrt()
     stats = dict(clear=clear, falls=fallen, outside=~alive & ~fallen, rmse=(tracking/count).sqrt(),
                  nonfoot=hits/count, slow=jam/count, peak_deg=tilt, score=score)
+    if preview is not None:
+        stats.update(edge=edge/count, course=course/count)
+        preview.score(stats, count)
     return {k: v.float().reshape(pop, repeats, len(lanes)) for k, v in stats.items()}
 
 

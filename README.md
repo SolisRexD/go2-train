@@ -1,11 +1,12 @@
 # SuperMimic for Go2 EDU
 
-**2026-12-13：Go2 纯本体感知上下楼梯模拟已跑通。** [看 17 cm 四级上下楼视频](docs/experiments/stairs-20261213/go2-stairs.mp4) · [训练、消融和失败记录](docs/experiments/stairs-20261213/README.md) · [交接](HANDOFF.md)。选中策略在 Warp 专项同条件对比中从 711/768 提高到 757/768，零跌倒、11 次出界。综合地形和窄缝还未全通过，限仿真。
+**2026-12-13：Go2 在仿真里会提前抬脚上楼了。** [看纯本体与预瞄同步慢放](docs/experiments/preview-20261213/go2-preview.mp4) · [训练、消融与局限](docs/experiments/preview-20261213/README.md) · [交接](HANDOFF.md)。四级楼梯测试，Warp 1,536/1,536，CPU 192/192，均零跌倒。CPU 上楼足端碰立面的时间占比由 4.18% 降到 0.85%。使用理想局部地形；高阶速度误差仍超标，限仿真。
 
-已安装 Windows 环境后，在仓库根目录运行以下命令。仓库包含可直接推理的 CPU 策略，默认使用 17 cm 级高、32 cm 踏面，分别上、下四级；去掉 `--view` 输出视频。
+已安装 Windows 环境后，在仓库根目录运行。默认每级高 17 cm、踏面 32 cm。第一条回放上、下楼，第二条输出同步比较视频。去掉 `--preview` 可单独看[上一版纯本体策略](docs/experiments/stairs-20261213/README.md)。
 
 ```powershell
-.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --view
+.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --preview --view
+.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --compare --out outputs\stairs\compare.mp4
 ```
 
 工程同时保留 [SuperMimic 速度策略](docs/BLIND_RESIDUAL_STUDY.md)、[二维程序化沙盒](docs/SANDBOX.md) 和 [4 cm 门槛试跑](docs/THRESHOLD_PILOT.md)。下方 `run-go2.ps1` 默认打开旧沙盒，楼梯演示用上面的独立命令。Windows 用于观察与短跑，Linux 服务器用于训练。[下载与资源清单](docs/DOWNLOADS.md)。

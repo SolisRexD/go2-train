@@ -1,6 +1,13 @@
 # 跨设备交接 / 项目记忆
 
-## 2026-12-13：以此为当前状态
+## 2026-12-13：当前版本，主动抬腿
+
+[验收报告](docs/experiments/preview-20261213/README.md) · [同步慢放](docs/experiments/preview-20261213/go2-preview.mp4)。Windows 执行 `.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --preview --view`。仓库内 `stairs.ts` 和 `stair-preview.json` 配合使用。`--compare` 输出纯本体和预瞄同步慢放。
+
+- 独立训练目录 `/root/supermimic/preview-20261213/`，单卡 4 串行，两阶段 4,288 万控制步。训练与测试已结束。冻结上一版，新增 32 个地形系数和直行相对航向反馈，使用模拟器局部几何。原始操作员指令不变，未接入实机。
+- 最终留出四级楼梯，Warp 1,536/1,536，CPU 192/192，零跌倒；CPU 首级两前脚均有净空从 3/96 提高至 76/96。普通域 CPU 56/56。15、17 cm 楼梯与缝隙速度误差仍高，缝隙侧接触增加。下一步优先降低高阶速度误差和横滚俯仰，验证不规则楼梯、窄缝、真实可见地形估计及后腿地图记忆。保持 `deployment_allowed=false`。
+
+## 2026-12-13：上一版纯本体策略
 
 [训练与复现报告](docs/experiments/stairs-20261213/README.md) · [仿真视频](docs/experiments/stairs-20261213/go2-stairs.mp4)。Windows 执行 `.\runtime\windows\.venv\Scripts\python.exe scripts\stair_demo.py --view`，已包含推理模型。旧的停止指令与待做列表属于历史记录。
 

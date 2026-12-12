@@ -15,3 +15,6 @@
 - `scripts/stair_fit.py` and `go2-lab/go2_supermimic/supermimic/stair.py`: Warp flight population search and blind gait corrections.
 - `scripts/stair_bench.py` and `scripts/stair_demo.py`: independent four-riser CPU tests, trajectory viewer and video.
 - `docs/experiments/stairs-20261213/`: current results, paired evidence, training logs and selected correction.
+
+- `scripts/stair_preview.py`: shared per-leg local riser correction and IMU heading hold; `stair_preview_fit.py` plugs it into `stair_fit.py` for Warp training and ablation.
+- `scripts/stair_preview_bench.py`: native profiles and 200 Hz contact and clearance measurements. `docs/experiments/preview-20261213/`: chosen settings, video and paired data.

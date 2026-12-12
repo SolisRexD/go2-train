@@ -24,19 +24,24 @@ def cases(seed, repeats):
 
 
 @torch.inference_mode()
-def rollout(policy, group, seconds=8, capture=None):
+def rollout(policy, group, seconds=8, capture=None, *, preview=None, substep=None):
     for step in range(round(seconds / .02)):
         active = [g for g in group if not g.fell]
         if not active:
             break
         for g in active:
             g.observation(step*.02)
-        actions = policy(torch.from_numpy(np.stack([g.hist for g in active])),
-                         torch.from_numpy(np.stack([g.mask for g in active]))).numpy()
+        x = torch.from_numpy(np.stack([g.hist for g in active]))
+        if preview is not None:
+            preview.prepare(active, x)
+        actions = policy(x, torch.from_numpy(np.stack([g.mask for g in active])))
+        if preview is not None:
+            actions = preview(policy, active, x, actions, step)
+        actions = actions.numpy()
         if not np.isfinite(actions).all():
             raise FloatingPointError('policy output')
         for g, a in zip(active, actions):
-            g.step(a, step*.02)
+            g.step(a, step*.02, substep=substep)
             if capture is not None:
                 capture(g, step)
     return [g.result() for g in group]
