@@ -1,5 +1,11 @@
 # 跨设备交接 / 项目记忆
 
+**新电脑从这里开始。** [安装、离线自检与现场记录](docs/DEPLOYMENT.md) · [当前实验](docs/experiments/adaptive-20261213/README.md) · [工程状态](.agent-workbench/STATE.md) · [设计决策](.agent-workbench/DECISIONS.md) · [代码索引](.agent-workbench/PROJECT_MAP.md)。以下第一节是当前状态，其余按时间回溯；历史停止指令、服务器绝对路径和旧检查点不是新电脑的前置条件。
+
+可直接发给另一台电脑上的 Codex：
+
+> 先读 HANDOFF.md 顶部、docs/DEPLOYMENT.md 和 docs/experiments/adaptive-20261213/README.md。我们在做 Go2 EDU 遥控速度下的主动抬脚和学习延迟补偿，当前主版 learned，仿真基线提交 fd7c38b。先检查本机环境并跑离线自检，再确认现场已有的只读日志、真实地形和延迟反馈是否能对应策略输入，列出缺口。没有确认的数据不能用模拟器真值代替。保留原厂运动服务，不接管机器狗，不发布电机指令。
+
 ## 2026-12-13：学习选时与关节补偿（当前仿真版）
 
 [完整结果与复现](docs/experiments/adaptive-20261213/README.md) · [切换演示](docs/experiments/adaptive-20261213/go2-learned.mp4) · [上一轮手写选时](docs/experiments/delay-20261213/README.md)。运行 `.\runtime\windows\.venv\Scripts\python.exe scripts\stair_delay_demo.py`。主版 `learned` = `stairs.ts` + `stair-preview.json` + `stair-timing.pt` + `stair-delay-wide.pt`。学习幅度 `strength` 仅作对照。服务器 `/root/supermimic/delay-20261213/` 单卡 4 作业已结束。

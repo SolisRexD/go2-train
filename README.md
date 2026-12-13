@@ -1,5 +1,7 @@
 # SuperMimic for Go2 EDU
 
+**在放 Go2 EDU 的另一台电脑上接手：** [现场电脑接手步骤](docs/DEPLOYMENT.md) · [项目上下文与下一步](HANDOFF.md)。当前 `learned` 是离线仿真版，权重已入库；现场先核实只读数据条件。
+
 **2026-12-13：学习延迟补偿。** [看 17 cm 上楼的延迟切换视频](docs/experiments/adaptive-20261213/go2-learned.mp4) · [数据与复现](docs/experiments/adaptive-20261213/README.md) · [权重](go2-lab/weights/stair-delay-wide.contract.json)。独立 CPU 四级楼梯测试（含扰动），未补偿 300/768、原规则 689/768、学习版 720/768。学习版仍有 26 次跌倒，限仿真。用下面的命令生成对照视频：
 
 ```powershell

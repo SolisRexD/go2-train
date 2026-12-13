@@ -1,6 +1,6 @@
 # 新设备下载与资源清单
 
-从本项目 GitHub 仓库克隆后，运行仿真所需的代码、Go2 模型、三套社区 actor 和论文已经齐全。需要联网安装的是 Git、uv、Python、Python 依赖，以及 GPU 训练所需的 NVIDIA 驱动。本机训练检查点没有上传，也没有公共下载地址。
+从本项目 GitHub 仓库克隆后，运行仿真所需的代码、Go2 模型、三套社区 actor 和论文已经齐全。需要联网安装的是 Git、uv、Python、Python 依赖，以及 GPU 训练所需的 NVIDIA 驱动。[当前楼梯与延迟补偿推理权重](../go2-lab/weights/stair-delay-wide.contract.json)已随 Git 提交，离线仿真见[现场电脑接手](DEPLOYMENT.md)。用于恢复训练的本机完整检查点未提交。
 
 以下版本按当前仓库锁文件整理。安装依赖以对应平台的 `uv.lock` 为准；不需要手工逐个安装 wheel，也不要复制另一台机器的 `.venv`。
 
